@@ -1,5 +1,22 @@
 # Closed Loop: hardware bring-up (Raspberry Pi 5 + Camera Module 3 + HDMI + LED/buzzer)
 
+## First 10 minutes
+
+From a flashed QSTI SD card and a built repository to the first status line. Each step is
+detailed below; stop at the first FAIL.
+
+| # | Do | PASS when |
+|---|---|---|
+| 1 | Boot the Pi with camera, HDMI, LED and buzzer connected; log in; `ifconfig` | you have its IP address and a shell prompt |
+| 2 | `sudo use -i /proc/boot/procnto-smp-instr \| grep TAGID` | it starts with `QNXOS_805` |
+| 3 | `ls /dev/sensor/camera3 /dev/gpio/msg` | both exist |
+| 4 | `camera_mux -n 1 -u 3` (Ctrl-C to stop) | you see yourself on the HDMI monitor |
+| 5 | On the host: `make ARCH=aarch64le CAMAPI=1` | 11 programs in `build/aarch64le/`, no warnings |
+| 6 | Copy them over (step 4 below), then on the Pi: `ls closed-loop \| wc -l` | prints `9` |
+| 7 | On the Pi: `cd closed-loop && sudo ./run.sh --camera mock`, then `sleep 3; cat /dev/dms/status` | prints `DMS OK`, and the cluster appears on HDMI |
+
+Then continue at step 5 (real camera) below.
+
 Everything else already runs and passes in QEMU with the mock camera (`tests/run-all.sh`).
 This file covers the rest: plug in the hardware, run each step, and tick each check.
 Each step has a **PASS** line. Stop at the first FAIL and use its "if it fails" note.
@@ -8,13 +25,13 @@ Facts marked *(research)* come from `research/PI5-CAMERA.md`, with sources. Fact
 *(check on board)* have not been seen on real hardware yet.
 
 **Status: not yet run on a board.** The submission target is QEMU x86_64. Everything below is
-written, and all of it except the real-camera back end (`CAMAPI=1`, step 3) cross-compiles; none
-of it has been seen working on a Pi.
+written and cross-compiles, the real-camera back end included (`CAMAPI=1`, against Sensor Framework
+0.3.0.00207); none of it has been seen working on a Pi.
 
 **What you need besides the parts (step 0):**
 - A host computer (Linux or macOS were used here) with **QNX SDP 8.0** installed and licensed
   (a free non-commercial licence from myQNX works), `git`, `make`, a C compiler, `ssh` and `scp`.
-- A **myQNX account**, for the QNX Everywhere QSTI download and (optionally) the Sensor Framework package.
+- A **myQNX account**, for the QNX Everywhere QSTI download and the Sensor Framework packages (step 3).
 - The Pi and the host on the **same network** (Ethernet is simplest: the QSTI's Wi-Fi setup is
   extra work).
 - About 2 hours for steps 1–8, plus a second person for step 9.
@@ -26,7 +43,7 @@ of it has been seen working on a Pi.
 | 1 Boot QSTI | TAGID `QNXOS_805…`; `sensor`, `screen` running; `/dev/sensor/camera3`, `/dev/gpio/msg` exist | ☐ |
 | 2 Smoke | LED lights, buzzer beeps, live camera view on HDMI | ☐ |
 | 0 Host | `make host-test` prints `CLIPS TOTAL 625/625 PASS` | ☐ |
-| 3 Build | `make ARCH=aarch64le` (and `CAMAPI=1`) with no warnings; 11 programs in `build/aarch64le/` | ☐ |
+| 3 Build | `make ARCH=aarch64le CAMAPI=1` with no warnings; 11 programs; camd linked to libcamapi | ☐ |
 | 4 Deploy | `ls closed-loop` on the Pi lists all 9 files | ☐ |
 | 5 Run, no policy | status OK → DROWSY → DISTRACTED → OK, mock then real camera; ring dashed red | ☐ |
 | 6 Never silence | every loss → `DMS UNAVAILABLE`, slow LED blink, one beep; OK again after recovery | ☐ |
@@ -114,27 +131,20 @@ reseat the cable at both ends with the power off, then check `slog2info -b senso
 ## 3. Build on the host
 
 The two real-hardware back ends:
-- **Screen cluster** (`warnd -S`): libscreen is in SDP 8.0, so it builds already.
-- **Real camera** (`camd -c sensor:N`): needs the Sensor Framework camera library (libcamapi).
-  It is not in the base SDP.
+- **Screen cluster** (`warnd -S`): libscreen is in SDP 8.0.
+- **Real camera** (`camd -c sensor:N`): needs the QNX Sensor Framework's camera library
+  (libcamapi), which is **not** in the base SDP. Install these SDP packages with the QNX Software
+  Center (myQNX login): `com.qnx.qnx800.target.sf.base.group`, `com.qnx.qnx800.target.sf.sensor`
+  and `com.qnx.qnx800.target.sf.camera.usb` (we used 0.3.0.00207). Check:
+  `ls $QNX_TARGET/usr/include/camera/camera_api.h $QNX_TARGET/aarch64le/usr/lib/libcamapi.so`.
 
 Run the host commands below from the repository root, with QNX SDP 8.0 sourced
 (`source ~/qnx800/qnxsdp-env.sh`). If your SDP lives in a container, prefix each command with
 your wrapper instead, as `tests/boot.sh` does with `QNX_WRAPPER` (`$QNX_WRAPPER . '<command>'`).
 
 ```sh
-make ARCH=aarch64le            # builds now; camd has the mock camera only
-```
-
-To build camd with the real camera, get `camera/camera_api.h` and `libcamapi.so*` in one of two ways:
-- **(a)** Install the SDP package `com.qnx.qnx800.target.sf.base.group` with the QNX Software Center.
-- **(b)** Copy them from the board, if the QSTI carries them (`ls /usr/include/camera /usr/lib/libcamapi*`).
-  Copy them into `$QNX_TARGET/usr/include/camera/` and `$QNX_TARGET/aarch64le/usr/lib/`.
-
-Then:
-
-```sh
-make ARCH=aarch64le CAMAPI=1 -B build/aarch64le/camd
+make ARCH=aarch64le CAMAPI=1                     # all programs; camd with the real camera and the mock
+ntoaarch64-readelf -d build/aarch64le/camd | grep libcamapi
 ```
 
 **PASS:** `ls build/aarch64le` prints exactly these 11 programs, and `make` printed no
@@ -144,11 +154,14 @@ warnings (the Makefile builds with `-Werror`, so a warning stops the build):
 adv  camd  clips  exfil  fakegpio  ivi  peek  shmdrop  shmlab  visiond  warnd
 ```
 
-The Pi needs seven of them (step 4); `clips` can also run on the board (`./clips 25`). With `CAMAPI=1`,
-`strings build/aarch64le/camd | grep -c camera_open` prints 1 or more.
-*If it fails* (with CAMAPI=1): `src/camd/cam_sensor.c` uses only the calls listed in
-PI5-CAMERA.md §B. Check each name against the installed `camera_api.h`. The names most likely
-to differ are `camera_eventkey_t`, `CAMERA_IMGPROP_CREATEWINDOW` and the `framedesc.nv12` field names.
+and `readelf` prints `Shared library: [libcamapi.so.1]`. This build was checked on the host
+against Sensor Framework 0.3.0.00207 (aarch64le and x86_64); it has not run on a board yet.
+The Pi needs seven of the programs (step 4); `clips` can also run on the board (`./clips 25`).
+Without the Sensor Framework, `make ARCH=aarch64le` still builds everything, with camd's mock camera only.
+*If it fails* (with CAMAPI=1): `src/camd/cam_sensor.c` uses only these calls: `camera_open`,
+`camera_set_vf_property`, `camera_enable_viewfinder_event` (read-only mode),
+`camera_enable_status_event`, `camera_start_viewfinder`, `camera_get_viewfinder_buffers`,
+`camera_return_buffer` and `camera_get_status_details`. Check each one against the installed `camera_api.h`.
 
 ## 4. Deploy
 

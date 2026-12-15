@@ -16,5 +16,11 @@ CLIP noface_then_back       200/200
 CLIP cover_while_closed     200/200
 CLIP glare_recover          200/200
 CLIP start_with_eyes_closed 200/200
+CLIP replayed_bytes         200/200
+CLIP stuck_counter          200/200
+CLIP flat_grey              200/200
+CLIP low_contrast           200/200
+CLIP empty_seat_first       200/200
+CLIP away_right_after_calibration 200/200
 CLIP frames_stop_10s        200/200
-CLIPS TOTAL 3800/3800 PASS
+CLIPS TOTAL 5000/5000 PASS

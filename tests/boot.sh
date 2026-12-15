@@ -13,12 +13,19 @@ else
   [ -x "$QNX" ] || QNX=${QNX_WRAPPER:?source qnxsdp-env.sh, or set QNX_WRAPPER to an SDP wrapper}
 fi
 mkdir -p build/img results
+# a failed boot must not leave the previous run's logs behind for a grep to find
+rm -f results/$V-console.log results/$V-cluster.log results/$V-events.jsonl
 $QNX . 'make -s ARCH=x86_64' 2>&1 | grep -v -E '^(QNX_|MAKEFLAGS)' || true
 [ -x build/x86_64/visiond ] || { echo "build failed"; exit 1; }
 python3 image/mkbuild.py "$V" x86_64 build/img
 if [ "$V" = secure ] || [ "$V" = prod ]; then
-  rm -f build/img/secpol.bin
-  $QNX . 'secpolcompile -o build/img/secpol.bin policy/closed-loop.policy' 2>&1 | grep -v -E '^(QNX_|MAKEFLAGS)' || true
+  # delete and compile on the same side of the (container) mount, and retry once: a host-side
+  # delete followed by a container-side create failed twice ("failed to open ... secpol.bin")
+  for try in 1 2; do
+    $QNX . 'rm -f build/img/secpol.bin && secpolcompile -o build/img/secpol.bin policy/closed-loop.policy' 2>&1 | grep -v -E '^(QNX_|MAKEFLAGS)' || true
+    [ -s build/img/secpol.bin ] && break
+    echo "policy compile: try $try failed"
+  done
   [ -s build/img/secpol.bin ] || { echo "policy compile failed"; exit 1; }
 fi
 rm -f build/img/$V.ifs

@@ -2,9 +2,9 @@
 
 QNX Global Hackathon · Automotive & Mobility · QNX 8.0
 
-**Target:** QNX 8.0 on QEMU x86_64 with a simulated camera. The same sources build for aarch64le
-(Raspberry Pi 5 + Camera Module 3); that version is a bring-up checklist and has not run on the
-board yet.
+**Target:** QNX 8.0 on QEMU x86_64 with a simulated camera and a stand-in infotainment program.
+Built with `qcc` from QNX SDP 8.0. Raspberry Pi 5 (aarch64le, Camera Module 3): **also builds**,
+real camera back end included; it has a bring-up checklist and has not run on the board yet.
 **Film:** [film/closed-loop-qemu.mp4](film/closed-loop-qemu.mp4) (2 min).
 **Reproduce:** `tests/run-all.sh` (see README.md).
 
@@ -96,6 +96,9 @@ rule that every service is a channel that you connect to:
 | secure (policy, infotainment root) | 27/27 | **0** | **0** | 20 | **0 of 9** |
 | prod (policy, infotainment uid 200) | 28/28 | **0** | **0** | 20 | **0 of 9**, shm channel closed end to end |
 
+"Refused" counts DENIED results. Two infotainment checks are neither: reading the status line (allowed
+by design, a control) and a shared-memory scan that found no frame.
+
 - **Functional tests.** Warnings, `kill -9` of infotainment (then a *new* warning while it is
   dead), slm restarts, unplug, freeze, stall and lens cover → UNAVAILABLE, crashes of camd and
   visiond, and LED patterns read back from the GPIO server.
@@ -114,6 +117,7 @@ priority, the clock and out-of-vocabulary warning bytes. Infotainment tried prio
 privilege and the clock. The 16 combined-fault checks kill camd, visiond and warnd
 mid-warning, kill camd twice, freeze the camera while drowsy, and kill camd and infotainment
 together.
+- **Tampering (10 attempts):** naive 5 succeed, secure 1, prod 0.
 - **With the policy:** every tampering attempt is refused, except that infotainment *root* may
   signal slm. Both are uid 0, so no ability is checked; the prod image refuses it. The
   status-line rate bound held under flooding, and all 16 combined-fault checks pass.
@@ -180,8 +184,8 @@ terminal. With the policy, every line says DENIED. Both are in the film, replaye
 
 1. **Raspberry Pi 5 bring-up.** Camera Module 3 through the Sensor Framework (the download
    needs a myQNX login), warnd's Screen cluster on HDMI, and the LED and buzzer on rpi_gpio. All
-   of it is written. Everything cross-compiles for aarch64le except the real-camera back end
-   (`CAMAPI=1`), which needs the Sensor Framework headers and has not been compiled yet; [HARDWARE-BRINGUP.md](HARDWARE-BRINGUP.md) has a PASS
+   of it is written and cross-compiles for aarch64le, the real-camera back end included
+   (`CAMAPI=1`, against Sensor Framework 0.3.0); none of it has run on a board yet; [HARDWARE-BRINGUP.md](HARDWARE-BRINGUP.md) has a PASS
    check per step.
 2. **Real faces.** A labelled real-clip set with consenting drivers.
 3. **Closing the two covert channels.** Find the rule that lets slm's `launch="session"` start

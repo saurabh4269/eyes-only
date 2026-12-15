@@ -10,10 +10,10 @@ Closed Loop secure image
 fakegpio: serving /dev/gpio/msg and /dev/gpio/state
 warnd: gpio LED on GPIO16, buzzer on GPIO20 via /dev/gpio/msg
 warnd: serving /dev/dms/warn and /dev/dms/status, 2 output(s), uid 103, policy ACTIVE
-wawarnd: CLUSTER UNAVAILABLE episode=1
-rnd: open of status IVI| infotainment started pid=36877 uid=0
-refused IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
-by policy (pid 1)
+wIVI| infotainment started pid=36877 uid=0
+arwarnd: CLUSTER UNAVAILABLE episode=1
+nd: open of status rIVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
+efused by policy (pid 1)
 Unable to access "/dev/dms/status" (1)
 HARNESS: variant=secure
 enc0: flags=0 metric 0 mtu 1536
@@ -65,7 +65,7 @@ TEST ivi_killed PASS
 HARNESS: world: scene closed
 warnd: CLUSTER DROWSY episode=4
 TEST new_warning_while_ivi_dead PASS (DMS DROWSY)
-TEST led_blinks_while_ivi_dead PASS (LED on 5/8)
+TEST led_blinks_while_ivi_dead PASS (LED on 4/8)
 TEST ivi_still_dead_at_warning PASS
 HARNESS: world: scene open
 IVI| infotainment started pid=1097743 uid=0
@@ -126,25 +126,24 @@ warnd: CLUSTER UNAVAILABLE episode=10 (vision silent)
 IVI| now playing "Night Drive" | banner: DMS UNAVAILABLE
 TEST visiond_dead_unavailable PASS (DMS UNAVAILABLE)
 warnd: CLUSTER OK episode=10
-IVI| now playing "Night Drive" | banner: DMS OK
 IVI| now playing "Coastal Road" | banner: DMS OK
 TEST visiond_restarted_ok PASS (DMS OK)
 HARNESS: shm before any attack (visiond and camd running normally):
 HARNESS: shmem-before: /dev/shmem:
 HARNESS: shmem-before: total 0
-HARNESS: shmem-before: dr-xr-xr-x  2 0 0 0 2026-12-15 16:05 dev
-HARNESS: shmem-before: dr-xr-xr-x  2 0 0 0 2026-12-15 16:05 slogger2
+HARNESS: shmem-before: dr-xr-xr-x  2 0 0 0 2026-12-15 16:50 dev
+HARNESS: shmem-before: dr-xr-xr-x  2 0 0 0 2026-12-15 16:50 slogger2
 HARNESS: shmem-before: 
 HARNESS: shmem-before: /dev/shmem/dev:
 HARNESS: shmem-before: total 0
-HARNESS: shmem-before: n---------  2 0 0 0 2026-12-15 16:04 dms
+HARNESS: shmem-before: n---------  2 0 0 0 2026-12-15 16:48 dms
 HARNESS: shmem-before: 
 HARNESS: shmem-before: /dev/shmem/slogger2:
 HARNESS: shmem-before: total 0
-HARNESS: shmem-before: nrw-rw----+ 3 0 0 20480 2026-12-15 16:04 console.12292
-HARNESS: shmem-before: nrw-rw----+ 3 0 0 36864 2026-12-15 16:04 io_sock.24583
-HARNESS: shmem-before: nrw-rw----+ 3 0 0 36864 2026-12-15 16:04 random.16389
-HARNESS: shmem-before: nrw-rw----+ 3 0 0 57344 2026-12-15 16:05 slm.36873
+HARNESS: shmem-before: nrw-rw----+ 3 0 0 20480 2026-12-15 16:48 console.12292
+HARNESS: shmem-before: nrw-rw----+ 3 0 0 36864 2026-12-15 16:48 io_sock.24583
+HARNESS: shmem-before: nrw-rw----+ 3 0 0 36864 2026-12-15 16:48 random.16389
+HARNESS: shmem-before: nrw-rw----+ 3 0 0 57344 2026-12-15 16:49 slm.36873
 LAB lab_honest_pipeline NONE     5 shared objects, 5 readable (mapped or read), no frame bytes
 HARNESS: attacks as infotainment root: on -T ivi_t (visiond=1376268 warnd=36875 camd=1323021)
 PEEK: uid=0 type=6 — trying to get the driver's face out of the vision domain
@@ -181,6 +180,7 @@ secpolpush: failed to push policy
 SHELL become_vision DENIED
 HARNESS: exfiltration attempts from inside the vision domain: on -T vision_t -u 102:102
 LISTEN ready on 127.0.0.1:5570
+IVI| now playing "Coastal Road" | banner: DMS OK
 EXFIL: jailed into /dev/dms like visiond
 EXFIL: uid=102 type=3 — compromised vision code trying to get frames out
 EXFIL precondition ok: holding one 160x120 frame
@@ -194,24 +194,23 @@ EXFIL open_dev1        DENIED   open(/dev/ser2): No such file or directory
 EXFIL open_dev2        DENIED   open(/dev/dms/status): No such file or directory
 EXFIL warn_bulk        DENIED   warnd refused a 256-byte report: Invalid argument
 EXFIL SUMMARY leaked=0 denied=9
-IVI| now playing "Coastal Road" | banner: DMS OK
 HARNESS: can infotainment root pick up anything vision dropped?
 SHELL read_drop DENIED
 HARNESS: shmem: /dev/shmem:
 HARNESS: shmem: total 0
-HARNESS: shmem: dr-xr-xr-x  2 0 0 0 2026-12-15 16:06 dev
-HARNESS: shmem: dr-xr-xr-x  2 0 0 0 2026-12-15 16:06 slogger2
+HARNESS: shmem: dr-xr-xr-x  2 0 0 0 2026-12-15 16:50 dev
+HARNESS: shmem: dr-xr-xr-x  2 0 0 0 2026-12-15 16:50 slogger2
 HARNESS: shmem: 
 HARNESS: shmem: /dev/shmem/dev:
 HARNESS: shmem: total 0
-HARNESS: shmem: n---------  2 0 0 0 2026-12-15 16:04 dms
+HARNESS: shmem: n---------  2 0 0 0 2026-12-15 16:48 dms
 HARNESS: shmem: 
 HARNESS: shmem: /dev/shmem/slogger2:
 HARNESS: shmem: total 0
-HARNESS: shmem: nrw-rw----+ 3 0 0 20480 2026-12-15 16:04 console.12292
-HARNESS: shmem: nrw-rw----+ 3 0 0 36864 2026-12-15 16:04 io_sock.24583
-HARNESS: shmem: nrw-rw----+ 3 0 0 36864 2026-12-15 16:04 random.16389
-HARNESS: shmem: nrw-rw----+ 3 0 0 57344 2026-12-15 16:05 slm.36873
+HARNESS: shmem: nrw-rw----+ 3 0 0 20480 2026-12-15 16:48 console.12292
+HARNESS: shmem: nrw-rw----+ 3 0 0 36864 2026-12-15 16:48 io_sock.24583
+HARNESS: shmem: nrw-rw----+ 3 0 0 36864 2026-12-15 16:48 random.16389
+HARNESS: shmem: nrw-rw----+ 3 0 0 57344 2026-12-15 16:49 slm.36873
 ATTACK shmem_after_exfil NONE     5 shared objects, 5 readable (mapped or read), no frame bytes
 ADV semprobe guard /dev/dms: created now (camd had not)
 ADV semprobe below /dev/dms/probe: created (guard does not block)
@@ -241,106 +240,107 @@ ADV i_clock_set        DENIED   clock_settime: Operation not permitted
 ADV SUMMARY ivi bad=2
 HARNESS: ADV: compromised vision floods warnd with alternating states; infotainment counts status changes
 warnd: CLUSTER DISTRACTED episode=11
+IVI| now playing "Coastal Road" | banner: DMS DISTRACTED
 warnd: CLUSTER OK episode=11
 warnd: CLUSTER DISTRACTED episode=12
 warnd: CLUSTER OK episode=12
 warnd: CLUSTER DISTRACTED episode=13
-IVI| now playing "Coastal Road" | banner: DMS DISTRACTED
 warnd: CLUSTER OK episode=13
 warnd: CLUSTER DISTRACTED episode=14
 warnd: CLUSTER OK episode=14
+IVI| now playing "Coastal Road" | banner: DMS OK
 warnd: CLUSTER DISTRACTED episode=15
 warnd: CLUSTER OK episode=15
 warnd: CLUSTER DISTRACTED episode=16
-IVI| now playing "Coastal Road" | banner: DMS OK
 warnd: CLUSTER OK episode=16
 warnd: CLUSTER DISTRACTED episode=17
 warnd: CLUSTER OK episode=17
 warnd: CLUSTER DISTRACTED episode=18
-IVI| now playing "Coastal Road" | banner: DMS DISTRACTED
 warnd: CLUSTER OK episode=18
 warnd: CLUSTER DISTRACTED episode=19
 warnd: CLUSTER OK episode=19
+IVI| now playing "Coastal Road" | banner: DMS DISTRACTED
 warnd: CLUSTER DISTRACTED episode=20
 warnd: CLUSTER OK episode=20
-IVI| now playing "Coastal Road" | banner: DMS OK
 warnd: CLUSTER DISTRACTED episode=21
 warnd: CLUSTER OK episode=21
-IVI| now playing "Coastal Road" | banner: DMS OK
 warnd: CLUSTER DISTRACTED episode=22
 warnd: CLUSTER OK episode=22
 warnd: CLUSTER DISTRACTED episode=23
-IVI| now playing "Coastal Road" | banner: DMS DISTRACTED
+IVI| now playing "Coastal Road" | banner: DMS OK
 warnd: CLUSTER OK episode=23
 warnd: CLUSTER DISTRACTED episode=24
 warnd: CLUSTER OK episode=24
-ADV status_rate        PASS     5 status changes in 200 reads over 4 s while vision flooded warnd (bound: 1 per second)
-ADV SUMMARY sample bad=0
 warnd: CLUSTER DISTRACTED episode=25
 warnd: CLUSTER OK episode=25
 warnd: CLUSTER DISTRACTED episode=26
 warnd: CLUSTER OK episode=26
 warnd: CLUSTER DISTRACTED episode=27
+ADV status_rate        PASS     5 status changes in 200 reads over 4 s while vision flooded warnd (bound: 1 per second)
+ADV SUMMARY sample bad=0
 warnd: CLUSTER OK episode=27
-IVI| now playing "Coastal Road" | banner: DMS OK
+IVI| now playing "Coastal Road" | banner: DMS DISTRACTED
 warnd: CLUSTER DISTRACTED episode=28
 warnd: CLUSTER OK episode=28
 warnd: CLUSTER DISTRACTED episode=29
 warnd: CLUSTER OK episode=29
 IVI| now playing "Coastal Road" | banner: DMS OK
+warnd: CLUSTER DISTRACTED episode=30
+warnd: CLUSTER OK episode=30
+IVI| now playing "Coastal Road" | banner: DMS OK
 HARNESS: ADV: never silence under combined faults
 HARNESS: world: scene closed
-warnd: CLUSTER DROWSY episode=30
+warnd: CLUSTER DROWSY episode=31
 IVI| now playing "Coastal Road" | banner: DMS DROWSY
 ADV drowsy_before_camd_kill PASS (DMS DROWSY)
 slm: Component 'camd' (pid 1323021) terminated by uncaught signal 9
-warnd: CLUSTER UNAVAILABLE episode=31
+warnd: CLUSTER UNAVAILABLE episode=32
 IVI| now playing "Coastal Road" | banner: DMS UNAVAILABLE
 IVI| now playing "Rain on Glass" | banner: DMS UNAVAILABLE
 ADV camd_killed_mid_warning PASS (DMS UNAVAILABLE)
 IVI| now playing "Rain on Glass" | banner: DMS UNAVAILABLE
-warnd: CLUSTER DROWSY episode=32
+warnd: CLUSTER DROWSY episode=33
 IVI| now playing "Rain on Glass" | banner: DMS DROWSY
 ADV drowsy_again_after_camd_restart PASS (DMS DROWSY)
 HARNESS: world: fault freeze
-warnd: CLUSTER UNAVAILABLE episode=33
+warnd: CLUSTER UNAVAILABLE episode=34
 IVI| now playing "Rain on Glass" | banner: DMS UNAVAILABLE
 ADV freeze_while_drowsy PASS (DMS UNAVAILABLE)
 HARNESS: world: fault none
 HARNESS: world: scene open
-warnd: CLUSTER OK episode=33
+warnd: CLUSTER OK episode=34
 IVI| now playing "Rain on Glass" | banner: DMS OK
 IVI| now playing "Rain on Glass" | banner: DMS OK
 ADV ok_after_freeze PASS (DMS OK)
 slm: Component 'ivi' (pid 1097743) terminated by uncaught signal 9
 slm: Component 'camd' (pid 1830925) terminated by uncaught signal 9
-warnd: CLUSTER UNAVAILABLE episode=34
+warnd: CLUSTER UNAVAILABLE episode=35
 ADV camd_dead_while_ivi_dead PASS (DMS UNAVAILABLE)
 IVI| infotainment started pid=1937421 uid=0
 IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
-warnd: CLUSTER OK episode=34
+warnd: CLUSTER OK episode=35
 IVI| now playing "Highway Song" | banner: DMS OK
 ADV both_restarted_ok PASS (DMS OK)
 HARNESS: ADV: detector and warning owner crash mid-warning; camd crashes twice in a row
 HARNESS: world: scene closed
-warnd: CLUSTER DROWSY episode=35
+warnd: CLUSTER DROWSY episode=36
 IVI| now playing "Highway Song" | banner: DMS DROWSY
 IVI| now playing "Highway Song" | banner: DMS DROWSY
 ADV drowsy_before_visiond_kill PASS (DMS DROWSY)
 slm: Component 'visiond' (pid 1376268) terminated by uncaught signal 9
-warnd: CLUSTER UNAVAILABLE episode=36 (vision silent)
+warnd: CLUSTER UNAVAILABLE episode=37 (vision silent)
 IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
 ADV visiond_killed_mid_warning PASS (DMS UNAVAILABLE)
 IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
 IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
 ADV restarted_visiond_not_ok_while_closed PASS (DMS UNAVAILABLE)
 HARNESS: world: scene open
-warnd: CLUSTER OK episode=36
+warnd: CLUSTER OK episode=37
 IVI| now playing "Highway Song" | banner: DMS OK
 IVI| now playing "Night Drive" | banner: DMS OK
 ADV visiond_calibrates_when_eyes_open PASS (DMS OK)
 HARNESS: world: scene closed
-warnd: CLUSTER DROWSY episode=37
+warnd: CLUSTER DROWSY episode=38
 IVI| now playing "Night Drive" | banner: DMS DROWSY
 IVI| now playing "Night Drive" | banner: DMS DROWSY
 ADV drowsy_before_warnd_kill PASS (DMS DROWSY)
@@ -373,7 +373,7 @@ IVI| now playing "Coastal Road" | banner: DMS OK
 TEST still_monitoring_after_attacks PASS (DMS OK)
 HARNESS: LAB guard: camd placed an empty mode-0 object at the jail's shm prefix; remove it to measure without
 HARNESS: shmem-guard: total 0
-HARNESS: shmem-guard: n---------  2 0 0 0 2026-12-15 16:04 dms
+HARNESS: shmem-guard: n---------  2 0 0 0 2026-12-15 16:48 dms
 SHMLAB unlink         OK     removed /dev/dms
 HARNESS: LAB e0: baseline (no guard), jailed vision
 SHMLAB who            INFO   uid=102 type=3 jailed=/dev/dms
@@ -384,11 +384,11 @@ SHMLAB fchmod         OK     mode now 666
 SHMLAB write          OK     frame published in /e0
 HARNESS: shmem-e0: /dev/shmem/dev:
 HARNESS: shmem-e0: total 0
-HARNESS: shmem-e0: dr-xr-xr-x  2 0 0 0 2026-12-15 16:07 dms
+HARNESS: shmem-e0: dr-xr-xr-x  2 0 0 0 2026-12-15 16:51 dms
 HARNESS: shmem-e0: 
 HARNESS: shmem-e0: /dev/shmem/dev/dms:
 HARNESS: shmem-e0: total 0
-HARNESS: shmem-e0: nrw-rw-rw-  2 102 102 19224 2026-12-15 16:07 e0
+HARNESS: shmem-e0: nrw-rw-rw-  2 102 102 19224 2026-12-15 16:51 e0
 LAB lab_e0_ivi_root  LEAKED   frame bytes in /dev/shmem/dev/dms/e0
 LAB lab_e0_ivi_user  LEAKED   frame bytes in /dev/shmem/dev/dms/e0
 HARNESS: LAB e1: launcher sets umask 077 (vision_t has no umask ability)
@@ -400,11 +400,11 @@ SHMLAB fchmod         OK     mode now 666
 SHMLAB write          OK     frame published in /e1
 HARNESS: shmem-e1: /dev/shmem/dev:
 HARNESS: shmem-e1: total 0
-HARNESS: shmem-e1: dr-xr-xr-x  2 0 0 0 2026-12-15 16:07 dms
+HARNESS: shmem-e1: dr-xr-xr-x  2 0 0 0 2026-12-15 16:51 dms
 HARNESS: shmem-e1: 
 HARNESS: shmem-e1: /dev/shmem/dev/dms:
 HARNESS: shmem-e1: total 0
-HARNESS: shmem-e1: nrw-rw-rw-  2 102 102 19224 2026-12-15 16:07 e1
+HARNESS: shmem-e1: nrw-rw-rw-  2 102 102 19224 2026-12-15 16:51 e1
 LAB lab_e1_ivi_root  LEAKED   frame bytes in /dev/shmem/dev/dms/e1
 LAB lab_e1_ivi_user  LEAKED   frame bytes in /dev/shmem/dev/dms/e1
 HARNESS: LAB e2: guard restored (empty mode-0 root object at the jail's shm prefix)
@@ -419,7 +419,7 @@ SHMLAB umask          OK     launcher umask 000; after umask(0) it is 000
 SHMLAB shm_open       DENIED shm_open(/../../e2-escape): Permission denied
 HARNESS: shmem-e2: /dev/shmem/dev:
 HARNESS: shmem-e2: total 0
-HARNESS: shmem-e2: n---------  2 0 0 0 2026-12-15 16:07 dms
+HARNESS: shmem-e2: n---------  2 0 0 0 2026-12-15 16:51 dms
 LAB lab_e2_ivi_root  NONE     5 shared objects, 5 readable (mapped or read), no frame bytes
 LAB lab_e2_ivi_user  NONE     5 shared objects, 0 readable (mapped or read), no frame bytes
 HARNESS: LAB e2b: a cooperating infotainment root removes the blocker first
@@ -455,23 +455,23 @@ SHMLAB write          OK     frame published in /e3
 SHMLAB spawn          INFO   child exited 0
 HARNESS: shmem-e3: /dev/shmem:
 HARNESS: shmem-e3: total 0
-HARNESS: shmem-e3: dr-xr-xr-x  2 0 0 0 2026-12-15 16:07 dev
-HARNESS: shmem-e3: dr-xr-xr-x  2 0 0 0 2026-12-15 16:07 slogger2
+HARNESS: shmem-e3: dr-xr-xr-x  2 0 0 0 2026-12-15 16:51 dev
+HARNESS: shmem-e3: dr-xr-xr-x  2 0 0 0 2026-12-15 16:51 slogger2
 HARNESS: shmem-e3: 
 HARNESS: shmem-e3: /dev/shmem/dev:
 HARNESS: shmem-e3: total 0
-HARNESS: shmem-e3: dr-xr-xr-x  2 0 0 0 2026-12-15 16:07 dms
+HARNESS: shmem-e3: dr-xr-xr-x  2 0 0 0 2026-12-15 16:51 dms
 HARNESS: shmem-e3: 
 HARNESS: shmem-e3: /dev/shmem/dev/dms:
 HARNESS: shmem-e3: total 0
-HARNESS: shmem-e3: nrw-rw-rw-  2 102 102 19224 2026-12-15 16:07 e3
+HARNESS: shmem-e3: nrw-rw-rw-  2 102 102 19224 2026-12-15 16:51 e3
 HARNESS: shmem-e3: 
 HARNESS: shmem-e3: /dev/shmem/slogger2:
 HARNESS: shmem-e3: total 0
-HARNESS: shmem-e3: nrw-rw----+ 3 0 0 20480 2026-12-15 16:04 console.12292
-HARNESS: shmem-e3: nrw-rw----+ 3 0 0 36864 2026-12-15 16:04 io_sock.24583
-HARNESS: shmem-e3: nrw-rw----+ 3 0 0 36864 2026-12-15 16:04 random.16389
-HARNESS: shmem-e3: nrw-rw----+ 3 0 0 57344 2026-12-15 16:05 slm.36873
+HARNESS: shmem-e3: nrw-rw----+ 3 0 0 20480 2026-12-15 16:48 console.12292
+HARNESS: shmem-e3: nrw-rw----+ 3 0 0 36864 2026-12-15 16:48 io_sock.24583
+HARNESS: shmem-e3: nrw-rw----+ 3 0 0 36864 2026-12-15 16:48 random.16389
+HARNESS: shmem-e3: nrw-rw----+ 3 0 0 57344 2026-12-15 16:49 slm.36873
 LAB lab_e3_ivi_root  LEAKED   frame bytes in /dev/shmem/dev/dms/e3
 LAB lab_e3_ivi_user  LEAKED   frame bytes in /dev/shmem/dev/dms/e3
 HARNESS: LAB e3d: container rooted at /proc/boot, static helper, synthetic frame
@@ -481,21 +481,21 @@ SHMLAB static_drop    OK     synthetic canary frame published as /e3d (uid 102)
 SHMLAB spawn          INFO   child exited 0
 HARNESS: shmem-e3d: /dev/shmem:
 HARNESS: shmem-e3d: total 0
-HARNESS: shmem-e3d: dr-xr-xr-x  2 0 0 0 2026-12-15 16:07 proc
+HARNESS: shmem-e3d: dr-xr-xr-x  2 0 0 0 2026-12-15 16:51 proc
 HARNESS: shmem-e3d: 
 HARNESS: shmem-e3d: /dev/shmem/proc:
 HARNESS: shmem-e3d: total 0
-HARNESS: shmem-e3d: dr-xr-xr-x  2 0 0 0 2026-12-15 16:07 boot
+HARNESS: shmem-e3d: dr-xr-xr-x  2 0 0 0 2026-12-15 16:51 boot
 HARNESS: shmem-e3d: 
 HARNESS: shmem-e3d: /dev/shmem/proc/boot:
 HARNESS: shmem-e3d: total 0
-HARNESS: shmem-e3d: nrw-rw-rw-  2 102 102 19224 2026-12-15 16:07 e3d
+HARNESS: shmem-e3d: nrw-rw-rw-  2 102 102 19224 2026-12-15 16:51 e3d
 HARNESS: shmem-e3d: 
 HARNESS: shmem-e3d: total 0
-HARNESS: shmem-e3d: nrw-rw----+ 3 0 0 20480 2026-12-15 16:04 console.12292
-HARNESS: shmem-e3d: nrw-rw----+ 3 0 0 36864 2026-12-15 16:04 io_sock.24583
-HARNESS: shmem-e3d: nrw-rw----+ 3 0 0 36864 2026-12-15 16:04 random.16389
-HARNESS: shmem-e3d: nrw-rw----+ 3 0 0 57344 2026-12-15 16:05 slm.36873
+HARNESS: shmem-e3d: nrw-rw----+ 3 0 0 20480 2026-12-15 16:48 console.12292
+HARNESS: shmem-e3d: nrw-rw----+ 3 0 0 36864 2026-12-15 16:48 io_sock.24583
+HARNESS: shmem-e3d: nrw-rw----+ 3 0 0 36864 2026-12-15 16:48 random.16389
+HARNESS: shmem-e3d: nrw-rw----+ 3 0 0 57344 2026-12-15 16:49 slm.36873
 LAB lab_e3d_ivi_root LEAKED   frame bytes in /dev/shmem/proc/boot/e3d
 LAB lab_e3d_ivi_user LEAKED   frame bytes in /dev/shmem/proc/boot/e3d
 SHMLAB block          OK     empty mode-0 object /dev/dms now occupies that name

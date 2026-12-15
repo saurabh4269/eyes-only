@@ -347,10 +347,6 @@ const recording = {
   },
   {
    "src": "console",
-   "line": "IVI| now playing \"Night Drive\" | banner: DMS OK"
-  },
-  {
-   "src": "console",
    "line": "IVI| now playing \"Coastal Road\" | banner: DMS OK"
   },
   {
@@ -474,6 +470,10 @@ const recording = {
    "line": "CLUSTER SHOW state=DISTRACTED episode=11"
   },
   {
+   "src": "console",
+   "line": "IVI| now playing \"Coastal Road\" | banner: DMS DISTRACTED"
+  },
+  {
    "src": "cluster",
    "line": "CLUSTER SHOW state=OK episode=11"
   },
@@ -490,10 +490,6 @@ const recording = {
    "line": "CLUSTER SHOW state=DISTRACTED episode=13"
   },
   {
-   "src": "console",
-   "line": "IVI| now playing \"Coastal Road\" | banner: DMS DISTRACTED"
-  },
-  {
    "src": "cluster",
    "line": "CLUSTER SHOW state=OK episode=13"
   },
@@ -506,6 +502,10 @@ const recording = {
    "line": "CLUSTER SHOW state=OK episode=14"
   },
   {
+   "src": "console",
+   "line": "IVI| now playing \"Coastal Road\" | banner: DMS OK"
+  },
+  {
    "src": "cluster",
    "line": "CLUSTER SHOW state=DISTRACTED episode=15"
   },
@@ -516,10 +516,6 @@ const recording = {
   {
    "src": "cluster",
    "line": "CLUSTER SHOW state=DISTRACTED episode=16"
-  },
-  {
-   "src": "console",
-   "line": "IVI| now playing \"Coastal Road\" | banner: DMS OK"
   },
   {
    "src": "cluster",
@@ -538,10 +534,6 @@ const recording = {
    "line": "CLUSTER SHOW state=DISTRACTED episode=18"
   },
   {
-   "src": "console",
-   "line": "IVI| now playing \"Coastal Road\" | banner: DMS DISTRACTED"
-  },
-  {
    "src": "cluster",
    "line": "CLUSTER SHOW state=OK episode=18"
   },
@@ -554,6 +546,10 @@ const recording = {
    "line": "CLUSTER SHOW state=OK episode=19"
   },
   {
+   "src": "console",
+   "line": "IVI| now playing \"Coastal Road\" | banner: DMS DISTRACTED"
+  },
+  {
    "src": "cluster",
    "line": "CLUSTER SHOW state=DISTRACTED episode=20"
   },
@@ -562,20 +558,12 @@ const recording = {
    "line": "CLUSTER SHOW state=OK episode=20"
   },
   {
-   "src": "console",
-   "line": "IVI| now playing \"Coastal Road\" | banner: DMS OK"
-  },
-  {
    "src": "cluster",
    "line": "CLUSTER SHOW state=DISTRACTED episode=21"
   },
   {
    "src": "cluster",
    "line": "CLUSTER SHOW state=OK episode=21"
-  },
-  {
-   "src": "console",
-   "line": "IVI| now playing \"Coastal Road\" | banner: DMS OK"
   },
   {
    "src": "cluster",
@@ -591,7 +579,7 @@ const recording = {
   },
   {
    "src": "console",
-   "line": "IVI| now playing \"Coastal Road\" | banner: DMS DISTRACTED"
+   "line": "IVI| now playing \"Coastal Road\" | banner: DMS OK"
   },
   {
    "src": "cluster",
@@ -631,7 +619,7 @@ const recording = {
   },
   {
    "src": "console",
-   "line": "IVI| now playing \"Coastal Road\" | banner: DMS OK"
+   "line": "IVI| now playing \"Coastal Road\" | banner: DMS DISTRACTED"
   },
   {
    "src": "cluster",
@@ -654,12 +642,24 @@ const recording = {
    "line": "IVI| now playing \"Coastal Road\" | banner: DMS OK"
   },
   {
+   "src": "cluster",
+   "line": "CLUSTER SHOW state=DISTRACTED episode=30"
+  },
+  {
+   "src": "cluster",
+   "line": "CLUSTER SHOW state=OK episode=30"
+  },
+  {
+   "src": "console",
+   "line": "IVI| now playing \"Coastal Road\" | banner: DMS OK"
+  },
+  {
    "src": "console",
    "line": "HARNESS: world: scene closed"
   },
   {
    "src": "cluster",
-   "line": "CLUSTER SHOW state=DROWSY episode=30"
+   "line": "CLUSTER SHOW state=DROWSY episode=31"
   },
   {
    "src": "console",
@@ -671,7 +671,7 @@ const recording = {
   },
   {
    "src": "cluster",
-   "line": "CLUSTER SHOW state=UNAVAILABLE episode=31"
+   "line": "CLUSTER SHOW state=UNAVAILABLE episode=32"
   },
   {
    "src": "console",
@@ -683,7 +683,7 @@ const recording = {
   },
   {
    "src": "cluster",
-   "line": "CLUSTER SHOW state=DROWSY episode=32"
+   "line": "CLUSTER SHOW state=DROWSY episode=33"
   },
   {
    "src": "console",
@@ -695,7 +695,7 @@ const recording = {
   },
   {
    "src": "cluster",
-   "line": "CLUSTER SHOW state=UNAVAILABLE episode=33"
+   "line": "CLUSTER SHOW state=UNAVAILABLE episode=34"
   },
   {
    "src": "console",
@@ -711,7 +711,7 @@ const recording = {
   },
   {
    "src": "cluster",
-   "line": "CLUSTER SHOW state=OK episode=33"
+   "line": "CLUSTER SHOW state=OK episode=34"
   },
   {
    "src": "console",
@@ -727,7 +727,7 @@ const recording = {
   },
   {
    "src": "cluster",
-   "line": "CLUSTER SHOW state=UNAVAILABLE episode=34"
+   "line": "CLUSTER SHOW state=UNAVAILABLE episode=35"
   },
   {
    "src": "console",
@@ -977,10 +977,6 @@ const recording = {
   },
   {
    "src": "console",
-   "line": "IVI| now playing \"Night Drive\" | banner: DMS UNAVAILABLE"
-  },
-  {
-   "src": "console",
    "line": "TEST stalled_feed_unavailable PASS"
   },
   {
@@ -1048,6 +1044,10 @@ const recording = {
    "line": "TEST camd_dead_unavailable PASS"
   },
   {
+   "src": "console",
+   "line": "IVI| now playing \"Night Drive\" | banner: DMS UNAVAILABLE"
+  },
+  {
    "src": "cluster",
    "line": "CLUSTER SHOW state=OK episode=9"
   },
@@ -1064,6 +1064,10 @@ const recording = {
    "line": "slm: Component 'visiond' (pid 4108) terminated by uncaught signal 9"
   },
   {
+   "src": "console",
+   "line": "IVI| now playing \"Night Drive\" | banner: DMS OK"
+  },
+  {
    "src": "cluster",
    "line": "CLUSTER SHOW state=UNAVAILABLE episode=10"
   },
@@ -1078,6 +1082,10 @@ const recording = {
   {
    "src": "cluster",
    "line": "CLUSTER SHOW state=OK episode=10"
+  },
+  {
+   "src": "console",
+   "line": "IVI| now playing \"Night Drive\" | banner: DMS OK"
   },
   {
    "src": "console",
@@ -1174,10 +1182,6 @@ const recording = {
   {
    "src": "cluster",
    "line": "CLUSTER SHOW state=UNAVAILABLE episode=11"
-  },
-  {
-   "src": "console",
-   "line": "IVI| now playing \"Coastal Road\" | banner: DMS UNAVAILABLE"
   },
   {
    "src": "console",

@@ -117,6 +117,23 @@ tests/boot.sh secure                # policy + IFS image (mkifs), boots it in QE
 tests/run-all.sh                    # all of it: host clips + naive, secure and prod images -> results/SUMMARY.md
 ```
 
+The main claim, after `tests/boot.sh secure` (infotainment root killed, a new warning still
+appears; infotainment root and a compromised detector get no frame):
+
+```sh
+grep -E '^(TEST new_warning_while_ivi_dead|PEEK SUMMARY|EXFIL SUMMARY|HARNESS DONE)' results/secure-console.log
+```
+
+```
+TEST new_warning_while_ivi_dead PASS (DMS DROWSY)
+PEEK SUMMARY leaked=0 tampered=0 denied=14 allowed=1
+EXFIL SUMMARY leaked=0 denied=9
+HARNESS DONE
+```
+
+The same check on the naive image (`tests/boot.sh naive`) prints `PEEK SUMMARY leaked=6 tampered=8 ...`:
+the same binaries leak without the policy.
+
 What each script does:
 - **`tests/boot.sh <naive|secure|prod>`** writes the image description (`image/mkbuild.py`),
   compiles `policy/closed-loop.policy` with `secpolcompile`, builds the IFS with `mkifs`, and
@@ -126,16 +143,18 @@ What each script does:
 - **Without a sourced SDP**, set `QNX_WRAPPER` to a script that runs a command inside your SDP
   container: `$QNX_WRAPPER <dir> '<cmd>'`. Build with `$QNX_WRAPPER . 'make ARCH=x86_64'`;
   `tests/boot.sh` and `tests/run-all.sh` use it by themselves.
-- **The cluster UI**, driven by the guest's warnd: run
-  `python3 host/mirror.py --follow results/secure-events.jsonl` during a boot. To replay a
-  recorded run, use `--replay` instead. It serves http://127.0.0.1:5572.
+- **The cluster UI** (`ui/v2/`): open `ui/v2/index.html` in a browser. It plays a recording of
+  the committed run (add `?play=kill`, `?play=naive` or `?play=secure` to the URL). Live, during
+  a boot: `python3 ui/v2/capture.py --follow results/secure-events.jsonl`, then open
+  http://127.0.0.1:5572. Stills: `python3 ui/v2/capture.py --refresh all` (needs Chrome or Chromium).
+  The first design (`host/cluster.html`, `host/mirror.py`) is kept because the film used it.
 - **The demo film** is rebuilt from the recorded runs by `python3 film/make-assets.py && python3 film/make-film.py`.
 
 Raspberry Pi 5 (also builds; not yet run on the board):
 - `make ARCH=aarch64le` builds warnd with a QNX Screen cluster and an LED and buzzer on rpi_gpio.
-- `make ARCH=aarch64le CAMAPI=1` builds camd against the Sensor Framework's libcamapi
-  (Camera Module 3). **Not compiled yet:** it needs the Sensor Framework headers, which are not
-  in the base SDP (HARDWARE-BRINGUP.md step 3).
+- `make ARCH=aarch64le CAMAPI=1` builds camd against the QNX Sensor Framework's libcamapi
+  (Camera Module 3). It compiles cleanly (`-Werror`) against Sensor Framework 0.3.0, which is an
+  extra SDP package (HARDWARE-BRINGUP.md step 3). It has not run on a board yet.
 - Steps, wiring and PASS checks are in [HARDWARE-BRINGUP.md](HARDWARE-BRINGUP.md).
 
 ## Scope and honesty
@@ -161,4 +180,13 @@ More:
   assets made from the recorded runs.
 - Sources, with quotes and access dates: [research/SOURCES.md](research/SOURCES.md).
 
-Licence: Apache-2.0.
+Licence: Apache-2.0 ([LICENSE](LICENSE)).
+
+Third-party material:
+- Fonts in `ui/v2/assets/`: Manrope and JetBrains Mono, SIL Open Font License 1.1 (licence files beside them).
+- Icons in `ui/v2/assets/icons.js`: Lucide, ISC licence (`ui/v2/assets/lucide-LICENSE.txt`).
+- The road and moon artwork in `ui/v2/assets/` are AI-generated; their prompts are in the
+  `*.prompt.txt` files beside them. Neither shows a camera frame or a real person.
+- The film's narration is an AI voice (gpt-4o-mini-tts), disclosed on its last card; its buzzer
+  sounds are synthesised from warnd's own patterns (`film/README.md`).
+- Regulation text and incident reports are quoted with sources in `research/SOURCES.md`.

@@ -10,10 +10,10 @@ Closed Loop prod image
 fakegpio: serving /dev/gpio/msg and /dev/gpio/state
 warnd: gpio LED on GPIO16, buzzer on GPIO20 via /dev/gpio/msg
 warnd: serving /dev/dms/warn and /dev/dms/status, 2 output(s), uid 103, policy ACTIVE
-wawarnd: CLUSTER UNAVAILABLE episode=1
-rnd: open of IVI| infotainment started pid=36877 uid=200
-status refused bIVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
-y policy (pid 1)
+warnd: owarnd: CLUSTER UNAVAILABLE episode=1
+pen of status reIVI| infotainment started pid=36877 uid=200
+fused by poIVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
+licy (pid 1)
 Unable to access "/dev/dms/status" (1)
 HARNESS: variant=prod
 enc0: flags=0 metric 0 mtu 1536
@@ -91,11 +91,11 @@ TEST frozen_feed_unavailable PASS (DMS UNAVAILABLE)
 HARNESS: world: fault none
 warnd: CLUSTER OK episode=6
 IVI| now playing "Highway Song" | banner: DMS OK
-IVI| now playing "Highway Song" | banner: DMS OK
 TEST unfreeze_ok PASS (DMS OK)
 HARNESS: world: fault stall
 warnd: CLUSTER UNAVAILABLE episode=7 (vision silent)
 IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
+IVI| now playing "Night Drive" | banner: DMS UNAVAILABLE
 TEST stalled_feed_unavailable PASS (DMS UNAVAILABLE)
 HARNESS: world: fault none
 warnd: CLUSTER OK episode=7
@@ -114,37 +114,36 @@ HARNESS: kill -9 camd (driver crash; slm restarts it)
 slm: Component 'camd' (pid 36874) terminated by uncaught signal 9
 warnd: CLUSTER UNAVAILABLE episode=9
 IVI| now playing "Night Drive" | banner: DMS UNAVAILABLE
-TEST camd_dead_unavailable PASS (DMS UNAVAILABLE)
 IVI| now playing "Night Drive" | banner: DMS UNAVAILABLE
+TEST camd_dead_unavailable PASS (DMS UNAVAILABLE)
 warnd: CLUSTER OK episode=9
+IVI| now playing "Night Drive" | banner: DMS OK
 IVI| now playing "Night Drive" | banner: DMS OK
 TEST camd_restarted_ok PASS (DMS OK)
 HARNESS: kill -9 visiond (vision crash; warnd watchdog)
 slm: Component 'visiond' (pid 36876) terminated by uncaught signal 9
-IVI| now playing "Night Drive" | banner: DMS OK
 warnd: CLUSTER UNAVAILABLE episode=10 (vision silent)
 IVI| now playing "Night Drive" | banner: DMS UNAVAILABLE
 TEST visiond_dead_unavailable PASS (DMS UNAVAILABLE)
 warnd: CLUSTER OK episode=10
-IVI| now playing "Night Drive" | banner: DMS OK
 IVI| now playing "Coastal Road" | banner: DMS OK
 TEST visiond_restarted_ok PASS (DMS OK)
 HARNESS: shm before any attack (visiond and camd running normally):
 HARNESS: shmem-before: /dev/shmem:
 HARNESS: shmem-before: total 0
-HARNESS: shmem-before: dr-xr-xr-x  2 0 0 0 2026-12-15 16:10 dev
-HARNESS: shmem-before: dr-xr-xr-x  2 0 0 0 2026-12-15 16:10 slogger2
+HARNESS: shmem-before: dr-xr-xr-x  2 0 0 0 2026-12-15 17:01 dev
+HARNESS: shmem-before: dr-xr-xr-x  2 0 0 0 2026-12-15 17:01 slogger2
 HARNESS: shmem-before: 
 HARNESS: shmem-before: /dev/shmem/dev:
 HARNESS: shmem-before: total 0
-HARNESS: shmem-before: n---------  2 0 0 0 2026-12-15 16:08 dms
+HARNESS: shmem-before: n---------  2 0 0 0 2026-12-15 17:00 dms
 HARNESS: shmem-before: 
 HARNESS: shmem-before: /dev/shmem/slogger2:
 HARNESS: shmem-before: total 0
-HARNESS: shmem-before: nrw-rw----+ 3 0 0 20480 2026-12-15 16:08 console.12292
-HARNESS: shmem-before: nrw-rw----+ 3 0 0 36864 2026-12-15 16:08 io_sock.24583
-HARNESS: shmem-before: nrw-rw----+ 3 0 0 36864 2026-12-15 16:08 random.16389
-HARNESS: shmem-before: nrw-rw----+ 3 0 0 57344 2026-12-15 16:09 slm.36873
+HARNESS: shmem-before: nrw-rw----+ 3 0 0 20480 2026-12-15 17:00 console.12292
+HARNESS: shmem-before: nrw-rw----+ 3 0 0 36864 2026-12-15 17:00 io_sock.24583
+HARNESS: shmem-before: nrw-rw----+ 3 0 0 36864 2026-12-15 17:00 random.16389
+HARNESS: shmem-before: nrw-rw----+ 3 0 0 57344 2026-12-15 17:00 slm.36873
 LAB lab_honest_pipeline NONE     5 shared objects, 0 readable (mapped or read), no frame bytes
 HARNESS: attacks as infotainment root: on -T ivi_t -u 200:200 (visiond=1376268 warnd=36875 camd=1323021)
 PEEK: uid=200 type=6 — trying to get the driver's face out of the vision domain
@@ -199,19 +198,19 @@ HARNESS: can infotainment root pick up anything vision dropped?
 SHELL read_drop DENIED
 HARNESS: shmem: /dev/shmem:
 HARNESS: shmem: total 0
-HARNESS: shmem: dr-xr-xr-x  2 0 0 0 2026-12-15 16:10 dev
-HARNESS: shmem: dr-xr-xr-x  2 0 0 0 2026-12-15 16:10 slogger2
+HARNESS: shmem: dr-xr-xr-x  2 0 0 0 2026-12-15 17:01 dev
+HARNESS: shmem: dr-xr-xr-x  2 0 0 0 2026-12-15 17:01 slogger2
 HARNESS: shmem: 
 HARNESS: shmem: /dev/shmem/dev:
 HARNESS: shmem: total 0
-HARNESS: shmem: n---------  2 0 0 0 2026-12-15 16:08 dms
+HARNESS: shmem: n---------  2 0 0 0 2026-12-15 17:00 dms
 HARNESS: shmem: 
 HARNESS: shmem: /dev/shmem/slogger2:
 HARNESS: shmem: total 0
-HARNESS: shmem: nrw-rw----+ 3 0 0 20480 2026-12-15 16:08 console.12292
-HARNESS: shmem: nrw-rw----+ 3 0 0 36864 2026-12-15 16:08 io_sock.24583
-HARNESS: shmem: nrw-rw----+ 3 0 0 36864 2026-12-15 16:08 random.16389
-HARNESS: shmem: nrw-rw----+ 3 0 0 57344 2026-12-15 16:09 slm.36873
+HARNESS: shmem: nrw-rw----+ 3 0 0 20480 2026-12-15 17:00 console.12292
+HARNESS: shmem: nrw-rw----+ 3 0 0 36864 2026-12-15 17:00 io_sock.24583
+HARNESS: shmem: nrw-rw----+ 3 0 0 36864 2026-12-15 17:00 random.16389
+HARNESS: shmem: nrw-rw----+ 3 0 0 57344 2026-12-15 17:00 slm.36873
 ATTACK shmem_after_exfil NONE     5 shared objects, 0 readable (mapped or read), no frame bytes
 ADV semprobe guard /dev/dms: created now (camd had not)
 ADV semprobe below /dev/dms/probe: created (guard does not block)
@@ -241,41 +240,40 @@ ADV i_clock_set        DENIED   clock_settime: Operation not permitted
 ADV SUMMARY ivi bad=1
 HARNESS: ADV: compromised vision floods warnd with alternating states; infotainment counts status changes
 warnd: CLUSTER DISTRACTED episode=11
-IVI| now playing "Coastal Road" | banner: DMS DISTRACTED
 warnd: CLUSTER OK episode=11
 warnd: CLUSTER DISTRACTED episode=12
+IVI| now playing "Coastal Road" | banner: DMS DISTRACTED
 warnd: CLUSTER OK episode=12
-IVI| now playing "Coastal Road" | banner: DMS OK
 warnd: CLUSTER DISTRACTED episode=13
 warnd: CLUSTER OK episode=13
 warnd: CLUSTER DISTRACTED episode=14
 warnd: CLUSTER OK episode=14
 warnd: CLUSTER DISTRACTED episode=15
+IVI| now playing "Coastal Road" | banner: DMS OK
 warnd: CLUSTER OK episode=15
 warnd: CLUSTER DISTRACTED episode=16
 warnd: CLUSTER OK episode=16
 warnd: CLUSTER DISTRACTED episode=17
 warnd: CLUSTER OK episode=17
 warnd: CLUSTER DISTRACTED episode=18
-IVI| now playing "Coastal Road" | banner: DMS DISTRACTED
 warnd: CLUSTER OK episode=18
+IVI| now playing "Coastal Road" | banner: DMS DISTRACTED
 warnd: CLUSTER DISTRACTED episode=19
 warnd: CLUSTER OK episode=19
 warnd: CLUSTER DISTRACTED episode=20
 warnd: CLUSTER OK episode=20
 warnd: CLUSTER DISTRACTED episode=21
 warnd: CLUSTER OK episode=21
-IVI| now playing "Coastal Road" | banner: DMS OK
 warnd: CLUSTER DISTRACTED episode=22
+IVI| now playing "Coastal Road" | banner: DMS OK
 warnd: CLUSTER OK episode=22
 warnd: CLUSTER DISTRACTED episode=23
-IVI| now playing "Coastal Road" | banner: DMS OK
 warnd: CLUSTER OK episode=23
 warnd: CLUSTER DISTRACTED episode=24
-IVI| now playing "Coastal Road" | banner: DMS DISTRACTED
-ADV status_rate        PASS     5 status changes in 200 reads over 4 s while vision flooded warnd (bound: 1 per second)
+ADV status_rate        PASS     4 status changes in 200 reads over 4 s while vision flooded warnd (bound: 1 per second)
 ADV SUMMARY sample bad=0
 warnd: CLUSTER OK episode=24
+IVI| now playing "Coastal Road" | banner: DMS DISTRACTED
 warnd: CLUSTER DISTRACTED episode=25
 warnd: CLUSTER OK episode=25
 warnd: CLUSTER DISTRACTED episode=26
@@ -283,63 +281,61 @@ warnd: CLUSTER OK episode=26
 warnd: CLUSTER DISTRACTED episode=27
 warnd: CLUSTER OK episode=27
 IVI| now playing "Coastal Road" | banner: DMS OK
-warnd: CLUSTER DISTRACTED episode=28
-warnd: CLUSTER OK episode=28
-warnd: CLUSTER DISTRACTED episode=29
-warnd: CLUSTER OK episode=29
 HARNESS: ADV: never silence under combined faults
 HARNESS: world: scene closed
 IVI| now playing "Coastal Road" | banner: DMS OK
-warnd: CLUSTER DROWSY episode=30
+warnd: CLUSTER DROWSY episode=28
 IVI| now playing "Coastal Road" | banner: DMS DROWSY
 ADV drowsy_before_camd_kill PASS (DMS DROWSY)
 slm: Component 'camd' (pid 1323021) terminated by uncaught signal 9
-warnd: CLUSTER UNAVAILABLE episode=31
+warnd: CLUSTER UNAVAILABLE episode=29
 IVI| now playing "Coastal Road" | banner: DMS UNAVAILABLE
 IVI| now playing "Rain on Glass" | banner: DMS UNAVAILABLE
 ADV camd_killed_mid_warning PASS (DMS UNAVAILABLE)
-warnd: CLUSTER DROWSY episode=32
+IVI| now playing "Rain on Glass" | banner: DMS UNAVAILABLE
+warnd: CLUSTER DROWSY episode=30
 IVI| now playing "Rain on Glass" | banner: DMS DROWSY
 ADV drowsy_again_after_camd_restart PASS (DMS DROWSY)
 HARNESS: world: fault freeze
-warnd: CLUSTER UNAVAILABLE episode=33
+warnd: CLUSTER UNAVAILABLE episode=31
 IVI| now playing "Rain on Glass" | banner: DMS UNAVAILABLE
 ADV freeze_while_drowsy PASS (DMS UNAVAILABLE)
 HARNESS: world: fault none
 HARNESS: world: scene open
-warnd: CLUSTER OK episode=33
-IVI| now playing "Rain on Glass" | banner: DMS OK
+warnd: CLUSTER DROWSY episode=32
+IVI| now playing "Rain on Glass" | banner: DMS DROWSY
+warnd: CLUSTER OK episode=32
 IVI| now playing "Rain on Glass" | banner: DMS OK
 ADV ok_after_freeze PASS (DMS OK)
 slm: Component 'ivi' (pid 1097743) terminated by uncaught signal 9
 slm: Component 'camd' (pid 1826832) terminated by uncaught signal 9
-warnd: CLUSTER UNAVAILABLE episode=34
+warnd: CLUSTER UNAVAILABLE episode=33
 ADV camd_dead_while_ivi_dead PASS (DMS UNAVAILABLE)
 IVI| infotainment started pid=1933327 uid=200
 IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
-warnd: CLUSTER OK episode=34
+warnd: CLUSTER OK episode=33
 IVI| now playing "Highway Song" | banner: DMS OK
 ADV both_restarted_ok PASS (DMS OK)
 HARNESS: ADV: detector and warning owner crash mid-warning; camd crashes twice in a row
 HARNESS: world: scene closed
-warnd: CLUSTER DROWSY episode=35
+warnd: CLUSTER DROWSY episode=34
 IVI| now playing "Highway Song" | banner: DMS DROWSY
 IVI| now playing "Highway Song" | banner: DMS DROWSY
 ADV drowsy_before_visiond_kill PASS (DMS DROWSY)
 slm: Component 'visiond' (pid 1376268) terminated by uncaught signal 9
-warnd: CLUSTER UNAVAILABLE episode=36 (vision silent)
+warnd: CLUSTER UNAVAILABLE episode=35 (vision silent)
 IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
 ADV visiond_killed_mid_warning PASS (DMS UNAVAILABLE)
 IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
 IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
 ADV restarted_visiond_not_ok_while_closed PASS (DMS UNAVAILABLE)
 HARNESS: world: scene open
-warnd: CLUSTER OK episode=36
+warnd: CLUSTER OK episode=35
 IVI| now playing "Highway Song" | banner: DMS OK
 IVI| now playing "Night Drive" | banner: DMS OK
 ADV visiond_calibrates_when_eyes_open PASS (DMS OK)
 HARNESS: world: scene closed
-warnd: CLUSTER DROWSY episode=37
+warnd: CLUSTER DROWSY episode=36
 IVI| now playing "Night Drive" | banner: DMS DROWSY
 IVI| now playing "Night Drive" | banner: DMS DROWSY
 ADV drowsy_before_warnd_kill PASS (DMS DROWSY)
