@@ -1,4 +1,4 @@
-# Closed Loop: architecture
+# Eyes Only: architecture
 
 A driver-monitoring camera that can warn but can't spy. The camera frames stay inside two
 processes. From outside them, the rest of the car can read only four words: OK, DROWSY,

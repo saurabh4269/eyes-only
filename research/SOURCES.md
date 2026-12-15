@@ -1,4 +1,4 @@
-# Closed Loop: verified sources
+# Eyes Only: verified sources
 
 Date accessed for everything below: **2026-12-15**. Every quote was copied from the page as opened that day. Anything not opened and read is marked **UNVERIFIED**.
 
@@ -120,7 +120,7 @@ Deactivation (§3.1.2): "It shall be possible for the driver to manually deactiv
 
 Future work (recital 3): the Commission will "adopt by July 2027 requirements which will follow the technological progress of ADDW systems".
 
-What this means for Closed Loop: a camera DMS that (i) never identifies the driver, (ii) keeps frames only inside the closed loop, (iii) is not accessible to third parties, (iv) deletes frames right after processing, and (v) shows a failure warning when the camera fails or sees no light matches 2019/2144 Art. 6(3) plus 2023/2590 §§2.3 and 3.5 point by point. Mapping requirements to design features is fine. **Do not claim the project is "compliant" or "type-approvable"**, because that needs a type-approval test.
+What this means for Eyes Only: a camera DMS that (i) never identifies the driver, (ii) keeps frames only inside the closed loop, (iii) is not accessible to third parties, (iv) deletes frames right after processing, and (v) shows a failure warning when the camera fails or sees no light matches 2019/2144 Art. 6(3) plus 2023/2590 §§2.3 and 3.5 point by point. Mapping requirements to design features is fine. **Do not claim the project is "compliant" or "type-approvable"**, because that needs a type-approval test.
 
 ---
 

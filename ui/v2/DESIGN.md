@@ -1,4 +1,4 @@
-# Closed Loop · two systems under one glass
+# Eyes Only · two systems under one glass
 
 The key shot begins with a song playing. The player collapses to a line and the right pane goes dark. For a beat, the left pane still reads MONITOR ACTIVE. Only when the guest sends a new warning does the road pick up amber light. That short stretch of normal monitoring makes the sequence clear even with the sound off.
 

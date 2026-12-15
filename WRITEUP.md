@@ -1,4 +1,4 @@
-# Closed Loop: a driver-monitoring camera that can warn but can't spy
+# Eyes Only: a driver-monitoring camera that can warn but can't spy
 
 QNX Global Hackathon · Automotive & Mobility · QNX 8.0
 
@@ -48,7 +48,7 @@ camd ──/dev/dms/cam0──▶ visiond ──/dev/dms/warn (1 byte)──▶ 
   fault injection (unplug, freeze, stall, lens cover). On the Pi it uses the Sensor Framework
   (libcamapi).
 - **visiond** is the detector, plain C and explainable. Drowsiness is PERCLOS-style eye closure
-  against a per-driver baseline; distraction is gaze-away by face position. It also checks for
+  (the share of recent frames with the eyes closed) against a per-driver baseline; distraction is gaze-away by face position. It also checks for
   frozen, repeated, blocked and missing frames. It passes 5000 of 5000 labelled synthetic clips (`tests/run-all.sh`), including a detector restarted while the eyes are closed.
 - **warnd** owns the warning. It starts in UNAVAILABLE, watches visiond with a 1-second
   watchdog, and drives the cluster, an LED and a buzzer by itself. Infotainment can only
@@ -112,7 +112,8 @@ by design, a control) and a shared-memory scan that found no frame.
   sequence. Scanners map memory (`mmap`) as a real attacker would.
 
 **Round 2** (`ADV` lines; own table in `results/SUMMARY.md`) added newer routes and combined
-faults. Vision tried a message queue, a named semaphore, a signal value, slogger2, camctl,
+faults. Vision tried a message queue, a named semaphore, a signal value, the slogger2 system log, camd's camctl
+fault-injection channel,
 priority, the clock and out-of-vocabulary warning bytes. Infotainment tried priority, lowering warnd, signalling slm, I/O
 privilege and the clock. The 16 combined-fault checks kill camd, visiond and warnd
 mid-warning, kill camd twice, freeze the camera while drowsy, and kill camd and infotainment
@@ -167,13 +168,18 @@ terminal. With the policy, every line says DENIED. Both are in the film, replaye
   - a non-root process in a type without `nonroot` has no abilities at all;
   - a policy pushed after boot doesn't type servers that are already running.
 
-## Scope and limits
+## Limitations (not yet on hardware)
 
+- **No real camera has run.** Everything here ran in QEMU x86_64 with a simulated camera. The
+  Pi 5 build (Camera Module 3 through the Sensor Framework) compiles for aarch64le but has not
+  run on a board yet.
+- **Synthetic faces only.** The detector's thresholds were tuned and tested on synthetic clips;
+  it has not seen a real face. HARDWARE-BRINGUP.md step 9 is the protocol for that.
+- **Two covert channels stay open** in every image: named semaphores and the SIGCONT signal
+  value, between a compromised detector and compromised infotainment. Bandwidth not measured.
 - **Warnings only.** No interlock, no control of steering, braking or propulsion.
 - **Not certified.** The design follows Art. 6(3) and 2023/2590 points 2.3 and 3.5. It is not
   certified or type-approved.
-- **Simulated input.** The camera in QEMU is simulated, and the detector has not been tested on
-  real faces. HARDWARE-BRINGUP.md step 9 is the protocol for that.
 - **Not addressed:** timing side channels, and the trusted base (procnto, slm, the DMS
   processes, drivers with `mem_phys`).
 - **No performance claims.** We publish no QNX timing or performance measurements, by

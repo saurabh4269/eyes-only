@@ -1,6 +1,6 @@
-# Closed Loop · capture guide
+# Eyes Only · capture guide
 
-Run these commands from the Closed Loop repository root. Open `ui/v2/index.html` directly to see the new warning with infotainment offline. The local page needs no network, build or package install. The artwork, fonts, icons and recording travel with the directory.
+Run these commands from the Eyes Only repository root. Open `ui/v2/index.html` directly to see the new warning with infotainment offline. The local page needs no network, build or package install. The artwork, fonts, icons and recording travel with the directory.
 
 ## Stills
 

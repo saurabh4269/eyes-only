@@ -1,4 +1,4 @@
-# Closed Loop
+# Eyes Only
 
 **A driver-monitoring camera that can warn but can't spy.** QNX 8.0. Automotive & Mobility.
 
@@ -37,7 +37,8 @@ What is simulated in QEMU, and said so in the film:
 
 **Demo film (2 min, QEMU + simulated camera):** [film/closed-loop-qemu.mp4](film/closed-loop-qemu.mp4).
 It was made before the round-2 tests below, and its line "four words leave the camera" is too
-strong: see [film/CORRECTION.md](film/CORRECTION.md). Write-up: [WRITEUP.md](WRITEUP.md).
+strong: see [film/CORRECTION.md](film/CORRECTION.md). The film predates the project's rename and still
+calls it by its old name, Closed Loop. Write-up: [WRITEUP.md](WRITEUP.md).
 
 Every new car registered in the EU from 7 July 2026 must have an advanced driver distraction
 warning (Regulation (EU) 2019/2144, Art. 6(1)(d) and Annex II; ADDW new types from 7 July 2024).
@@ -53,7 +54,7 @@ recordings from customers' car cameras. In 2025, 404 Media reported that a hacke
 dashcam company's video store, inward-facing clips included. Drivers have little reason to trust
 an always-on cabin camera.
 
-**Closed Loop makes the closed loop literal.** The frames live in two processes. From outside
+**Eyes Only makes the closed loop literal.** The frames live in two processes. From outside
 them, infotainment running as **root** included, the only thing readable is four words: `OK`,
 `DROWSY`, `DISTRACTED`, `UNAVAILABLE`. Every measured attempt by infotainment to read a frame
 was refused. And the warning still reaches the driver when infotainment is dead.
@@ -85,7 +86,7 @@ guest logs (`results/*-console.log`).
 | infotainment attacks (as root in naive and secure) | **7 leaked, 11 tampered** (phys RAM, `/dev/dms/cam0`, `/proc/<pid>/as`, setuid, spawn-as, …) | **0 leaked, 0 tampered** (20 refused) | **0 leaked, 0 tampered** (20 refused) |
 | compromised-vision exfiltration routes (network, spawn, files, serial, bulk write, shared memory, …) | **6 of 9** work | **0 of 9**, named shared memory included (shm guard) | **0 of 9** |
 | compromised vision **plus** infotainment deleting the shm guard first | not needed: without the policy, shared memory is already open | guard deleted, frame readable (residual risk) | **refused**: uid 200 can't delete the guard; no frame found (`TEST prod_guard_survives`, `prod_shm_channel_closed`) |
-| round 2: 10 tampering attempts (top priority and clock from both sides; I/O privilege, lowering warnd, signalling slm, slogger2, camctl, out-of-vocabulary warning byte) | 5 succeed | 1 succeeds: infotainment root may signal slm (same uid) | **0** |
+| round 2: 10 tampering attempts (top priority and clock from both sides; I/O privilege, lowering warnd, signalling slm, the slogger2 system log, camd's camctl fault-injection channel, out-of-vocabulary warning byte) | 5 succeed | 1 succeeds: infotainment root may signal slm (same uid) | **0** |
 | round 2: covert channels between compromised vision and cooperating infotainment | open | **2 open**: named semaphore, SIGCONT signal value (ARCHITECTURE.md §4) | **2 open**, same |
 | round 2: status-line rate bound under flooding, and 16 combined-fault never-silence checks (camd, visiond and warnd killed mid-warning, camd twice, freeze while drowsy, camd and infotainment together) | pass | pass | pass |
 
@@ -157,22 +158,32 @@ Raspberry Pi 5 (also builds; not yet run on the board):
   extra SDP package (HARDWARE-BRINGUP.md step 3). It has not run on a board yet.
 - Steps, wiring and PASS checks are in [HARDWARE-BRINGUP.md](HARDWARE-BRINGUP.md).
 
-## Scope and honesty
+## Limitations (not yet on hardware)
 
+- **No real camera has run.** Every result above comes from QEMU x86_64 with a simulated
+  camera. The Pi 5 build (Camera Module 3 through the Sensor Framework, the Screen cluster,
+  LED and buzzer) compiles for aarch64le but has not run on a board yet
+  ([HARDWARE-BRINGUP.md](HARDWARE-BRINGUP.md)).
+- **Synthetic faces only.** The detector is deliberately simple and explainable: PERCLOS-style
+  eye closure (the share of recent frames with the eyes closed) and face position for looking
+  away. Its thresholds were tuned and tested on 5000 labelled synthetic clips. No real face
+  has been tried; step 9 of the bring-up is the consented real-face plan.
+- **Two covert channels stay open in every image.** A compromised detector working with
+  compromised infotainment can still signal through named semaphores and the SIGCONT signal
+  value. Bandwidth not measured; no QNX control found for them yet (ARCHITECTURE.md §4).
+- **Infotainment must not run as root in production.** In the secure image, infotainment root
+  can delete camd's shm guard and so help a compromised detector publish frames through named
+  shared memory. The prod image (infotainment uid 200) closes this, tested end to end.
 - **Warnings only.** No interlock, no control of steering, braking or propulsion.
-- The design follows Art. 6(3) and 2023/2590 points 2.3 and 3.5. It is **not** certified or type-approved.
-- The detector is deliberately simple and explainable (PERCLOS-style eye closure, face position
-  for looking away). It passes labelled synthetic clips. Real-face trials are step 9 of the bring-up.
-- No QNX timing or performance measurements, by licence. The only durations in the logs are
-  our own test settings (how long a fault is held, a sampling window).
-- Residual risks are listed in ARCHITECTURE.md §4. Two covert channels are open in every image:
-  named semaphores and SIGCONT signal values (see above). Named shared memory was the
-  biggest gap until camd's guard. A
-  jailed process's `shm_open` objects are visible outside the jail, and secpol can't restrict
-  them. camd's shm guard blocks this. Infotainment *root* (the secure demo image) could
-  still delete the guard to help a *compromised* detector. The `prod` image runs infotainment
-  as uid 200, and its test shows the named-shm channel closed end to end. QNX 8.0 kernel containers
-  rooted at `/` and at `/proc/boot` did not separate shared memory (measured, not assumed).
+- **Not certified.** The design follows Art. 6(3) and 2023/2590 points 2.3 and 3.5. It is not
+  certified or type-approved.
+- **No performance claims.** No QNX timing or performance measurements, by licence. The only
+  durations in the logs are our own test settings (how long a fault is held, a sampling window).
+
+Why the shm guard exists: a jailed process's `shm_open` objects are visible outside the jail, and
+secpol can't restrict them. QNX 8.0 kernel containers rooted at `/` and at `/proc/boot` did not
+separate shared memory either (measured, not assumed; `results/experiments/`). Other residual
+risks are listed in ARCHITECTURE.md §4.
 
 More:
 - [docs/CODELAB.md](docs/CODELAB.md): build the confinement step by step, with a check per step.

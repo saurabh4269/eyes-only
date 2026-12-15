@@ -1,4 +1,4 @@
-# Codelab: a camera that can warn but can't spy (QNX 8.0 secpol)
+# Eyes Only codelab: a camera that can warn but can't spy (QNX 8.0 secpol)
 
 You will take a small driver-monitoring pipeline and confine its camera frames with a QNX 8.0
 security policy. At the end, even **root** in the infotainment domain can't read a frame,

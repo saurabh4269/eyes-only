@@ -1,4 +1,4 @@
-# Closed Loop: hardware bring-up (Raspberry Pi 5 + Camera Module 3 + HDMI + LED/buzzer)
+# Eyes Only: hardware bring-up (Raspberry Pi 5 + Camera Module 3 + HDMI + LED/buzzer)
 
 ## First 10 minutes
 
@@ -116,7 +116,7 @@ and `/dev/gpio/msg` exist.
 *If it fails:* `sensor` only starts when Screen is up *(research)*. Check the HDMI cable, then
 `sudo slog2info -b sensor_service`.
 
-## 2. Hardware smoke tests (no Closed Loop code yet)
+## 2. Hardware smoke tests (no Eyes Only code yet)
 
 ```sh
 sudo gpio-rp1 set 16 op pn dh ; sleep 1 ; sudo gpio-rp1 set 16 dl    # LED on 1 s
@@ -215,7 +215,7 @@ That is correct: nothing confines the camera data yet.
 
 Then switch to the real camera:
 
-Stop Closed Loop first. **Don't `slay slm`**: the QSTI may run its own slm. Stop only ours
+Stop Eyes Only first. **Don't `slay slm`**: the QSTI may run its own slm. Stop only ours
 (it was started with `-n /dev/slm-closed-loop`; the `pidin ar` column layout is *check on
 board*), then its four programs:
 
@@ -295,7 +295,7 @@ cat /dev/dms/status
 custom-target-image tooling (`mkqnximage ... --policy=<path>`, *(research)*). The order matters:
 1. `secpolpush`.
 2. Start `sensor` with `on -T ss_t`, `screen` with `on -T screen_t` and `rpi_gpio` with `on -T gpio_t`.
-3. Start Closed Loop with `run.sh --policy`. Drop its `secpolpush`, which the image has already done.
+3. Start Eyes Only with `run.sh --policy`. Drop its `secpolpush`, which the image has already done.
 
 **PASS (7b):** `pidin -F "%a %N %_"` (the `_` format is the security type) shows `sensor`, `screen` and `rpi_gpio` with
 their types rather than the default type, and step 8 passes on this image.
