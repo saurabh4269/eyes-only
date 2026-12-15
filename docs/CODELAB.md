@@ -15,8 +15,8 @@ Code: this repository. Time: about an hour, most of it waiting for QEMU.
   `QNX_WRAPPER` to a script that runs `<cmd>` in `<dir>` (`$QNX_WRAPPER <dir> '<cmd>'`);
   `tests/boot.sh` uses it.
 - `qemu-system-x86_64` and Python 3 on the host.
-- This repository: `make host-test` should print `CLIPS TOTAL 475/475 PASS` (a quick set;
-  `tests/run-all.sh` runs 3800 clips).
+- This repository: `make host-test` should print `CLIPS TOTAL 625/625 PASS` (a quick set;
+  `tests/run-all.sh` runs 5000 clips).
 
 ## The pipeline
 

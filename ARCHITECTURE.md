@@ -174,7 +174,7 @@ below). Signalling slm stays open only while infotainment runs as root (residual
    `screen`, `rpi_gpio`) untyped. The demo image must type them from boot; see
    `HARDWARE-BRINGUP.md` step 7.
 5. **The detector is simple** (eye-band darkness against a per-driver baseline, PERCLOS over 30
-   frames, gaze-away by face position). It passes 3800 labelled synthetic clips (19 scenarios × 200 random faces). It has not been
+   frames, gaze-away by face position). It passes 5000 labelled synthetic clips (25 scenarios × 200 random faces). It has not been
    tested on real faces yet; `HARDWARE-BRINGUP.md` step 9 is the protocol for that.
 
 6. **Named semaphores: a covert channel (found in round 2, open).** A jailed `sem_open("/x")`

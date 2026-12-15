@@ -3,3 +3,4 @@ build/
 *.ifs
 .env
 __pycache__/
+BRIEF.md

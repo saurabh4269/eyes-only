@@ -20,6 +20,10 @@
 #define FPS 10
 #define FRZ 100   /* pseudo-kind: freeze (repeat last frame + seq) */
 #define MISS 101  /* pseudo-kind: no frame delivered               */
+#define RPTB 102  /* pseudo-kind: same bytes again, new sequence number (replayed/stuck sensor) */
+#define RPTS 103  /* pseudo-kind: new image, same sequence number (stuck counter)             */
+#define FLAT 104  /* pseudo-kind: flat mid-grey frame (fogged lens, constant sensor output)   */
+#define LOWC 105  /* pseudo-kind: attentive face at 15% contrast (too dim to find a face)      */
 
 struct seg { int kind; double dur; };
 /* expectation: from t0 to t1 the state must (must=1) or must not (must=0) be `state` at every frame;
@@ -71,6 +75,22 @@ static const struct clip clips[] = {
       {{5.5, 7.9, DMS_UNAVAILABLE, ALWAYS}, {9.5, 12, DMS_UNAVAILABLE, NEVER}, {9.5, 12, DMS_OK, SOMETIME}} },
     { "start_with_eyes_closed", {{SC_CLOSED, 6}, {SC_OPEN, 6}},                  /* detector (re)starts mid-drowsiness */
       {{0, 6, DMS_OK, NEVER}, {9, 12, DMS_OK, ALWAYS}} },
+    /* detector branches found untaken by gcov (round 4); labels written before the first run */
+    { "replayed_bytes",   {{SC_OPEN, 5}, {RPTB, 3}, {SC_OPEN, 4}},              /* same image, counter moving */
+      {{5.8, 7.9, DMS_UNAVAILABLE, ALWAYS}, {10, 12, DMS_OK, ALWAYS}} },
+    { "stuck_counter",    {{SC_OPEN, 5}, {RPTS, 3}, {SC_OPEN, 4}},              /* new images, counter stuck */
+      {{5.8, 7.9, DMS_UNAVAILABLE, ALWAYS}, {10, 12, DMS_OK, ALWAYS}} },
+    { "flat_grey",        {{SC_OPEN, 5}, {FLAT, 3}, {SC_OPEN, 4}},              /* fogged lens */
+      {{5.5, 7.9, DMS_UNAVAILABLE, ALWAYS}, {10, 12, DMS_OK, ALWAYS}} },
+    /* first label said "never OK from 6 s"; that contradicted the designed glance tolerance
+       (DET_AWAY_RUN, see glance_1s). Corrected to "no OK once the tolerance has passed"; the warning
+       is DISTRACTED (no face found) or, on some faces, UNAVAILABLE (image unusable): both are warnings. */
+    { "low_contrast",     {{SC_OPEN, 5}, {LOWC, 4}},                            /* can't find the face */
+      {{7.5, 9, DMS_OK, NEVER}} },
+    { "empty_seat_first", {{SC_NOFACE, 5}, {SC_OPEN, 6}},                       /* nobody to calibrate on yet */
+      {{0, 5, DMS_UNAVAILABLE, ALWAYS}, {8, 11, DMS_OK, ALWAYS}} },
+    { "away_right_after_calibration", {{SC_OPEN, 1.5}, {SC_AWAY, 4}, {SC_OPEN, 4}},
+      {{2, 5.5, DMS_DISTRACTED, SOMETIME}, {7.5, 9.5, DMS_OK, ALWAYS}} },
     { "frames_stop_10s",  {{SC_OPEN, 5}, {MISS, 10}},                           /* a long outage never flips back to OK */
       {{5.5, 14.9, DMS_UNAVAILABLE, ALWAYS}} },
 };
@@ -95,6 +115,19 @@ static int run_clip(const struct clip *c, uint32_t seed, int verbose)
                 st = det_missing(&d, &o, "no frame");
             else if (c->segs[s].kind == FRZ)
                 st = det_step(&d, img, DMS_W, DMS_H, seq, &o);
+            else if (c->segs[s].kind == RPTB)
+                st = det_step(&d, img, DMS_W, DMS_H, ++seq, &o);
+            else if (c->segs[s].kind == RPTS) {
+                scene_render(img, DMS_W, DMS_H, SC_OPEN, t, seq, &p, &rng);
+                st = det_step(&d, img, DMS_W, DMS_H, seq, &o);
+            } else if (c->segs[s].kind == FLAT) {
+                memset(img, 128, sizeof img);
+                st = det_step(&d, img, DMS_W, DMS_H, ++seq, &o);
+            } else if (c->segs[s].kind == LOWC) {
+                scene_render(img, DMS_W, DMS_H, SC_OPEN, t, ++seq, &p, &rng);
+                for (size_t i = 0; i < sizeof img; i++) img[i] = (uint8_t)(110 + (img[i] - 110) * 15 / 100);
+                st = det_step(&d, img, DMS_W, DMS_H, seq, &o);
+            }
             else {
                 seq++;
                 scene_render(img, DMS_W, DMS_H, c->segs[s].kind, t, seq, &p, &rng);

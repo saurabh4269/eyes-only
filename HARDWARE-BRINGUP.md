@@ -25,7 +25,7 @@ of it has been seen working on a Pi.
 |---|---|---|
 | 1 Boot QSTI | TAGID `QNXOS_805…`; `sensor`, `screen` running; `/dev/sensor/camera3`, `/dev/gpio/msg` exist | ☐ |
 | 2 Smoke | LED lights, buzzer beeps, live camera view on HDMI | ☐ |
-| 0 Host | `make host-test` prints `CLIPS TOTAL 475/475 PASS` | ☐ |
+| 0 Host | `make host-test` prints `CLIPS TOTAL 625/625 PASS` | ☐ |
 | 3 Build | `make ARCH=aarch64le` (and `CAMAPI=1`) with no warnings; 11 programs in `build/aarch64le/` | ☐ |
 | 4 Deploy | `ls closed-loop` on the Pi lists all 9 files | ☐ |
 | 5 Run, no policy | status OK → DROWSY → DISTRACTED → OK, mock then real camera; ring dashed red | ☐ |
@@ -33,6 +33,7 @@ of it has been seen working on a Pi.
 | 7a/7b Policy | warnd says `policy ACTIVE`; ring solid green; 7b: `sensor`/`screen`/`rpi_gpio` typed | ☐ |
 | 8 Attacks | `PEEK SUMMARY leaked=0 tampered=0`; both `dd` fail; naive control leaks | ☐ |
 | 8b Round 2 | `ADV` lines match the QEMU table (`results/SUMMARY.md`), message queues included | ☐ |
+| 9a Calibration | 5+ consenting people: open median ≥ 0.03, closed ≤ 0.013; restart while closed never says OK | ☐ |
 | 9 Real clips | table in `results/pi5-clips.md` with counts | ☐ |
 
 ## 0. Parts
@@ -72,7 +73,7 @@ git clone <this repository> closed-loop && cd closed-loop
 make host-test
 ```
 
-**PASS:** the last lines are `CLIPS TOTAL 475/475 PASS` and eight `RENDER ... PASS` lines (the
+**PASS:** the last lines are `CLIPS TOTAL 625/625 PASS` and eight `RENDER ... PASS` lines (the
 Pi cluster drawing, checked on the host). This needs only a host C compiler with zlib, no SDP.
 
 ## 1. Flash and boot the QSTI
@@ -221,7 +222,7 @@ Turn your head away for 3 s: DISTRACTED. Cover the lens with a hand: UNAVAILABLE
 - `camera_open` error → camd is not in group 521. run.sh passes `-U 101:521`; check the `sensor -U` list from step 1.
 - The detector was tuned on synthetic faces. If eyes-closed is missed in real light, adjust the
   eye-band threshold in `src/vision/detect.c` (`det_step`). Then re-run `make host-test`
-  (`CLIPS TOTAL 475/475 PASS`; `tests/run-all.sh` runs 3800) before you trust the change.
+  (`CLIPS TOTAL 625/625 PASS`; `tests/run-all.sh` runs 5000) before you trust the change.
 
 ## 6. Never silence: camera loss on real hardware
 
@@ -326,6 +327,62 @@ and `ADV SUMMARY ivi bad=2`.
 The QEMU image has no message-queue service (`v_mq_publish NONE`). The QSTI may run one. If
 `i_mq_read` says SHARED or LEAKED on the board, that is a new hole: record it next to the named
 semaphore residual in ARCHITECTURE.md §4.
+
+## 9a. Real faces: the eyes-open calibration threshold
+
+**Why.** visiond learns each driver's "eyes open" baseline from its first 15 frames with a face, and
+since round 3 it accepts the baseline only if the eye band looks open: `DET_CALIB_MIN_DARK = 0.02`
+in `src/vision/detect.h`. Without that check, a visiond restarted while the driver's eyes were closed
+learned "closed" as normal and said OK. The value 0.02 comes from **synthetic** faces (open-eye
+baselines ≥ 0.049, closed ≤ 0.0064). This step checks it on real faces before anyone relies on it.
+
+**Consent first.** Read this to each participant and get a yes (written or recorded) before the camera is on:
+
+> "This tests a driver-drowsiness monitor. The camera looks at your face, but no picture or video
+> is saved, shown or sent anywhere: the program only writes down a few numbers per second about how
+> dark your eye area looks. We note your participant code (like P3), not your name. You can stop at
+> any time, and we will delete your numbers if you ask. Do you agree to take part?"
+
+Participants must be adults. Stop if anyone is uncomfortable. Never film this step.
+
+**Who and how.** At least **5 participants**, between them covering glasses on and off, different
+eye shapes and skin tones. Each one sits in the driver position about 60 cm from the camera, in
+two lighting conditions: normal room light, and dim (lights off; with the NoIR camera, the IR lamp on).
+
+```sh
+sudo ./run.sh --camera sensor --vision-verbose | tee p3-room.log
+```
+
+Per participant and per lighting condition, with a second person calling the timing:
+1. **Eyes open**, looking at the "road" past the camera, for **30 s**. That gives about **300
+   frames**, logged as about 30 `visiond: face=1 ... dark=...` lines.
+2. **Eyes closed** for **10 s** (about 100 frames, 10 lines).
+3. Mark the boundary: `echo MARK` in a second terminal, or note the line count.
+
+Then take the **median** of the open-eye `dark` values and the **median** of the closed-eye values (lines with `face=1` only):
+
+```sh
+grep 'visiond: face=1' p3-room.log | sed 's/.*dark=\([0-9.]*\).*/\1/' > p3-room.dark   # split at the mark by hand
+```
+
+**PASS (threshold):** for every participant and condition, open-eye median ≥ **0.03** (1.5 × the
+threshold) and closed-eye median ≤ **0.013** (threshold ÷ 1.5).
+
+**PASS (behaviour):** with one participant, in each lighting condition:
+- Eyes open, `sudo slay -9 visiond`: after slm restarts it, the status returns to `DMS OK`.
+- Eyes closed, `sudo slay -9 visiond`: read `cat /dev/dms/status` once a second for 10 s. It must
+  **never** print `DMS OK`; `DMS UNAVAILABLE` is correct. Open the eyes: `DMS OK`. Close them again: `DMS DROWSY`.
+
+*If it fails:*
+- The ranges don't overlap, but the margin is short → set `DET_CALIB_MIN_DARK` to the geometric
+  mean of the highest closed median and the lowest open median. Re-run `make host-test`
+  (`CLIPS TOTAL 625/625 PASS`), then this step.
+- The ranges overlap → an absolute threshold doesn't separate real eyes. Don't ship it. Record it
+  as a finding in ARCHITECTURE.md §4. The detector needs another open-eye check (for example,
+  waiting for a blink).
+
+**Record** in `results/pi5-calibration.md`: participant code, glasses yes/no, lighting, open median,
+closed median, PASS/FAIL, plus the behaviour checks as PASS/FAIL. Numbers and codes only: no names, no images, no timings.
 
 ## 9. Labelled real clips (pass/fail only)
 

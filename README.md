@@ -111,7 +111,7 @@ You need:
 ```sh
 source ~/qnx800/qnxsdp-env.sh       # QNX SDP 8.0 on PATH
 
-make host-test                      # detector on 475 labelled synthetic clips + cluster render checks (run-all: 3800)
+make host-test                      # detector on 625 labelled synthetic clips + cluster render checks (run-all: 5000)
 make ARCH=x86_64                    # qcc -Vgcc_ntox86_64 -> build/x86_64/{camd,visiond,warnd,ivi,peek,exfil,...}
 tests/boot.sh secure                # policy + IFS image (mkifs), boots it in QEMU, runs image/harness.sh
 tests/run-all.sh                    # all of it: host clips + naive, secure and prod images -> results/SUMMARY.md

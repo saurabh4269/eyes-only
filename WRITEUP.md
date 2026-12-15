@@ -49,7 +49,7 @@ camd ──/dev/dms/cam0──▶ visiond ──/dev/dms/warn (1 byte)──▶ 
   (libcamapi).
 - **visiond** is the detector, plain C and explainable. Drowsiness is PERCLOS-style eye closure
   against a per-driver baseline; distraction is gaze-away by face position. It also checks for
-  frozen, repeated, blocked and missing frames. It passes 3800 of 3800 labelled synthetic clips (`tests/run-all.sh`), including a detector restarted while the eyes are closed.
+  frozen, repeated, blocked and missing frames. It passes 5000 of 5000 labelled synthetic clips (`tests/run-all.sh`), including a detector restarted while the eyes are closed.
 - **warnd** owns the warning. It starts in UNAVAILABLE, watches visiond with a 1-second
   watchdog, and drives the cluster, an LED and a buzzer by itself. Infotainment can only
   read its four-word status line, which changes at most once per second.

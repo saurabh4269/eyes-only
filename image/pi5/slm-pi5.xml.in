@@ -18,7 +18,7 @@
   </SLM:component>
   <SLM:component name="visiond">
     <SLM:command>@DIR@/visiond</SLM:command>
-    <SLM:args>-r /dev/dms</SLM:args>
+    <SLM:args>@VISARGS@</SLM:args>
     @TYPE_VISION@
     <SLM:user>102:102</SLM:user>
     <SLM:stdin>/dev/null</SLM:stdin>
