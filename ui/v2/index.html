@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Closed Loop · Driver monitor</title>
+  <link rel="stylesheet" href="cluster.css">
+  <script defer src="assets/icons.js"></script>
+  <script defer src="recording.js"></script>
+  <script defer src="cluster.js"></script>
+</head>
+<body>
+  <main id="stage">
+    <header>
+      <div class="brand"><i data-icon="infinity"></i>Closed Loop</div>
+      <div class="disclosure">QNX 8.0 · QEMU · simulated camera</div>
+    </header>
+
+    <section class="bezel" aria-label="Instrument cluster">
+      <div class="glass">
+        <section class="monitor" aria-label="Driver monitor">
+          <img class="road" src="assets/road.png" alt="">
+          <div class="light"></div>
+          <div class="rail">
+            <div><i data-icon="activity"></i>Driver monitor</div>
+            <div id="policy"><i id="shield"></i><span id="protection"></span></div>
+          </div>
+          <div class="message" role="status">
+            <i id="symbol"></i>
+            <h1 id="warning"></h1>
+            <div id="advice"></div>
+          </div>
+        </section>
+
+        <section class="ivi" aria-label="Infotainment">
+          <div class="rail">
+            <div>Infotainment</div>
+            <i id="ivi-icon"></i>
+          </div>
+          <div id="media">
+            <img class="cover" src="assets/moon.png" alt="">
+            <div class="playing">Now playing</div>
+            <strong id="track"></strong>
+            <div class="transport" aria-hidden="true">
+              <i data-icon="skip-back"></i><i data-icon="pause"></i><i data-icon="skip-forward"></i>
+            </div>
+          </div>
+          <div id="dead">
+            <i data-icon="power"></i>
+            <strong>Offline</strong>
+            <div>Infotainment stopped</div>
+          </div>
+          <div id="audit">
+            <div class="who" id="who"></div>
+            <div id="routes"></div>
+          </div>
+          <div class="shutter"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="narration" aria-live="polite" aria-label="Film narration">
+      <div id="story">
+        <h2 id="verdict"></h2>
+        <p id="reason"></p>
+      </div>
+      <div id="counter">
+        <div>Frames leaked</div>
+        <output id="leaks"></output>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

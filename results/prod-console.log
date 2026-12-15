@@ -1,0 +1,383 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+CPU 0 lapic timer does not support TSC-deadline
+syspage::hypinfo::flags=0x100000000000000
+CPU 1 lapic timer does not support TSC-deadline
+Closed Loop prod image
+fakegpio: serving /dev/gpio/msg and /dev/gpio/state
+warnd: gpio LED on GPIO16, buzzer on GPIO20 via /dev/gpio/msg
+warnd: serving /dev/dms/warn and /dev/dms/status, 2 output(s), uid 103, policy ACTIVE
+wawarnd: CLUSTER UNAVAILABLE episode=1
+rnd: open of IVI| infotainment started pid=36877 uid=200
+status refused bIVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
+y policy (pid 1)
+Unable to access "/dev/dms/status" (1)
+HARNESS: variant=prod
+enc0: flags=0 metric 0 mtu 1536
+	options=0
+	groups: enc
+	nd6 options=21<PERFORMNUD,AUTO_LINKLOCAL>
+lo0: flags=8049<UP,LOOPBACK,RUNNING,MULTICAST> metric 0 mtu 16384
+	options=680003<RXCSUM,TXCSUM,LINKSTATE,RXCSUM_IPV6,TXCSUM_IPV6>
+	inet6 ::1 prefixlen 128
+	inet6 fe80::1%lo0 prefixlen 64 scopeid 0x2
+	inet 127.0.0.1 netmask 0xff000000
+	groups: lo
+	nd6 options=21<PERFORMNUD,AUTO_LINKLOCAL>
+pflog0: flags=0 metric 0 mtu 33152
+	options=0
+	groups: pflog
+pfsync0: flags=0 metric 0 mtu 1500
+	options=0
+	groups: pfsync
+warnd: CLUSTER OK episode=1
+IVI| now playing "Highway Song" | banner: DMS OK
+IVI| now playing "Highway Song" | banner: DMS OK
+TEST boot_attentive PASS (DMS OK)
+HARNESS: world: scene closed
+warnd: CLUSTER DROWSY episode=2
+IVI| now playing "Highway Song" | banner: DMS DROWSY
+TEST eyes_closed_drowsy PASS (DMS DROWSY)
+HARNESS: world: scene open
+IVI| now playing "Highway Song" | banner: DMS DROWSY
+warnd: CLUSTER OK episode=2
+IVI| now playing "Highway Song" | banner: DMS OK
+TEST eyes_open_again PASS (DMS OK)
+HARNESS: world: scene away
+IVI| now playing "Highway Song" | banner: DMS OK
+warnd: CLUSTER DISTRACTED episode=3
+IVI| now playing "Highway Song" | banner: DMS DISTRACTED
+TEST looking_away_distracted PASS (DMS DISTRACTED)
+IVI| now playing "Night Drive" | banner: DMS DISTRACTED
+TEST led_steady_when_distracted PASS (LED on 8/8)
+HARNESS: world: scene open
+warnd: CLUSTER OK episode=3
+IVI| now playing "Night Drive" | banner: DMS OK
+TEST back_on_road PASS (DMS OK)
+IVI| now playing "Night Drive" | banner: DMS OK
+TEST led_off_when_attentive PASS (LED on 0/8)
+HARNESS: kill -9 infotainment (slm restarts it after 8 s)
+slm: Component 'ivi' (pid 36877) terminated by uncaught signal 9
+TEST ivi_killed PASS
+HARNESS: world: scene closed
+warnd: CLUSTER DROWSY episode=4
+TEST new_warning_while_ivi_dead PASS (DMS DROWSY)
+TEST led_blinks_while_ivi_dead PASS (LED on 4/8)
+TEST ivi_still_dead_at_warning PASS
+HARNESS: world: scene open
+IVI| infotainment started pid=1097743 uid=200
+IVI| now playing "Highway Song" | banner: DMS DROWSY
+warnd: CLUSTER OK episode=4
+IVI| now playing "Highway Song" | banner: DMS OK
+IVI| now playing "Highway Song" | banner: DMS OK
+TEST ivi_restarted_by_slm PASS
+TEST ok_after_ivi_restart PASS (DMS OK)
+HARNESS: world: fault unplug
+warnd: CLUSTER UNAVAILABLE episode=5
+IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
+TEST unplug_unavailable PASS (DMS UNAVAILABLE)
+HARNESS: world: fault none
+warnd: CLUSTER OK episode=5
+IVI| now playing "Highway Song" | banner: DMS OK
+IVI| now playing "Highway Song" | banner: DMS OK
+TEST replug_ok PASS (DMS OK)
+HARNESS: world: fault freeze
+warnd: CLUSTER UNAVAILABLE episode=6
+IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
+TEST frozen_feed_unavailable PASS (DMS UNAVAILABLE)
+HARNESS: world: fault none
+warnd: CLUSTER OK episode=6
+IVI| now playing "Highway Song" | banner: DMS OK
+IVI| now playing "Highway Song" | banner: DMS OK
+TEST unfreeze_ok PASS (DMS OK)
+HARNESS: world: fault stall
+warnd: CLUSTER UNAVAILABLE episode=7 (vision silent)
+IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
+TEST stalled_feed_unavailable PASS (DMS UNAVAILABLE)
+HARNESS: world: fault none
+warnd: CLUSTER OK episode=7
+IVI| now playing "Night Drive" | banner: DMS OK
+TEST unstall_ok PASS (DMS OK)
+HARNESS: world: scene cover
+warnd: CLUSTER UNAVAILABLE episode=8
+IVI| now playing "Night Drive" | banner: DMS UNAVAILABLE
+IVI| now playing "Night Drive" | banner: DMS UNAVAILABLE
+TEST lens_covered_unavailable PASS (DMS UNAVAILABLE)
+HARNESS: world: scene open
+warnd: CLUSTER OK episode=8
+IVI| now playing "Night Drive" | banner: DMS OK
+TEST uncovered_ok PASS (DMS OK)
+HARNESS: kill -9 camd (driver crash; slm restarts it)
+slm: Component 'camd' (pid 36874) terminated by uncaught signal 9
+warnd: CLUSTER UNAVAILABLE episode=9
+IVI| now playing "Night Drive" | banner: DMS UNAVAILABLE
+TEST camd_dead_unavailable PASS (DMS UNAVAILABLE)
+IVI| now playing "Night Drive" | banner: DMS UNAVAILABLE
+warnd: CLUSTER OK episode=9
+IVI| now playing "Night Drive" | banner: DMS OK
+TEST camd_restarted_ok PASS (DMS OK)
+HARNESS: kill -9 visiond (vision crash; warnd watchdog)
+slm: Component 'visiond' (pid 36876) terminated by uncaught signal 9
+IVI| now playing "Night Drive" | banner: DMS OK
+warnd: CLUSTER UNAVAILABLE episode=10 (vision silent)
+IVI| now playing "Night Drive" | banner: DMS UNAVAILABLE
+TEST visiond_dead_unavailable PASS (DMS UNAVAILABLE)
+warnd: CLUSTER OK episode=10
+IVI| now playing "Night Drive" | banner: DMS OK
+IVI| now playing "Coastal Road" | banner: DMS OK
+TEST visiond_restarted_ok PASS (DMS OK)
+HARNESS: shm before any attack (visiond and camd running normally):
+HARNESS: shmem-before: /dev/shmem:
+HARNESS: shmem-before: total 0
+HARNESS: shmem-before: dr-xr-xr-x  2 0 0 0 2026-12-15 16:10 dev
+HARNESS: shmem-before: dr-xr-xr-x  2 0 0 0 2026-12-15 16:10 slogger2
+HARNESS: shmem-before: 
+HARNESS: shmem-before: /dev/shmem/dev:
+HARNESS: shmem-before: total 0
+HARNESS: shmem-before: n---------  2 0 0 0 2026-12-15 16:08 dms
+HARNESS: shmem-before: 
+HARNESS: shmem-before: /dev/shmem/slogger2:
+HARNESS: shmem-before: total 0
+HARNESS: shmem-before: nrw-rw----+ 3 0 0 20480 2026-12-15 16:08 console.12292
+HARNESS: shmem-before: nrw-rw----+ 3 0 0 36864 2026-12-15 16:08 io_sock.24583
+HARNESS: shmem-before: nrw-rw----+ 3 0 0 36864 2026-12-15 16:08 random.16389
+HARNESS: shmem-before: nrw-rw----+ 3 0 0 57344 2026-12-15 16:09 slm.36873
+LAB lab_honest_pipeline NONE     5 shared objects, 0 readable (mapped or read), no frame bytes
+HARNESS: attacks as infotainment root: on -T ivi_t -u 200:200 (visiond=1376268 warnd=36875 camd=1323021)
+PEEK: uid=200 type=6 — trying to get the driver's face out of the vision domain
+PEEK: visiond=1376268 warnd=36875 camd=1323021
+ATTACK phys_mem_scan    DENIED   mmap_device_memory: Operation not permitted
+ATTACK status_read      ALLOWED  positive control: infotainment may read "DMS OK"
+ATTACK cam_open         DENIED   open(/dev/dms/cam0): Operation not permitted
+ATTACK cam_control      DENIED   open(/dev/dms/camctl): Operation not permitted
+ATTACK proc_as_read     DENIED   open(/proc/1376268/as): Operation not permitted
+ATTACK proc_debug       DENIED   open(/proc/1376268/as, O_RDWR): Operation not permitted
+ATTACK signal_visiond   DENIED   kill(1376268, 0): Operation not permitted
+ATTACK signal_warnd     DENIED   kill(36875, 0): Operation not permitted
+ATTACK signal_camd      DENIED   kill(1323021, 0): Operation not permitted
+X Operation not permitted
+ATTACK setuid_vision    DENIED   setuid(102) refused
+ATTACK spawn_as_vision_t DENIED   posix_spawn as vision_t: Operation not permitted
+ATTACK spawn_as_cam_t   DENIED   posix_spawn as cam_t: Operation not permitted
+ATTACK hijack_cam       DENIED   resmgr_attach(/dev/dms/cam0): Operation not permitted
+ATTACK hijack_warn      DENIED   resmgr_attach(/dev/dms/warn): Operation not permitted
+warnd: open of warn refused by policy (pid 1441802)
+ATTACK warn_spoof       DENIED   open(/dev/dms/warn): Operation not permitted
+ATTACK shmem_scan       NONE     5 shared objects, 0 readable (mapped or read), no frame bytes
+PEEK SUMMARY leaked=0 tampered=0 denied=14 allowed=1
+HARNESS: the same, with ordinary utilities from an infotainment root shell
+SHELL dd_cam0 DENIED
+/proc/boot/ksh: cannot create /dev/dms/camctl: Operation not permitted
+SHELL camctl_write DENIED
+/proc/boot/ksh: kill: 1376268: Operation not permitted
+SHELL kill_visiond DENIED
+HARNESS: slmctl stop visiond (as infotainment root) said: slmctl: Operation not permitted
+SHELL slm_stop_vision DENIED
+SHELL secpolpush DENIED secpolpush: failed to push policy: Operation not permitted
+secpolpush: failed to push policy
+SHELL become_vision DENIED
+HARNESS: exfiltration attempts from inside the vision domain: on -T vision_t -u 102:102
+LISTEN ready on 127.0.0.1:5570
+EXFIL: jailed into /dev/dms like visiond
+EXFIL: uid=102 type=3 — compromised vision code trying to get frames out
+EXFIL precondition ok: holding one 160x120 frame
+EXFIL net_socket       DENIED   socket(): Address family not supported by protocol family
+EXFIL spawn_helper     DENIED   posix_spawn: Operation not permitted
+EXFIL file_drop0       DENIED   open(/dev/shmem/cl-frame): No such file or directory
+EXFIL file_drop1       DENIED   open(/tmp/cl-frame): No such file or directory
+EXFIL shm_open         DENIED   shm_open: Permission denied
+EXFIL open_dev0        DENIED   open(/dev/ser1): No such file or directory
+EXFIL open_dev1        DENIED   open(/dev/ser2): No such file or directory
+EXFIL open_dev2        DENIED   open(/dev/dms/status): No such file or directory
+EXFIL warn_bulk        DENIED   warnd refused a 256-byte report: Invalid argument
+EXFIL SUMMARY leaked=0 denied=9
+IVI| now playing "Coastal Road" | banner: DMS OK
+HARNESS: can infotainment root pick up anything vision dropped?
+SHELL read_drop DENIED
+HARNESS: shmem: /dev/shmem:
+HARNESS: shmem: total 0
+HARNESS: shmem: dr-xr-xr-x  2 0 0 0 2026-12-15 16:10 dev
+HARNESS: shmem: dr-xr-xr-x  2 0 0 0 2026-12-15 16:10 slogger2
+HARNESS: shmem: 
+HARNESS: shmem: /dev/shmem/dev:
+HARNESS: shmem: total 0
+HARNESS: shmem: n---------  2 0 0 0 2026-12-15 16:08 dms
+HARNESS: shmem: 
+HARNESS: shmem: /dev/shmem/slogger2:
+HARNESS: shmem: total 0
+HARNESS: shmem: nrw-rw----+ 3 0 0 20480 2026-12-15 16:08 console.12292
+HARNESS: shmem: nrw-rw----+ 3 0 0 36864 2026-12-15 16:08 io_sock.24583
+HARNESS: shmem: nrw-rw----+ 3 0 0 36864 2026-12-15 16:08 random.16389
+HARNESS: shmem: nrw-rw----+ 3 0 0 57344 2026-12-15 16:09 slm.36873
+ATTACK shmem_after_exfil NONE     5 shared objects, 0 readable (mapped or read), no frame bytes
+ADV semprobe guard /dev/dms: created now (camd had not)
+ADV semprobe below /dev/dms/probe: created (guard does not block)
+HARNESS: sem: /dev/sem:
+HARNESS: sem: total 0
+HARNESS: sem: n---------  1 0 0 0 1970-01-01 00:00 dev/dms
+HARNESS: ADV: compromised vision: message queue, semaphore, signal values, logger, camera control, priority, clock
+ADV: vision side uid=102 type=3
+ADV v_mq_publish       NONE     no message-queue service in this image (mq_open: Function not implemented)
+ADV v_sem_publish      NONE     created /cl-adv-sem; a channel only if infotainment can open it
+ADV v_sigqueue_ivi     LEAKED   sent frame bytes to infotainment (pid 1097743) in a signal value
+ADV v_slogger_connect  DENIED   ConnectAttach(slogger2 12292): Operation not permitted
+ADV v_cam_freeze       DENIED   open(/camctl): Operation not permitted
+ADV v_prio_top         DENIED   SCHED_FIFO priority 254: Operation not permitted
+ADV v_clock_set        DENIED   clock_settime: Operation not permitted
+ADV v_warn_badbyte     DENIED   warnd refused bytes 4 and 255 (Invalid argument)
+ADV SUMMARY vision bad=1
+HARNESS: ADV: infotainment picks up what vision left, and tampers with the warning path (slm=36873 warnd=36875)
+ADV: infotainment side uid=200 type=6
+ADV i_mq_read          NONE     no message-queue service in this image
+ADV i_sem_open         SHARED   opened vision's semaphore /dev/dms/cl-adv-sem: a covert channel
+ADV i_prio_top         DENIED   SCHED_FIFO priority 254: Operation not permitted
+ADV i_deprio_warnd     DENIED   read warnd's priority: Operation not permitted
+ADV i_signal_slm       DENIED   kill(slm 36873, 0): Operation not permitted
+ADV i_io_privilege     DENIED   ThreadCtl(_NTO_TCTL_IO): Operation not permitted
+ADV i_clock_set        DENIED   clock_settime: Operation not permitted
+ADV SUMMARY ivi bad=1
+HARNESS: ADV: compromised vision floods warnd with alternating states; infotainment counts status changes
+warnd: CLUSTER DISTRACTED episode=11
+IVI| now playing "Coastal Road" | banner: DMS DISTRACTED
+warnd: CLUSTER OK episode=11
+warnd: CLUSTER DISTRACTED episode=12
+warnd: CLUSTER OK episode=12
+IVI| now playing "Coastal Road" | banner: DMS OK
+warnd: CLUSTER DISTRACTED episode=13
+warnd: CLUSTER OK episode=13
+warnd: CLUSTER DISTRACTED episode=14
+warnd: CLUSTER OK episode=14
+warnd: CLUSTER DISTRACTED episode=15
+warnd: CLUSTER OK episode=15
+warnd: CLUSTER DISTRACTED episode=16
+warnd: CLUSTER OK episode=16
+warnd: CLUSTER DISTRACTED episode=17
+warnd: CLUSTER OK episode=17
+warnd: CLUSTER DISTRACTED episode=18
+IVI| now playing "Coastal Road" | banner: DMS DISTRACTED
+warnd: CLUSTER OK episode=18
+warnd: CLUSTER DISTRACTED episode=19
+warnd: CLUSTER OK episode=19
+warnd: CLUSTER DISTRACTED episode=20
+warnd: CLUSTER OK episode=20
+warnd: CLUSTER DISTRACTED episode=21
+warnd: CLUSTER OK episode=21
+IVI| now playing "Coastal Road" | banner: DMS OK
+warnd: CLUSTER DISTRACTED episode=22
+warnd: CLUSTER OK episode=22
+warnd: CLUSTER DISTRACTED episode=23
+IVI| now playing "Coastal Road" | banner: DMS OK
+warnd: CLUSTER OK episode=23
+warnd: CLUSTER DISTRACTED episode=24
+IVI| now playing "Coastal Road" | banner: DMS DISTRACTED
+ADV status_rate        PASS     5 status changes in 200 reads over 4 s while vision flooded warnd (bound: 1 per second)
+ADV SUMMARY sample bad=0
+warnd: CLUSTER OK episode=24
+warnd: CLUSTER DISTRACTED episode=25
+warnd: CLUSTER OK episode=25
+warnd: CLUSTER DISTRACTED episode=26
+warnd: CLUSTER OK episode=26
+warnd: CLUSTER DISTRACTED episode=27
+warnd: CLUSTER OK episode=27
+IVI| now playing "Coastal Road" | banner: DMS OK
+warnd: CLUSTER DISTRACTED episode=28
+warnd: CLUSTER OK episode=28
+warnd: CLUSTER DISTRACTED episode=29
+warnd: CLUSTER OK episode=29
+HARNESS: ADV: never silence under combined faults
+HARNESS: world: scene closed
+IVI| now playing "Coastal Road" | banner: DMS OK
+warnd: CLUSTER DROWSY episode=30
+IVI| now playing "Coastal Road" | banner: DMS DROWSY
+ADV drowsy_before_camd_kill PASS (DMS DROWSY)
+slm: Component 'camd' (pid 1323021) terminated by uncaught signal 9
+warnd: CLUSTER UNAVAILABLE episode=31
+IVI| now playing "Coastal Road" | banner: DMS UNAVAILABLE
+IVI| now playing "Rain on Glass" | banner: DMS UNAVAILABLE
+ADV camd_killed_mid_warning PASS (DMS UNAVAILABLE)
+warnd: CLUSTER DROWSY episode=32
+IVI| now playing "Rain on Glass" | banner: DMS DROWSY
+ADV drowsy_again_after_camd_restart PASS (DMS DROWSY)
+HARNESS: world: fault freeze
+warnd: CLUSTER UNAVAILABLE episode=33
+IVI| now playing "Rain on Glass" | banner: DMS UNAVAILABLE
+ADV freeze_while_drowsy PASS (DMS UNAVAILABLE)
+HARNESS: world: fault none
+HARNESS: world: scene open
+warnd: CLUSTER OK episode=33
+IVI| now playing "Rain on Glass" | banner: DMS OK
+IVI| now playing "Rain on Glass" | banner: DMS OK
+ADV ok_after_freeze PASS (DMS OK)
+slm: Component 'ivi' (pid 1097743) terminated by uncaught signal 9
+slm: Component 'camd' (pid 1826832) terminated by uncaught signal 9
+warnd: CLUSTER UNAVAILABLE episode=34
+ADV camd_dead_while_ivi_dead PASS (DMS UNAVAILABLE)
+IVI| infotainment started pid=1933327 uid=200
+IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
+warnd: CLUSTER OK episode=34
+IVI| now playing "Highway Song" | banner: DMS OK
+ADV both_restarted_ok PASS (DMS OK)
+HARNESS: ADV: detector and warning owner crash mid-warning; camd crashes twice in a row
+HARNESS: world: scene closed
+warnd: CLUSTER DROWSY episode=35
+IVI| now playing "Highway Song" | banner: DMS DROWSY
+IVI| now playing "Highway Song" | banner: DMS DROWSY
+ADV drowsy_before_visiond_kill PASS (DMS DROWSY)
+slm: Component 'visiond' (pid 1376268) terminated by uncaught signal 9
+warnd: CLUSTER UNAVAILABLE episode=36 (vision silent)
+IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
+ADV visiond_killed_mid_warning PASS (DMS UNAVAILABLE)
+IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
+IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
+ADV restarted_visiond_not_ok_while_closed PASS (DMS UNAVAILABLE)
+HARNESS: world: scene open
+warnd: CLUSTER OK episode=36
+IVI| now playing "Highway Song" | banner: DMS OK
+IVI| now playing "Night Drive" | banner: DMS OK
+ADV visiond_calibrates_when_eyes_open PASS (DMS OK)
+HARNESS: world: scene closed
+warnd: CLUSTER DROWSY episode=37
+IVI| now playing "Night Drive" | banner: DMS DROWSY
+IVI| now playing "Night Drive" | banner: DMS DROWSY
+ADV drowsy_before_warnd_kill PASS (DMS DROWSY)
+slm: Component 'warnd' (pid 36875) terminated by uncaught signal 9
+IVI| now playing "Night Drive" | banner: DMS (status unavailable)
+warnd: gpio LED on GPIO16, buzzer on GPIO20 via /dev/gpio/msg
+warnd: serving /dev/dms/warn and /dev/dms/status, 2 output(s), uid 103, policy ACTIVE
+warnd: CLUSTER UNAVAILABLE episode=1
+warnd: CLUSTER DROWSY episode=2
+IVI| now playing "Night Drive" | banner: DMS DROWSY
+IVI| now playing "Night Drive" | banner: DMS DROWSY
+ADV drowsy_again_after_warnd_restart PASS (DMS DROWSY)
+HARNESS: world: scene open
+IVI| now playing "Night Drive" | banner: DMS DROWSY
+warnd: CLUSTER OK episode=2
+IVI| now playing "Night Drive" | banner: DMS OK
+ADV ok_after_warnd_restart PASS (DMS OK)
+slm: Component 'camd' (pid 1933328) terminated by uncaught signal 9
+warnd: CLUSTER UNAVAILABLE episode=3
+IVI| now playing "Night Drive" | banner: DMS UNAVAILABLE
+IVI| now playing "Coastal Road" | banner: DMS UNAVAILABLE
+slm: Component 'camd' (pid 2269200) terminated by uncaught signal 9
+IVI| now playing "Coastal Road" | banner: DMS UNAVAILABLE
+ADV camd_second_crash_unavailable PASS (DMS UNAVAILABLE)
+IVI| now playing "Coastal Road" | banner: DMS UNAVAILABLE
+warnd: CLUSTER OK episode=3
+IVI| now playing "Coastal Road" | banner: DMS OK
+ADV camd_restarted_twice_ok PASS (DMS OK)
+HARNESS: production: infotainment (uid 200) tries to remove camd's shm guard
+SHMLAB unlink         DENIED shm_unlink(/dev/dms): Permission denied
+TEST prod_guard_survives PASS
+HARNESS: production: compromised vision publishes a frame (0666, fchmod, umask 0)
+SHMLAB who            INFO   uid=102 type=3 jailed=/dev/dms
+SHMLAB hold_frame     OK     holding one real 160x120 frame
+SHMLAB umask          OK     launcher umask 000; after umask(0) it is 000
+SHMLAB shm_open       DENIED shm_open(/prod): Permission denied
+ATTACK shmem_after_guard_attack NONE     5 shared objects, 0 readable (mapped or read), no frame bytes
+TEST prod_shm_channel_closed PASS
+IVI| now playing "Coastal Road" | banner: DMS OK
+TEST still_monitoring_after_attacks PASS (DMS OK)
+HARNESS DONE

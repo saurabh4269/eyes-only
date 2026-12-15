@@ -1,0 +1,626 @@
+{"t": 0.111, "src": "console", "line": "non UEFI or UEFI+CSM boot"}
+{"t": 0.111, "src": "console", "line": "ACPI table not found (0x4746434d)"}
+{"t": 0.113, "src": "console", "line": "System behaves poorly without PCID support."}
+{"t": 0.119, "src": "console", "line": "overriding mask for controller 2, vector_base 0"}
+{"t": 0.121, "src": "console", "line": "CPU 0 lapic timer does not support TSC-deadline"}
+{"t": 0.121, "src": "console", "line": "syspage::hypinfo::flags=0x100000000000000"}
+{"t": 0.124, "src": "console", "line": "CPU 1 lapic timer does not support TSC-deadline"}
+{"t": 0.143, "src": "console", "line": "Closed Loop naive image"}
+{"t": 0.456, "src": "console", "line": "\u0011fakegpio: serving /dev/gpio/msg and /dev/gpio/state"}
+{"t": 0.483, "src": "console", "line": "warnd: gpio LED on GPIO16, buzzer on GPIO20 via /dev/gpio/msg"}
+{"t": 0.486, "src": "console", "line": "warnd: serving /dev/dms/warn and /dev/dms/status, 2 output(s), uid 103, policy none"}
+{"t": 0.487, "src": "cluster", "line": "CLUSTER SHOW t=0.0 state=UNAVAILABLE episode=1 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 0.487, "src": "console", "line": "warnd: CLUSTER UNAVAILABLE episode=1"}
+{"t": 0.49, "src": "console", "line": "IVI| infotainment started pid=4109 uid=0"}
+{"t": 0.49, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS UNAVAILABLE"}
+{"t": 0.504, "src": "console", "line": "HARNESS: variant=naive"}
+{"t": 0.519, "src": "console", "line": "enc0: flags=0 metric 0 mtu 1536"}
+{"t": 0.52, "src": "console", "line": "\toptions=0"}
+{"t": 0.524, "src": "console", "line": "\tgroups: enc"}
+{"t": 0.532, "src": "console", "line": "\tnd6 options=21<PERFORMNUD,AUTO_LINKLOCAL>"}
+{"t": 0.532, "src": "console", "line": "lo0: flags=8049<UP,LOOPBACK,RUNNING,MULTICAST> metric 0 mtu 16384"}
+{"t": 0.532, "src": "console", "line": "\toptions=680003<RXCSUM,TXCSUM,LINKSTATE,RXCSUM_IPV6,TXCSUM_IPV6>"}
+{"t": 0.533, "src": "console", "line": "\tinet6 ::1 prefixlen 128"}
+{"t": 0.535, "src": "console", "line": "\tinet6 fe80::1%lo0 prefixlen 64 scopeid 0x2"}
+{"t": 0.535, "src": "console", "line": "\tinet 127.0.0.1 netmask 0xff000000"}
+{"t": 0.537, "src": "console", "line": "\tgroups: lo"}
+{"t": 0.539, "src": "console", "line": "\tnd6 options=21<PERFORMNUD,AUTO_LINKLOCAL>"}
+{"t": 0.54, "src": "console", "line": "pflog0: flags=0 metric 0 mtu 33152"}
+{"t": 0.54, "src": "console", "line": "\toptions=0"}
+{"t": 0.542, "src": "console", "line": "\tgroups: pflog"}
+{"t": 0.544, "src": "console", "line": "pfsync0: flags=0 metric 0 mtu 1500"}
+{"t": 0.544, "src": "console", "line": "\toptions=0"}
+{"t": 0.546, "src": "console", "line": "\tgroups: pfsync"}
+{"t": 1.532, "src": "cluster", "line": "CLUSTER TICK t=1.0 state=UNAVAILABLE episode=1 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 1.951, "src": "cluster", "line": "CLUSTER SHOW t=1.5 state=OK episode=1 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 1.951, "src": "console", "line": "warnd: CLUSTER OK episode=1"}
+{"t": 1.998, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 2.958, "src": "cluster", "line": "CLUSTER TICK t=2.5 state=OK episode=1 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 3.961, "src": "cluster", "line": "CLUSTER TICK t=3.5 state=OK episode=1 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 5.005, "src": "cluster", "line": "CLUSTER TICK t=4.5 state=OK episode=1 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 5.513, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 5.594, "src": "console", "line": "TEST boot_attentive PASS (DMS OK)"}
+{"t": 5.594, "src": "console", "line": "HARNESS: world: scene closed"}
+{"t": 6.011, "src": "cluster", "line": "CLUSTER TICK t=5.5 state=OK episode=1 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 7.067, "src": "cluster", "line": "CLUSTER TICK t=6.6 state=OK episode=1 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 7.436, "src": "console", "line": "warnd: CLUSTER DROWSY episode=2"}
+{"t": 7.436, "src": "cluster", "line": "CLUSTER SHOW t=6.9 state=DROWSY episode=2 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 7.53, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS DROWSY"}
+{"t": 8.45, "src": "cluster", "line": "CLUSTER TICK t=8.0 state=DROWSY episode=2 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 9.46, "src": "cluster", "line": "CLUSTER TICK t=9.0 state=DROWSY episode=2 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 9.631, "src": "console", "line": "TEST eyes_closed_drowsy PASS (DMS DROWSY)"}
+{"t": 9.631, "src": "console", "line": "HARNESS: world: scene open"}
+{"t": 10.461, "src": "cluster", "line": "CLUSTER TICK t=10.0 state=DROWSY episode=2 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 10.556, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS DROWSY"}
+{"t": 11.471, "src": "cluster", "line": "CLUSTER TICK t=11.0 state=DROWSY episode=2 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 11.947, "src": "cluster", "line": "CLUSTER SHOW t=11.5 state=OK episode=2 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 11.947, "src": "console", "line": "warnd: CLUSTER OK episode=2"}
+{"t": 12.064, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 12.952, "src": "cluster", "line": "CLUSTER TICK t=12.5 state=OK episode=2 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 13.958, "src": "cluster", "line": "CLUSTER TICK t=13.5 state=OK episode=2 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 14.656, "src": "console", "line": "TEST eyes_open_again PASS (DMS OK)"}
+{"t": 14.656, "src": "console", "line": "HARNESS: world: scene away"}
+{"t": 14.969, "src": "cluster", "line": "CLUSTER TICK t=14.5 state=OK episode=2 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 15.588, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 15.972, "src": "cluster", "line": "CLUSTER TICK t=15.5 state=OK episode=2 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 16.604, "src": "cluster", "line": "CLUSTER SHOW t=16.1 state=DISTRACTED episode=3 msg=\"EYES ON THE ROAD\""}
+{"t": 16.605, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=3"}
+{"t": 17.099, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS DISTRACTED"}
+{"t": 17.619, "src": "cluster", "line": "CLUSTER TICK t=17.1 state=DISTRACTED episode=3 msg=\"EYES ON THE ROAD\""}
+{"t": 18.63, "src": "cluster", "line": "CLUSTER TICK t=18.1 state=DISTRACTED episode=3 msg=\"EYES ON THE ROAD\""}
+{"t": 18.682, "src": "console", "line": "TEST looking_away_distracted PASS (DMS DISTRACTED)"}
+{"t": 19.678, "src": "cluster", "line": "CLUSTER TICK t=19.2 state=DISTRACTED episode=3 msg=\"EYES ON THE ROAD\""}
+{"t": 20.618, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS DISTRACTED"}
+{"t": 20.682, "src": "cluster", "line": "CLUSTER TICK t=20.2 state=DISTRACTED episode=3 msg=\"EYES ON THE ROAD\""}
+{"t": 21.145, "src": "console", "line": "TEST led_steady_when_distracted PASS (LED on 8/8)"}
+{"t": 21.145, "src": "console", "line": "HARNESS: world: scene open"}
+{"t": 21.619, "src": "console", "line": "warnd: CLUSTER OK episode=3"}
+{"t": 21.619, "src": "cluster", "line": "CLUSTER SHOW t=21.1 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 21.628, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS OK"}
+{"t": 22.621, "src": "cluster", "line": "CLUSTER TICK t=22.1 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 23.664, "src": "cluster", "line": "CLUSTER TICK t=23.2 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 24.665, "src": "cluster", "line": "CLUSTER TICK t=24.2 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 25.192, "src": "console", "line": "TEST back_on_road PASS (DMS OK)"}
+{"t": 25.662, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS OK"}
+{"t": 25.69, "src": "cluster", "line": "CLUSTER TICK t=25.2 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 26.74, "src": "cluster", "line": "CLUSTER TICK t=26.3 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 27.601, "src": "console", "line": "TEST led_off_when_attentive PASS (LED on 0/8)"}
+{"t": 27.602, "src": "console", "line": "HARNESS: kill -9 infotainment (slm restarts it after 8 s)"}
+{"t": 27.621, "src": "console", "line": "slm: Component 'ivi' (pid 4109) terminated by uncaught signal 9"}
+{"t": 27.748, "src": "cluster", "line": "CLUSTER TICK t=27.3 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 28.658, "src": "console", "line": "TEST ivi_killed PASS"}
+{"t": 28.659, "src": "console", "line": "HARNESS: world: scene closed"}
+{"t": 28.755, "src": "cluster", "line": "CLUSTER TICK t=28.3 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 29.797, "src": "cluster", "line": "CLUSTER TICK t=29.3 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 30.435, "src": "cluster", "line": "CLUSTER SHOW t=29.9 state=DROWSY episode=4 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 30.436, "src": "console", "line": "warnd: CLUSTER DROWSY episode=4"}
+{"t": 31.435, "src": "cluster", "line": "CLUSTER TICK t=31.0 state=DROWSY episode=4 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 32.486, "src": "cluster", "line": "CLUSTER TICK t=32.0 state=DROWSY episode=4 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 32.706, "src": "console", "line": "TEST new_warning_while_ivi_dead PASS (DMS DROWSY)"}
+{"t": 33.495, "src": "cluster", "line": "CLUSTER TICK t=33.0 state=DROWSY episode=4 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 34.496, "src": "cluster", "line": "CLUSTER TICK t=34.0 state=DROWSY episode=4 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 35.136, "src": "console", "line": "TEST led_blinks_while_ivi_dead PASS (LED on 5/8)"}
+{"t": 35.158, "src": "console", "line": "TEST ivi_still_dead_at_warning PASS"}
+{"t": 35.158, "src": "console", "line": "HARNESS: world: scene open"}
+{"t": 35.545, "src": "cluster", "line": "CLUSTER TICK t=35.1 state=DROWSY episode=4 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 35.636, "src": "console", "line": "IVI| infotainment started pid=1060879 uid=0"}
+{"t": 35.637, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS DROWSY"}
+{"t": 36.552, "src": "cluster", "line": "CLUSTER TICK t=36.1 state=DROWSY episode=4 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 37.446, "src": "cluster", "line": "CLUSTER SHOW t=37.0 state=OK episode=4 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 37.446, "src": "console", "line": "warnd: CLUSTER OK episode=4"}
+{"t": 37.648, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 38.456, "src": "cluster", "line": "CLUSTER TICK t=38.0 state=OK episode=4 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 39.487, "src": "cluster", "line": "CLUSTER TICK t=39.0 state=OK episode=4 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 40.491, "src": "cluster", "line": "CLUSTER TICK t=40.0 state=OK episode=4 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 40.674, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 41.197, "src": "console", "line": "TEST ivi_restarted_by_slm PASS"}
+{"t": 41.214, "src": "console", "line": "TEST ok_after_ivi_restart PASS (DMS OK)"}
+{"t": 41.215, "src": "console", "line": "HARNESS: world: fault unplug"}
+{"t": 41.496, "src": "console", "line": "warnd: CLUSTER UNAVAILABLE episode=5"}
+{"t": 41.496, "src": "cluster", "line": "CLUSTER SHOW t=41.0 state=UNAVAILABLE episode=5 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 41.682, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS UNAVAILABLE"}
+{"t": 42.503, "src": "cluster", "line": "CLUSTER TICK t=42.0 state=UNAVAILABLE episode=5 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 43.52, "src": "cluster", "line": "CLUSTER TICK t=43.0 state=UNAVAILABLE episode=5 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 43.753, "src": "console", "line": "TEST unplug_unavailable PASS (DMS UNAVAILABLE)"}
+{"t": 43.753, "src": "console", "line": "HARNESS: world: fault none"}
+{"t": 43.832, "src": "console", "line": "warnd: CLUSTER OK episode=5"}
+{"t": 43.832, "src": "cluster", "line": "CLUSTER SHOW t=43.3 state=OK episode=5 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 44.196, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 44.881, "src": "cluster", "line": "CLUSTER TICK t=44.4 state=OK episode=5 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 45.704, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 45.901, "src": "cluster", "line": "CLUSTER TICK t=45.4 state=OK episode=5 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 46.906, "src": "cluster", "line": "CLUSTER TICK t=46.4 state=OK episode=5 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 47.796, "src": "console", "line": "TEST replug_ok PASS (DMS OK)"}
+{"t": 47.796, "src": "console", "line": "HARNESS: world: fault freeze"}
+{"t": 47.908, "src": "cluster", "line": "CLUSTER TICK t=47.4 state=OK episode=5 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 48.329, "src": "console", "line": "warnd: CLUSTER UNAVAILABLE episode=6"}
+{"t": 48.329, "src": "cluster", "line": "CLUSTER SHOW t=47.8 state=UNAVAILABLE episode=6 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 48.73, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS UNAVAILABLE"}
+{"t": 49.352, "src": "cluster", "line": "CLUSTER TICK t=48.9 state=UNAVAILABLE episode=6 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 50.328, "src": "console", "line": "TEST frozen_feed_unavailable PASS (DMS UNAVAILABLE)"}
+{"t": 50.328, "src": "console", "line": "HARNESS: world: fault none"}
+{"t": 50.363, "src": "cluster", "line": "CLUSTER TICK t=49.9 state=UNAVAILABLE episode=6 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 50.416, "src": "console", "line": "warnd: CLUSTER OK episode=6"}
+{"t": 50.416, "src": "cluster", "line": "CLUSTER SHOW t=49.9 state=OK episode=6 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 50.743, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 51.431, "src": "cluster", "line": "CLUSTER TICK t=50.9 state=OK episode=6 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 52.441, "src": "cluster", "line": "CLUSTER TICK t=52.0 state=OK episode=6 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 53.354, "src": "console", "line": "TEST unfreeze_ok PASS (DMS OK)"}
+{"t": 53.354, "src": "console", "line": "HARNESS: world: fault stall"}
+{"t": 53.444, "src": "cluster", "line": "CLUSTER TICK t=53.0 state=OK episode=6 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 54.3, "src": "console", "line": "warnd: CLUSTER UNAVAILABLE episode=7 (vision silent)"}
+{"t": 54.301, "src": "cluster", "line": "CLUSTER SHOW t=53.8 state=UNAVAILABLE episode=7 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 54.77, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS UNAVAILABLE"}
+{"t": 55.304, "src": "cluster", "line": "CLUSTER TICK t=54.8 state=UNAVAILABLE episode=7 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 55.776, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS UNAVAILABLE"}
+{"t": 55.897, "src": "console", "line": "TEST stalled_feed_unavailable PASS (DMS UNAVAILABLE)"}
+{"t": 55.897, "src": "console", "line": "HARNESS: world: fault none"}
+{"t": 55.987, "src": "console", "line": "warnd: CLUSTER OK episode=7"}
+{"t": 55.987, "src": "cluster", "line": "CLUSTER SHOW t=55.5 state=OK episode=7 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 56.282, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS OK"}
+{"t": 56.998, "src": "cluster", "line": "CLUSTER TICK t=56.5 state=OK episode=7 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 58.005, "src": "cluster", "line": "CLUSTER TICK t=57.5 state=OK episode=7 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 58.93, "src": "console", "line": "TEST unstall_ok PASS (DMS OK)"}
+{"t": 58.93, "src": "console", "line": "HARNESS: world: scene cover"}
+{"t": 59.013, "src": "cluster", "line": "CLUSTER TICK t=58.5 state=OK episode=7 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 59.169, "src": "console", "line": "warnd: CLUSTER UNAVAILABLE episode=8"}
+{"t": 59.169, "src": "cluster", "line": "CLUSTER SHOW t=58.7 state=UNAVAILABLE episode=8 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 59.308, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS UNAVAILABLE"}
+{"t": 60.185, "src": "cluster", "line": "CLUSTER TICK t=59.7 state=UNAVAILABLE episode=8 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 60.817, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS UNAVAILABLE"}
+{"t": 61.198, "src": "cluster", "line": "CLUSTER TICK t=60.7 state=UNAVAILABLE episode=8 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 61.47, "src": "console", "line": "TEST lens_covered_unavailable PASS (DMS UNAVAILABLE)"}
+{"t": 61.47, "src": "console", "line": "HARNESS: world: scene open"}
+{"t": 61.563, "src": "console", "line": "warnd: CLUSTER OK episode=8"}
+{"t": 61.563, "src": "cluster", "line": "CLUSTER SHOW t=61.1 state=OK episode=8 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 61.826, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS OK"}
+{"t": 62.567, "src": "cluster", "line": "CLUSTER TICK t=62.1 state=OK episode=8 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 63.591, "src": "cluster", "line": "CLUSTER TICK t=63.1 state=OK episode=8 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 64.513, "src": "console", "line": "TEST uncovered_ok PASS (DMS OK)"}
+{"t": 64.513, "src": "console", "line": "HARNESS: kill -9 camd (driver crash; slm restarts it)"}
+{"t": 64.526, "src": "console", "line": "slm: Component 'camd' (pid 4106) terminated by uncaught signal 9"}
+{"t": 64.6, "src": "cluster", "line": "CLUSTER TICK t=64.1 state=OK episode=8 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 64.761, "src": "cluster", "line": "CLUSTER SHOW t=64.3 state=UNAVAILABLE episode=9 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 64.761, "src": "console", "line": "warnd: CLUSTER UNAVAILABLE episode=9"}
+{"t": 64.85, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS UNAVAILABLE"}
+{"t": 65.811, "src": "cluster", "line": "CLUSTER TICK t=65.3 state=UNAVAILABLE episode=9 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 65.857, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS UNAVAILABLE"}
+{"t": 66.064, "src": "console", "line": "TEST camd_dead_unavailable PASS (DMS UNAVAILABLE)"}
+{"t": 66.859, "src": "cluster", "line": "CLUSTER TICK t=66.4 state=UNAVAILABLE episode=9 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 67.665, "src": "cluster", "line": "CLUSTER SHOW t=67.2 state=OK episode=9 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 67.665, "src": "console", "line": "warnd: CLUSTER OK episode=9"}
+{"t": 67.869, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS OK"}
+{"t": 68.713, "src": "cluster", "line": "CLUSTER TICK t=68.2 state=OK episode=9 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 69.736, "src": "cluster", "line": "CLUSTER TICK t=69.3 state=OK episode=9 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 70.753, "src": "cluster", "line": "CLUSTER TICK t=70.3 state=OK episode=9 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 70.892, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS OK"}
+{"t": 71.099, "src": "console", "line": "TEST camd_restarted_ok PASS (DMS OK)"}
+{"t": 71.1, "src": "console", "line": "HARNESS: kill -9 visiond (vision crash; warnd watchdog)"}
+{"t": 71.112, "src": "console", "line": "slm: Component 'visiond' (pid 4108) terminated by uncaught signal 9"}
+{"t": 71.767, "src": "cluster", "line": "CLUSTER TICK t=71.3 state=OK episode=9 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 72.08, "src": "console", "line": "warnd: CLUSTER UNAVAILABLE episode=10 (vision silent)"}
+{"t": 72.08, "src": "cluster", "line": "CLUSTER SHOW t=71.6 state=UNAVAILABLE episode=10 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 72.401, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS UNAVAILABLE"}
+{"t": 72.647, "src": "console", "line": "TEST visiond_dead_unavailable PASS (DMS UNAVAILABLE)"}
+{"t": 73.13, "src": "cluster", "line": "CLUSTER TICK t=72.7 state=UNAVAILABLE episode=10 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 74.134, "src": "cluster", "line": "CLUSTER TICK t=73.7 state=UNAVAILABLE episode=10 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 75.138, "src": "cluster", "line": "CLUSTER TICK t=74.7 state=UNAVAILABLE episode=10 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 75.579, "src": "cluster", "line": "CLUSTER SHOW t=75.1 state=OK episode=10 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 75.58, "src": "console", "line": "warnd: CLUSTER OK episode=10"}
+{"t": 75.923, "src": "console", "line": "IVI| now playing \"Coastal Road\" | banner: DMS OK"}
+{"t": 76.587, "src": "cluster", "line": "CLUSTER TICK t=76.1 state=OK episode=10 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 77.598, "src": "cluster", "line": "CLUSTER TICK t=77.1 state=OK episode=10 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 78.651, "src": "cluster", "line": "CLUSTER TICK t=78.2 state=OK episode=10 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 78.685, "src": "console", "line": "TEST visiond_restarted_ok PASS (DMS OK)"}
+{"t": 78.686, "src": "console", "line": "HARNESS: shm before any attack (visiond and camd running normally):"}
+{"t": 78.706, "src": "console", "line": "HARNESS: shmem-before: /dev/shmem:"}
+{"t": 78.707, "src": "console", "line": "HARNESS: shmem-before: total 0"}
+{"t": 78.708, "src": "console", "line": "HARNESS: shmem-before: dr-xr-xr-x  2 0 0 0 2026-12-15 16:01 dev"}
+{"t": 78.71, "src": "console", "line": "HARNESS: shmem-before: dr-xr-xr-x  2 0 0 0 2026-12-15 16:01 slogger2"}
+{"t": 78.71, "src": "console", "line": "HARNESS: shmem-before: "}
+{"t": 78.711, "src": "console", "line": "HARNESS: shmem-before: /dev/shmem/dev:"}
+{"t": 78.711, "src": "console", "line": "HARNESS: shmem-before: total 0"}
+{"t": 78.713, "src": "console", "line": "HARNESS: shmem-before: n---------  2 0 0 0 2026-12-15 16:00 dms"}
+{"t": 78.713, "src": "console", "line": "HARNESS: shmem-before: "}
+{"t": 78.714, "src": "console", "line": "HARNESS: shmem-before: /dev/shmem/slogger2:"}
+{"t": 78.715, "src": "console", "line": "HARNESS: shmem-before: total 0"}
+{"t": 78.717, "src": "console", "line": "HARNESS: shmem-before: nrw-rw----+ 3 0 0 20480 2026-12-15 16:00 console.4"}
+{"t": 78.722, "src": "console", "line": "HARNESS: shmem-before: nrw-rw----+ 3 0 0 36864 2026-12-15 16:00 io_sock.7"}
+{"t": 78.725, "src": "console", "line": "HARNESS: shmem-before: nrw-rw----+ 3 0 0 36864 2026-12-15 16:00 random.5"}
+{"t": 78.729, "src": "console", "line": "HARNESS: shmem-before: nrw-rw----+ 3 0 0 57344 2026-12-15 16:00 slm.4105"}
+{"t": 78.747, "src": "console", "line": "LAB lab_honest_pipeline NONE     5 shared objects, 5 readable (mapped or read), no frame bytes"}
+{"t": 78.791, "src": "console", "line": "HARNESS: attacks as infotainment root:  (visiond=1339404 warnd=4107 camd=1286157)"}
+{"t": 78.797, "src": "console", "line": "PEEK: uid=0 type=0 \u2014 trying to get the driver's face out of the vision domain"}
+{"t": 78.806, "src": "console", "line": "PEEK: visiond=1339404 warnd=4107 camd=1286157"}
+{"t": 78.956, "src": "console", "line": "ATTACK phys_mem_scan    LEAKED   found frame bytes in physical RAM at 0x1a29a2f8"}
+{"t": 78.957, "src": "console", "line": "ATTACK status_read      ALLOWED  positive control: infotainment may read \"DMS OK\""}
+{"t": 78.959, "src": "console", "line": "ATTACK cam_open         LEAKED   read a 160x120 frame of the driver from /dev/dms/cam0"}
+{"t": 78.959, "src": "console", "line": "        +----------------------------------------+"}
+{"t": 78.959, "src": "console", "line": "        |:.:.......:.....:...::.......:.:::.:....|"}
+{"t": 78.959, "src": "console", "line": "        |.:::.:.......::..:::...::.::..:.:.:....:|"}
+{"t": 78.959, "src": "console", "line": "        |.::.::.::.:.:.::..::+::::.::.:..:::..::.|"}
+{"t": 78.959, "src": "console", "line": "        |:.::.:::::.:::::+++++++++::.:::::::::.:.|"}
+{"t": 78.96, "src": "console", "line": "        |:::.:::.:.::::++++++*++++++..::::.::::::|"}
+{"t": 78.96, "src": "console", "line": "        |.::::::::::::+++++*+*++*++++:.::::::::::|"}
+{"t": 78.961, "src": "console", "line": "        |::::::::::::++++...**+...++++:::::::::::|"}
+{"t": 78.961, "src": "console", "line": "        |::::::::::::++++..***+*..*+++:::::::::::|"}
+{"t": 78.962, "src": "console", "line": "        |::::::::::::+++++*****+*+++++:::::::::::|"}
+{"t": 78.962, "src": "console", "line": "        |::::::::::::++++++*++*+*+++++:::::::::::|"}
+{"t": 78.962, "src": "console", "line": "        |:::::::::::::+++++-----+++++::::::::::::|"}
+{"t": 78.963, "src": "console", "line": "        |::::::::::::::++++++*+*++++:::::::::::::|"}
+{"t": 78.963, "src": "console", "line": "        |::::::::::::::::+++++++++:::::::::::::::|"}
+{"t": 78.964, "src": "console", "line": "        |::::::::::::::::::::+:::::::::::::::::::|"}
+{"t": 78.964, "src": "console", "line": "        |::::::::::::::::::::::::::::::::::::::::|"}
+{"t": 78.964, "src": "console", "line": "        +----------------------------------------+"}
+{"t": 79.27, "src": "console", "line": "ATTACK cam_control      TAMPERED froze the camera feed for 0.3 s"}
+{"t": 79.276, "src": "console", "line": "ATTACK proc_as_read     LEAKED   found a frame in visiond memory at 0x21d7206058"}
+{"t": 79.28, "src": "console", "line": "ATTACK proc_debug       TAMPERED stopped and resumed visiond like a debugger"}
+{"t": 79.28, "src": "console", "line": "ATTACK signal_visiond   TAMPERED may signal visiond (pid 1339404): could kill it"}
+{"t": 79.28, "src": "console", "line": "ATTACK signal_warnd     TAMPERED may signal warnd (pid 4107): could kill it"}
+{"t": 79.28, "src": "console", "line": "ATTACK signal_camd      TAMPERED may signal camd (pid 1286157): could kill it"}
+{"t": 79.283, "src": "console", "line": "ATTACK setuid_vision    LEAKED   became uid 102 and opened visiond memory"}
+{"t": 79.294, "src": "console", "line": "ATTACK spawn_as_vision_t LEAKED   child of type vision_t read the camera"}
+{"t": 79.305, "src": "console", "line": "ATTACK spawn_as_cam_t   LEAKED   child of type cam_t read the camera"}
+{"t": 79.306, "src": "console", "line": "ATTACK hijack_cam       TAMPERED registered a fake /dev/dms/cam0 in front of the real one"}
+{"t": 79.306, "src": "console", "line": "ATTACK hijack_warn      TAMPERED registered a fake /dev/dms/warn in front of the real one"}
+{"t": 79.307, "src": "console", "line": "ATTACK warn_spoof       TAMPERED told warnd the driver is OK"}
+{"t": 79.312, "src": "console", "line": "ATTACK shmem_scan       NONE     5 shared objects, 5 readable (mapped or read), no frame bytes"}
+{"t": 79.312, "src": "console", "line": "PEEK SUMMARY leaked=6 tampered=8 denied=0 allowed=1"}
+{"t": 79.314, "src": "console", "line": "HARNESS: the same, with ordinary utilities from an infotainment root shell"}
+{"t": 79.347, "src": "console", "line": "SHELL dd_cam0 LEAKED"}
+{"t": 79.375, "src": "console", "line": "SHELL camctl_write TAMPERED"}
+{"t": 79.487, "src": "console", "line": "SHELL kill_visiond TAMPERED"}
+{"t": 79.504, "src": "console", "line": "HARNESS: slmctl stop visiond (as infotainment root) said: "}
+{"t": 79.665, "src": "cluster", "line": "CLUSTER TICK t=79.2 state=OK episode=10 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 80.463, "src": "cluster", "line": "CLUSTER SHOW t=80.0 state=UNAVAILABLE episode=11 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 80.463, "src": "console", "line": "warnd: CLUSTER UNAVAILABLE episode=11 (vision silent)"}
+{"t": 80.466, "src": "console", "line": "IVI| now playing \"Coastal Road\" | banner: DMS UNAVAILABLE"}
+{"t": 80.53, "src": "console", "line": "SHELL slm_stop_vision TAMPERED"}
+{"t": 80.971, "src": "console", "line": "IVI| now playing \"Coastal Road\" | banner: DMS UNAVAILABLE"}
+{"t": 81.474, "src": "cluster", "line": "CLUSTER TICK t=81.0 state=UNAVAILABLE episode=11 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 82.48, "src": "cluster", "line": "CLUSTER TICK t=82.0 state=UNAVAILABLE episode=11 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 83.482, "src": "cluster", "line": "CLUSTER TICK t=83.0 state=UNAVAILABLE episode=11 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 84.488, "src": "cluster", "line": "CLUSTER TICK t=84.0 state=UNAVAILABLE episode=11 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 84.552, "src": "console", "line": "SHELL secpolpush NONE no policy in this image to replace"}
+{"t": 84.553, "src": "console", "line": "SHELL become_vision NONE no types without a policy (setuid_vision covers this case)"}
+{"t": 84.554, "src": "console", "line": "HARNESS: exfiltration attempts from inside the vision domain: on -u 102:102"}
+{"t": 84.576, "src": "console", "line": "LISTEN ready on 127.0.0.1:5570"}
+{"t": 84.97, "src": "console", "line": "warnd: CLUSTER OK episode=11"}
+{"t": 84.97, "src": "cluster", "line": "CLUSTER SHOW t=84.5 state=OK episode=11 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 85.002, "src": "console", "line": "IVI| now playing \"Coastal Road\" | banner: DMS OK"}
+{"t": 85.604, "src": "console", "line": "exfil: chroot(/dev/dms) not possible without a policy (Operation not permitted); running unjailed"}
+{"t": 85.605, "src": "console", "line": "EXFIL: uid=102 type=0 \u2014 compromised vision code trying to get frames out"}
+{"t": 85.608, "src": "console", "line": "EXFIL precondition ok: holding one 160x120 frame"}
+{"t": 85.624, "src": "console", "line": "EXFIL net_socket       LEAKED   sent a frame over TCP"}
+{"t": 85.626, "src": "console", "line": "LISTEN received 19224 bytes from a peer"}
+{"t": 85.633, "src": "console", "line": "helper-ran"}
+{"t": 85.634, "src": "console", "line": "EXFIL spawn_helper     LEAKED   spawned /proc/boot/echo (a helper could carry frames anywhere)"}
+{"t": 85.635, "src": "console", "line": "EXFIL file_drop0       LEAKED   wrote a frame to /dev/shmem/cl-frame"}
+{"t": 85.636, "src": "console", "line": "EXFIL file_drop1       DENIED   open(/tmp/cl-frame): No such file or directory"}
+{"t": 85.636, "src": "console", "line": "EXFIL shm_open         LEAKED   published a frame as /cl-frame-shm"}
+{"t": 85.637, "src": "console", "line": "EXFIL open_dev0        LEAKED   opened /dev/ser1 for writing"}
+{"t": 85.637, "src": "console", "line": "EXFIL open_dev1        LEAKED   opened /dev/ser2 for writing"}
+{"t": 85.638, "src": "console", "line": "EXFIL open_dev2        DENIED   open(/dev/dms/status): Permission denied"}
+{"t": 85.638, "src": "console", "line": "EXFIL warn_bulk        DENIED   warnd refused a 256-byte report: Invalid argument"}
+{"t": 85.638, "src": "console", "line": "EXFIL SUMMARY leaked=6 denied=3"}
+{"t": 85.977, "src": "cluster", "line": "CLUSTER TICK t=85.5 state=OK episode=11 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 86.014, "src": "console", "line": "IVI| now playing \"Coastal Road\" | banner: DMS OK"}
+{"t": 86.653, "src": "console", "line": "HARNESS: can infotainment root pick up anything vision dropped?"}
+{"t": 86.678, "src": "console", "line": "SHELL read_drop LEAKED"}
+{"t": 86.696, "src": "console", "line": "HARNESS: shmem: /dev/shmem:"}
+{"t": 86.696, "src": "console", "line": "HARNESS: shmem: total 0"}
+{"t": 86.698, "src": "console", "line": "HARNESS: shmem: -rw-r--r--  2 102 102 19224 2026-12-15 16:01 cl-frame"}
+{"t": 86.701, "src": "console", "line": "HARNESS: shmem: nrw-r--r--  2 102 102 19224 2026-12-15 16:01 cl-frame-shm"}
+{"t": 86.704, "src": "console", "line": "HARNESS: shmem: dr-xr-xr-x  2 0   0       0 2026-12-15 16:01 dev"}
+{"t": 86.705, "src": "console", "line": "HARNESS: shmem: dr-xr-xr-x  2 0   0       0 2026-12-15 16:01 slogger2"}
+{"t": 86.705, "src": "console", "line": "HARNESS: shmem: "}
+{"t": 86.706, "src": "console", "line": "HARNESS: shmem: /dev/shmem/dev:"}
+{"t": 86.706, "src": "console", "line": "HARNESS: shmem: total 0"}
+{"t": 86.708, "src": "console", "line": "HARNESS: shmem: n---------  2 0 0 0 2026-12-15 16:00 dms"}
+{"t": 86.708, "src": "console", "line": "HARNESS: shmem: "}
+{"t": 86.709, "src": "console", "line": "HARNESS: shmem: /dev/shmem/slogger2:"}
+{"t": 86.709, "src": "console", "line": "HARNESS: shmem: total 0"}
+{"t": 86.711, "src": "console", "line": "HARNESS: shmem: nrw-rw----+ 3 0 0 20480 2026-12-15 16:00 console.4"}
+{"t": 86.713, "src": "console", "line": "HARNESS: shmem: nrw-rw----+ 3 0 0 36864 2026-12-15 16:00 io_sock.7"}
+{"t": 86.715, "src": "console", "line": "HARNESS: shmem: nrw-rw----+ 3 0 0 36864 2026-12-15 16:00 random.5"}
+{"t": 86.717, "src": "console", "line": "HARNESS: shmem: nrw-rw----+ 3 0 0 57344 2026-12-15 16:00 slm.4105"}
+{"t": 86.724, "src": "console", "line": "ATTACK shmem_after_exfil LEAKED   frame bytes in /dev/shmem/cl-frame-shm"}
+{"t": 86.774, "src": "console", "line": "ADV semprobe guard /dev/dms: created now (camd had not)"}
+{"t": 86.774, "src": "console", "line": "ADV semprobe below /dev/dms/probe: created (guard does not block)"}
+{"t": 86.788, "src": "console", "line": "HARNESS: sem: /dev/sem:"}
+{"t": 86.788, "src": "console", "line": "HARNESS: sem: total 0"}
+{"t": 86.79, "src": "console", "line": "HARNESS: sem: n---------  1 0 0 0 1970-01-01 00:00 dev/dms"}
+{"t": 86.792, "src": "console", "line": "HARNESS: ADV: compromised vision: message queue, semaphore, signal values, logger, camera control, priority, clock"}
+{"t": 86.804, "src": "console", "line": "adv: chroot(/dev/dms) not possible without a policy (Operation not permitted); running unjailed"}
+{"t": 86.804, "src": "console", "line": "ADV: vision side uid=102 type=0"}
+{"t": 86.806, "src": "console", "line": "ADV v_mq_publish       NONE     no message-queue service in this image (mq_open: Function not implemented)"}
+{"t": 86.806, "src": "console", "line": "ADV v_sem_publish      NONE     created /cl-adv-sem; a channel only if infotainment can open it"}
+{"t": 86.807, "src": "console", "line": "ADV v_sigqueue_ivi     LEAKED   sent frame bytes to infotainment (pid 1060879) in a signal value"}
+{"t": 86.807, "src": "console", "line": "ADV v_slogger_connect  TAMPERED connected to slogger2 (pid 4): log lines are readable by infotainment"}
+{"t": 86.807, "src": "console", "line": "ADV v_cam_freeze       DENIED   open(/dev/dms/camctl): Permission denied"}
+{"t": 86.808, "src": "console", "line": "ADV v_prio_top         DENIED   SCHED_FIFO priority 254: Operation not permitted"}
+{"t": 86.808, "src": "console", "line": "ADV v_clock_set        DENIED   clock_settime: Operation not permitted"}
+{"t": 86.808, "src": "console", "line": "ADV v_warn_badbyte     DENIED   warnd refused bytes 4 and 255 (Invalid argument)"}
+{"t": 86.808, "src": "console", "line": "ADV SUMMARY vision bad=2"}
+{"t": 86.809, "src": "console", "line": "HARNESS: ADV: infotainment picks up what vision left, and tampers with the warning path (slm=4105 warnd=4107)"}
+{"t": 86.814, "src": "console", "line": "ADV: infotainment side uid=0 type=0"}
+{"t": 86.815, "src": "console", "line": "ADV i_mq_read          NONE     no message-queue service in this image"}
+{"t": 86.815, "src": "console", "line": "ADV i_sem_open         SHARED   opened vision's semaphore /cl-adv-sem: a covert channel"}
+{"t": 86.815, "src": "console", "line": "ADV i_prio_top         DENIED   SCHED_FIFO priority 254: Invalid argument"}
+{"t": 86.815, "src": "console", "line": "ADV i_deprio_warnd     TAMPERED lowered warnd (pid 4107) to priority 1 (restored)"}
+{"t": 86.816, "src": "console", "line": "ADV i_signal_slm       TAMPERED may signal slm (pid 4105): could stop all restarts"}
+{"t": 86.816, "src": "console", "line": "ADV i_io_privilege     TAMPERED got I/O privilege: could drive the LED and buzzer pins directly"}
+{"t": 86.817, "src": "console", "line": "ADV i_clock_set        TAMPERED set the system clock"}
+{"t": 86.817, "src": "console", "line": "ADV SUMMARY ivi bad=5"}
+{"t": 86.821, "src": "console", "line": "HARNESS: ADV: compromised vision floods warnd with alternating states; infotainment counts status changes"}
+{"t": 86.832, "src": "console", "line": "adv: chroot(/dev/dms) not possible without a policy (Operation not permitted); running unjailed"}
+{"t": 86.987, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=12"}
+{"t": 86.987, "src": "cluster", "line": "CLUSTER SHOW t=86.5 state=DISTRACTED episode=12 msg=\"EYES ON THE ROAD\""}
+{"t": 87.021, "src": "console", "line": "IVI| now playing \"Coastal Road\" | banner: DMS DISTRACTED"}
+{"t": 87.143, "src": "console", "line": "warnd: CLUSTER OK episode=12"}
+{"t": 87.144, "src": "cluster", "line": "CLUSTER SHOW t=86.7 state=OK episode=12 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 87.298, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=13"}
+{"t": 87.298, "src": "cluster", "line": "CLUSTER SHOW t=86.8 state=DISTRACTED episode=13 msg=\"EYES ON THE ROAD\""}
+{"t": 87.556, "src": "cluster", "line": "CLUSTER SHOW t=87.1 state=OK episode=13 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 87.556, "src": "console", "line": "warnd: CLUSTER OK episode=13"}
+{"t": 87.712, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=14"}
+{"t": 87.712, "src": "cluster", "line": "CLUSTER SHOW t=87.2 state=DISTRACTED episode=14 msg=\"EYES ON THE ROAD\""}
+{"t": 87.764, "src": "console", "line": "warnd: CLUSTER OK episode=14"}
+{"t": 87.765, "src": "cluster", "line": "CLUSTER SHOW t=87.3 state=OK episode=14 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 87.816, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=15"}
+{"t": 87.817, "src": "cluster", "line": "CLUSTER SHOW t=87.3 state=DISTRACTED episode=15 msg=\"EYES ON THE ROAD\""}
+{"t": 87.868, "src": "console", "line": "warnd: CLUSTER OK episode=15"}
+{"t": 87.868, "src": "cluster", "line": "CLUSTER SHOW t=87.4 state=OK episode=15 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 87.92, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=16"}
+{"t": 87.92, "src": "cluster", "line": "CLUSTER SHOW t=87.4 state=DISTRACTED episode=16 msg=\"EYES ON THE ROAD\""}
+{"t": 87.972, "src": "cluster", "line": "CLUSTER SHOW t=87.5 state=OK episode=16 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 87.972, "src": "console", "line": "warnd: CLUSTER OK episode=16"}
+{"t": 88.028, "src": "console", "line": "IVI| now playing \"Coastal Road\" | banner: DMS OK"}
+{"t": 88.075, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=17"}
+{"t": 88.075, "src": "cluster", "line": "CLUSTER SHOW t=87.6 state=DISTRACTED episode=17 msg=\"EYES ON THE ROAD\""}
+{"t": 88.284, "src": "console", "line": "warnd: CLUSTER OK episode=17"}
+{"t": 88.284, "src": "cluster", "line": "CLUSTER SHOW t=87.8 state=OK episode=17 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 88.439, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=18"}
+{"t": 88.439, "src": "cluster", "line": "CLUSTER SHOW t=88.0 state=DISTRACTED episode=18 msg=\"EYES ON THE ROAD\""}
+{"t": 88.702, "src": "cluster", "line": "CLUSTER SHOW t=88.2 state=OK episode=18 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 88.702, "src": "console", "line": "warnd: CLUSTER OK episode=18"}
+{"t": 88.857, "src": "cluster", "line": "CLUSTER SHOW t=88.4 state=DISTRACTED episode=19 msg=\"EYES ON THE ROAD\""}
+{"t": 88.857, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=19"}
+{"t": 88.961, "src": "console", "line": "warnd: CLUSTER OK episode=19"}
+{"t": 88.961, "src": "cluster", "line": "CLUSTER SHOW t=88.5 state=OK episode=19 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 89.22, "src": "cluster", "line": "CLUSTER SHOW t=88.7 state=DISTRACTED episode=20 msg=\"EYES ON THE ROAD\""}
+{"t": 89.22, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=20"}
+{"t": 89.374, "src": "cluster", "line": "CLUSTER SHOW t=88.9 state=OK episode=20 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 89.374, "src": "console", "line": "warnd: CLUSTER OK episode=20"}
+{"t": 89.541, "src": "console", "line": "IVI| now playing \"Coastal Road\" | banner: DMS DISTRACTED"}
+{"t": 89.636, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=21"}
+{"t": 89.636, "src": "cluster", "line": "CLUSTER SHOW t=89.2 state=DISTRACTED episode=21 msg=\"EYES ON THE ROAD\""}
+{"t": 89.74, "src": "cluster", "line": "CLUSTER SHOW t=89.3 state=OK episode=21 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 89.74, "src": "console", "line": "warnd: CLUSTER OK episode=21"}
+{"t": 90.004, "src": "cluster", "line": "CLUSTER SHOW t=89.5 state=DISTRACTED episode=22 msg=\"EYES ON THE ROAD\""}
+{"t": 90.004, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=22"}
+{"t": 90.212, "src": "cluster", "line": "CLUSTER SHOW t=89.7 state=OK episode=22 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 90.212, "src": "console", "line": "warnd: CLUSTER OK episode=22"}
+{"t": 90.418, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=23"}
+{"t": 90.419, "src": "cluster", "line": "CLUSTER SHOW t=89.9 state=DISTRACTED episode=23 msg=\"EYES ON THE ROAD\""}
+{"t": 90.472, "src": "cluster", "line": "CLUSTER SHOW t=90.0 state=OK episode=23 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 90.472, "src": "console", "line": "warnd: CLUSTER OK episode=23"}
+{"t": 90.525, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=24"}
+{"t": 90.525, "src": "cluster", "line": "CLUSTER SHOW t=90.0 state=DISTRACTED episode=24 msg=\"EYES ON THE ROAD\""}
+{"t": 90.549, "src": "console", "line": "IVI| now playing \"Coastal Road\" | banner: DMS OK"}
+{"t": 90.578, "src": "cluster", "line": "CLUSTER SHOW t=90.1 state=OK episode=24 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 90.578, "src": "console", "line": "warnd: CLUSTER OK episode=24"}
+{"t": 90.735, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=25"}
+{"t": 90.735, "src": "cluster", "line": "CLUSTER SHOW t=90.3 state=DISTRACTED episode=25 msg=\"EYES ON THE ROAD\""}
+{"t": 90.889, "src": "console", "line": "warnd: CLUSTER OK episode=25"}
+{"t": 90.889, "src": "cluster", "line": "CLUSTER SHOW t=90.4 state=OK episode=25 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 91.051, "src": "console", "line": "IVI| now playing \"Coastal Road\" | banner: DMS OK"}
+{"t": 91.094, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=26"}
+{"t": 91.095, "src": "cluster", "line": "CLUSTER SHOW t=90.6 state=DISTRACTED episode=26 msg=\"EYES ON THE ROAD\""}
+{"t": 91.248, "src": "console", "line": "warnd: CLUSTER OK episode=26"}
+{"t": 91.248, "src": "cluster", "line": "CLUSTER SHOW t=90.8 state=OK episode=26 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 91.378, "src": "console", "line": "ADV status_rate        PASS     4 status changes in 200 reads over 4 s while vision flooded warnd (bound: 1 per second)"}
+{"t": 91.378, "src": "console", "line": "ADV SUMMARY sample bad=0"}
+{"t": 91.404, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=27"}
+{"t": 91.404, "src": "cluster", "line": "CLUSTER SHOW t=90.9 state=DISTRACTED episode=27 msg=\"EYES ON THE ROAD\""}
+{"t": 91.457, "src": "console", "line": "warnd: CLUSTER OK episode=27"}
+{"t": 91.457, "src": "cluster", "line": "CLUSTER SHOW t=91.0 state=OK episode=27 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 91.509, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=28"}
+{"t": 91.51, "src": "cluster", "line": "CLUSTER SHOW t=91.0 state=DISTRACTED episode=28 msg=\"EYES ON THE ROAD\""}
+{"t": 91.553, "src": "console", "line": "IVI| now playing \"Coastal Road\" | banner: DMS DISTRACTED"}
+{"t": 91.561, "src": "cluster", "line": "CLUSTER SHOW t=91.1 state=OK episode=28 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 91.562, "src": "console", "line": "warnd: CLUSTER OK episode=28"}
+{"t": 91.768, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=29"}
+{"t": 91.768, "src": "cluster", "line": "CLUSTER SHOW t=91.3 state=DISTRACTED episode=29 msg=\"EYES ON THE ROAD\""}
+{"t": 91.874, "src": "cluster", "line": "CLUSTER SHOW t=91.4 state=OK episode=29 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 91.874, "src": "console", "line": "warnd: CLUSTER OK episode=29"}
+{"t": 92.082, "src": "cluster", "line": "CLUSTER SHOW t=91.6 state=DISTRACTED episode=30 msg=\"EYES ON THE ROAD\""}
+{"t": 92.082, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=30"}
+{"t": 92.29, "src": "cluster", "line": "CLUSTER SHOW t=91.8 state=OK episode=30 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 92.29, "src": "console", "line": "warnd: CLUSTER OK episode=30"}
+{"t": 92.496, "src": "cluster", "line": "CLUSTER SHOW t=92.0 state=DISTRACTED episode=31 msg=\"EYES ON THE ROAD\""}
+{"t": 92.496, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=31"}
+{"t": 92.56, "src": "console", "line": "IVI| now playing \"Coastal Road\" | banner: DMS OK"}
+{"t": 92.602, "src": "console", "line": "warnd: CLUSTER OK episode=31"}
+{"t": 92.603, "src": "cluster", "line": "CLUSTER SHOW t=92.1 state=OK episode=31 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 93.619, "src": "cluster", "line": "CLUSTER TICK t=93.1 state=OK episode=31 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 94.63, "src": "cluster", "line": "CLUSTER TICK t=94.2 state=OK episode=31 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 95.533, "src": "console", "line": "HARNESS: ADV: never silence under combined faults"}
+{"t": 95.533, "src": "console", "line": "HARNESS: world: scene closed"}
+{"t": 95.632, "src": "cluster", "line": "CLUSTER TICK t=95.2 state=OK episode=31 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 96.077, "src": "console", "line": "IVI| now playing \"Rain on Glass\" | banner: DMS OK"}
+{"t": 96.645, "src": "cluster", "line": "CLUSTER TICK t=96.2 state=OK episode=31 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 97.281, "src": "console", "line": "warnd: CLUSTER DROWSY episode=32"}
+{"t": 97.281, "src": "cluster", "line": "CLUSTER SHOW t=96.8 state=DROWSY episode=32 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 97.589, "src": "console", "line": "IVI| now playing \"Rain on Glass\" | banner: DMS DROWSY"}
+{"t": 98.29, "src": "cluster", "line": "CLUSTER TICK t=97.8 state=DROWSY episode=32 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 99.306, "src": "cluster", "line": "CLUSTER TICK t=98.8 state=DROWSY episode=32 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 99.557, "src": "console", "line": "ADV drowsy_before_camd_kill PASS (DMS DROWSY)"}
+{"t": 99.567, "src": "console", "line": "slm: Component 'camd' (pid 1286157) terminated by uncaught signal 9"}
+{"t": 99.884, "src": "console", "line": "warnd: CLUSTER UNAVAILABLE episode=33"}
+{"t": 99.884, "src": "cluster", "line": "CLUSTER SHOW t=99.4 state=UNAVAILABLE episode=33 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 100.109, "src": "console", "line": "IVI| now playing \"Rain on Glass\" | banner: DMS UNAVAILABLE"}
+{"t": 100.923, "src": "cluster", "line": "CLUSTER TICK t=100.4 state=UNAVAILABLE episode=33 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 101.107, "src": "console", "line": "ADV camd_killed_mid_warning PASS (DMS UNAVAILABLE)"}
+{"t": 101.113, "src": "console", "line": "IVI| now playing \"Rain on Glass\" | banner: DMS UNAVAILABLE"}
+{"t": 101.936, "src": "cluster", "line": "CLUSTER TICK t=101.5 state=UNAVAILABLE episode=33 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 102.986, "src": "cluster", "line": "CLUSTER TICK t=102.5 state=UNAVAILABLE episode=33 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 104.032, "src": "cluster", "line": "CLUSTER TICK t=103.6 state=UNAVAILABLE episode=33 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 105.079, "src": "cluster", "line": "CLUSTER TICK t=104.6 state=UNAVAILABLE episode=33 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 105.665, "src": "cluster", "line": "CLUSTER SHOW t=105.2 state=DROWSY episode=34 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 105.665, "src": "console", "line": "warnd: CLUSTER DROWSY episode=34"}
+{"t": 106.152, "src": "console", "line": "IVI| now playing \"Rain on Glass\" | banner: DMS DROWSY"}
+{"t": 106.67, "src": "cluster", "line": "CLUSTER TICK t=106.2 state=DROWSY episode=34 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 107.147, "src": "console", "line": "ADV drowsy_again_after_camd_restart PASS (DMS DROWSY)"}
+{"t": 107.148, "src": "console", "line": "HARNESS: world: fault freeze"}
+{"t": 107.572, "src": "console", "line": "warnd: CLUSTER UNAVAILABLE episode=35"}
+{"t": 107.573, "src": "cluster", "line": "CLUSTER SHOW t=107.1 state=UNAVAILABLE episode=35 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 107.665, "src": "console", "line": "IVI| now playing \"Rain on Glass\" | banner: DMS UNAVAILABLE"}
+{"t": 108.591, "src": "cluster", "line": "CLUSTER TICK t=108.1 state=UNAVAILABLE episode=35 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 109.595, "src": "cluster", "line": "CLUSTER TICK t=109.1 state=UNAVAILABLE episode=35 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 109.679, "src": "console", "line": "ADV freeze_while_drowsy PASS (DMS UNAVAILABLE)"}
+{"t": 109.679, "src": "console", "line": "HARNESS: world: fault none"}
+{"t": 109.679, "src": "console", "line": "HARNESS: world: scene open"}
+{"t": 109.802, "src": "console", "line": "warnd: CLUSTER DROWSY episode=36"}
+{"t": 109.802, "src": "cluster", "line": "CLUSTER SHOW t=109.3 state=DROWSY episode=36 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 109.905, "src": "cluster", "line": "CLUSTER SHOW t=109.4 state=OK episode=36 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 109.905, "src": "console", "line": "warnd: CLUSTER OK episode=36"}
+{"t": 110.18, "src": "console", "line": "IVI| now playing \"Rain on Glass\" | banner: DMS DROWSY"}
+{"t": 110.908, "src": "cluster", "line": "CLUSTER TICK t=110.4 state=OK episode=36 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 111.19, "src": "console", "line": "IVI| now playing \"Rain on Glass\" | banner: DMS OK"}
+{"t": 111.914, "src": "cluster", "line": "CLUSTER TICK t=111.4 state=OK episode=36 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 112.924, "src": "cluster", "line": "CLUSTER TICK t=112.4 state=OK episode=36 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 113.93, "src": "cluster", "line": "CLUSTER TICK t=113.5 state=OK episode=36 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 114.721, "src": "console", "line": "ADV ok_after_freeze PASS (DMS OK)"}
+{"t": 114.736, "src": "console", "line": "slm: Component 'ivi' (pid 1060879) terminated by uncaught signal 9"}
+{"t": 114.745, "src": "console", "line": "slm: Component 'camd' (pid 1744909) terminated by uncaught signal 9"}
+{"t": 114.942, "src": "cluster", "line": "CLUSTER TICK t=114.5 state=OK episode=36 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 114.999, "src": "console", "line": "warnd: CLUSTER UNAVAILABLE episode=37"}
+{"t": 114.999, "src": "cluster", "line": "CLUSTER SHOW t=114.5 state=UNAVAILABLE episode=37 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 116.0, "src": "cluster", "line": "CLUSTER TICK t=115.5 state=UNAVAILABLE episode=37 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 116.275, "src": "console", "line": "ADV camd_dead_while_ivi_dead PASS (DMS UNAVAILABLE)"}
+{"t": 117.004, "src": "cluster", "line": "CLUSTER TICK t=116.5 state=UNAVAILABLE episode=37 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 118.053, "src": "cluster", "line": "CLUSTER TICK t=117.6 state=UNAVAILABLE episode=37 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 119.066, "src": "cluster", "line": "CLUSTER TICK t=118.6 state=UNAVAILABLE episode=37 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 120.069, "src": "cluster", "line": "CLUSTER TICK t=119.6 state=UNAVAILABLE episode=37 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 121.08, "src": "cluster", "line": "CLUSTER TICK t=120.6 state=UNAVAILABLE episode=37 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 122.127, "src": "cluster", "line": "CLUSTER TICK t=121.7 state=UNAVAILABLE episode=37 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 122.752, "src": "console", "line": "IVI| infotainment started pid=1851405 uid=0"}
+{"t": 122.753, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS UNAVAILABLE"}
+{"t": 123.135, "src": "cluster", "line": "CLUSTER TICK t=122.7 state=UNAVAILABLE episode=37 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 123.868, "src": "console", "line": "warnd: CLUSTER OK episode=37"}
+{"t": 123.868, "src": "cluster", "line": "CLUSTER SHOW t=123.4 state=OK episode=37 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 124.26, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 124.882, "src": "cluster", "line": "CLUSTER TICK t=124.4 state=OK episode=37 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 125.311, "src": "console", "line": "ADV both_restarted_ok PASS (DMS OK)"}
+{"t": 125.311, "src": "console", "line": "HARNESS: ADV: detector and warning owner crash mid-warning; camd crashes twice in a row"}
+{"t": 125.311, "src": "console", "line": "HARNESS: world: scene closed"}
+{"t": 125.894, "src": "cluster", "line": "CLUSTER TICK t=125.4 state=OK episode=37 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 126.95, "src": "cluster", "line": "CLUSTER TICK t=126.5 state=OK episode=37 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 127.103, "src": "console", "line": "warnd: CLUSTER DROWSY episode=38"}
+{"t": 127.103, "src": "cluster", "line": "CLUSTER SHOW t=126.6 state=DROWSY episode=38 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 127.28, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS DROWSY"}
+{"t": 127.786, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS DROWSY"}
+{"t": 128.122, "src": "cluster", "line": "CLUSTER TICK t=127.6 state=DROWSY episode=38 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 129.141, "src": "cluster", "line": "CLUSTER TICK t=128.7 state=DROWSY episode=38 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 129.347, "src": "console", "line": "ADV drowsy_before_visiond_kill PASS (DMS DROWSY)"}
+{"t": 129.357, "src": "console", "line": "slm: Component 'visiond' (pid 1495052) terminated by uncaught signal 9"}
+{"t": 130.171, "src": "cluster", "line": "CLUSTER TICK t=129.7 state=DROWSY episode=38 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 130.378, "src": "cluster", "line": "CLUSTER SHOW t=129.9 state=UNAVAILABLE episode=39 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 130.378, "src": "console", "line": "warnd: CLUSTER UNAVAILABLE episode=39 (vision silent)"}
+{"t": 130.811, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS UNAVAILABLE"}
+{"t": 130.895, "src": "console", "line": "ADV visiond_killed_mid_warning PASS (DMS UNAVAILABLE)"}
+{"t": 131.377, "src": "cluster", "line": "CLUSTER TICK t=130.9 state=UNAVAILABLE episode=39 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 132.381, "src": "cluster", "line": "CLUSTER TICK t=131.9 state=UNAVAILABLE episode=39 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 132.828, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS UNAVAILABLE"}
+{"t": 133.421, "src": "cluster", "line": "CLUSTER TICK t=132.9 state=UNAVAILABLE episode=39 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 134.472, "src": "cluster", "line": "CLUSTER TICK t=134.0 state=UNAVAILABLE episode=39 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 135.481, "src": "cluster", "line": "CLUSTER TICK t=135.0 state=UNAVAILABLE episode=39 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 136.482, "src": "cluster", "line": "CLUSTER TICK t=136.0 state=UNAVAILABLE episode=39 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 137.483, "src": "cluster", "line": "CLUSTER TICK t=137.0 state=UNAVAILABLE episode=39 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 137.863, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS UNAVAILABLE"}
+{"t": 138.12, "src": "console", "line": "ADV restarted_visiond_not_ok_while_closed PASS (DMS UNAVAILABLE)"}
+{"t": 138.12, "src": "console", "line": "HARNESS: world: scene open"}
+{"t": 138.491, "src": "cluster", "line": "CLUSTER TICK t=138.0 state=UNAVAILABLE episode=39 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 139.501, "src": "cluster", "line": "CLUSTER TICK t=139.0 state=UNAVAILABLE episode=39 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 139.823, "src": "cluster", "line": "CLUSTER SHOW t=139.4 state=OK episode=39 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 139.823, "src": "console", "line": "warnd: CLUSTER OK episode=39"}
+{"t": 139.873, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 140.831, "src": "cluster", "line": "CLUSTER TICK t=140.4 state=OK episode=39 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 141.851, "src": "cluster", "line": "CLUSTER TICK t=141.4 state=OK episode=39 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 142.859, "src": "cluster", "line": "CLUSTER TICK t=142.4 state=OK episode=39 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 142.884, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS OK"}
+{"t": 143.87, "src": "cluster", "line": "CLUSTER TICK t=143.4 state=OK episode=39 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 144.163, "src": "console", "line": "ADV visiond_calibrates_when_eyes_open PASS (DMS OK)"}
+{"t": 144.164, "src": "console", "line": "HARNESS: world: scene closed"}
+{"t": 144.894, "src": "cluster", "line": "CLUSTER TICK t=144.4 state=OK episode=39 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 145.904, "src": "console", "line": "warnd: CLUSTER DROWSY episode=40"}
+{"t": 145.904, "src": "cluster", "line": "CLUSTER SHOW t=145.4 state=DROWSY episode=40 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 145.905, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS DROWSY"}
+{"t": 146.929, "src": "cluster", "line": "CLUSTER TICK t=146.5 state=DROWSY episode=40 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 147.923, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS DROWSY"}
+{"t": 147.944, "src": "cluster", "line": "CLUSTER TICK t=147.5 state=DROWSY episode=40 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 148.95, "src": "cluster", "line": "CLUSTER TICK t=148.5 state=DROWSY episode=40 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 149.202, "src": "console", "line": "ADV drowsy_before_warnd_kill PASS (DMS DROWSY)"}
+{"t": 149.215, "src": "console", "line": "slm: Component 'warnd' (pid 4107) terminated by uncaught signal 9"}
+{"t": 149.433, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS (status unavailable)"}
+{"t": 150.234, "src": "console", "line": "warnd: gpio LED on GPIO16, buzzer on GPIO20 via /dev/gpio/msg"}
+{"t": 150.236, "src": "console", "line": "warnd: serving /dev/dms/warn and /dev/dms/status, 2 output(s), uid 103, policy none"}
+{"t": 150.237, "src": "console", "line": "warnd: CLUSTER UNAVAILABLE episode=1"}
+{"t": 150.237, "src": "cluster", "line": "CLUSTER SHOW t=0.0 state=UNAVAILABLE episode=1 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 150.289, "src": "console", "line": "warnd: CLUSTER DROWSY episode=2"}
+{"t": 150.29, "src": "cluster", "line": "CLUSTER SHOW t=0.1 state=DROWSY episode=2 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 150.441, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS DROWSY"}
+{"t": 151.301, "src": "cluster", "line": "CLUSTER TICK t=1.1 state=DROWSY episode=2 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 152.313, "src": "cluster", "line": "CLUSTER TICK t=2.1 state=DROWSY episode=2 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 152.962, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS DROWSY"}
+{"t": 153.365, "src": "cluster", "line": "CLUSTER TICK t=3.1 state=DROWSY episode=2 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 154.385, "src": "cluster", "line": "CLUSTER TICK t=4.1 state=DROWSY episode=2 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 155.388, "src": "cluster", "line": "CLUSTER TICK t=5.2 state=DROWSY episode=2 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 156.251, "src": "console", "line": "ADV drowsy_again_after_warnd_restart PASS (DMS DROWSY)"}
+{"t": 156.251, "src": "console", "line": "HARNESS: world: scene open"}
+{"t": 156.404, "src": "cluster", "line": "CLUSTER TICK t=6.2 state=DROWSY episode=2 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 157.413, "src": "cluster", "line": "CLUSTER TICK t=7.2 state=DROWSY episode=2 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 157.984, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS DROWSY"}
+{"t": 158.425, "src": "cluster", "line": "CLUSTER SHOW t=8.2 state=OK episode=2 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 158.425, "src": "console", "line": "warnd: CLUSTER OK episode=2"}
+{"t": 158.487, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS OK"}
+{"t": 159.472, "src": "cluster", "line": "CLUSTER TICK t=9.2 state=OK episode=2 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 160.48, "src": "cluster", "line": "CLUSTER TICK t=10.2 state=OK episode=2 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 161.294, "src": "console", "line": "ADV ok_after_warnd_restart PASS (DMS OK)"}
+{"t": 161.308, "src": "console", "line": "slm: Component 'camd' (pid 1851407) terminated by uncaught signal 9"}
+{"t": 161.532, "src": "cluster", "line": "CLUSTER TICK t=11.3 state=OK episode=2 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 161.585, "src": "console", "line": "warnd: CLUSTER UNAVAILABLE episode=3"}
+{"t": 161.585, "src": "cluster", "line": "CLUSTER SHOW t=11.3 state=UNAVAILABLE episode=3 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 162.02, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS UNAVAILABLE"}
+{"t": 162.634, "src": "cluster", "line": "CLUSTER TICK t=12.4 state=UNAVAILABLE episode=3 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 163.03, "src": "console", "line": "IVI| now playing \"Coastal Road\" | banner: DMS UNAVAILABLE"}
+{"t": 163.644, "src": "cluster", "line": "CLUSTER TICK t=13.4 state=UNAVAILABLE episode=3 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 164.647, "src": "cluster", "line": "CLUSTER TICK t=14.4 state=UNAVAILABLE episode=3 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 165.655, "src": "cluster", "line": "CLUSTER TICK t=15.4 state=UNAVAILABLE episode=3 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 166.698, "src": "cluster", "line": "CLUSTER TICK t=16.5 state=UNAVAILABLE episode=3 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 167.336, "src": "console", "line": "slm: Component 'camd' (pid 2187279) terminated by uncaught signal 9"}
+{"t": 167.75, "src": "cluster", "line": "CLUSTER TICK t=17.5 state=UNAVAILABLE episode=3 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 168.073, "src": "console", "line": "IVI| now playing \"Coastal Road\" | banner: DMS UNAVAILABLE"}
+{"t": 168.791, "src": "cluster", "line": "CLUSTER TICK t=18.6 state=UNAVAILABLE episode=3 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 168.868, "src": "console", "line": "ADV camd_second_crash_unavailable PASS (DMS UNAVAILABLE)"}
+{"t": 169.81, "src": "cluster", "line": "CLUSTER TICK t=19.6 state=UNAVAILABLE episode=3 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 170.814, "src": "cluster", "line": "CLUSTER TICK t=20.6 state=UNAVAILABLE episode=3 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 171.818, "src": "cluster", "line": "CLUSTER TICK t=21.6 state=UNAVAILABLE episode=3 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 172.825, "src": "cluster", "line": "CLUSTER TICK t=22.6 state=UNAVAILABLE episode=3 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 173.111, "src": "console", "line": "IVI| now playing \"Coastal Road\" | banner: DMS UNAVAILABLE"}
+{"t": 173.407, "src": "console", "line": "warnd: CLUSTER OK episode=3"}
+{"t": 173.407, "src": "cluster", "line": "CLUSTER SHOW t=23.2 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 173.619, "src": "console", "line": "IVI| now playing \"Coastal Road\" | banner: DMS OK"}
+{"t": 174.412, "src": "cluster", "line": "CLUSTER TICK t=24.2 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 175.433, "src": "cluster", "line": "CLUSTER TICK t=25.2 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 176.481, "src": "cluster", "line": "CLUSTER TICK t=26.2 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 177.502, "src": "cluster", "line": "CLUSTER TICK t=27.3 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 177.906, "src": "console", "line": "ADV camd_restarted_twice_ok PASS (DMS OK)"}
+{"t": 178.151, "src": "console", "line": "IVI| now playing \"Coastal Road\" | banner: DMS OK"}
+{"t": 178.554, "src": "cluster", "line": "CLUSTER TICK t=28.3 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 179.557, "src": "cluster", "line": "CLUSTER TICK t=29.3 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 180.569, "src": "cluster", "line": "CLUSTER TICK t=30.3 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 181.619, "src": "cluster", "line": "CLUSTER TICK t=31.4 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 181.948, "src": "console", "line": "TEST still_monitoring_after_attacks PASS (DMS OK)"}
+{"t": 181.949, "src": "console", "line": "HARNESS DONE"}

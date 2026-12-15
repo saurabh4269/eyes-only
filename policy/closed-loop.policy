@@ -1,0 +1,192 @@
+# Closed Loop security policy (QNX 8.0 secpol language)
+#
+# Started from what secpolgenerate observed while the system ran normally
+# (results/gen-policy.txt), then reviewed line by line. Attack runs were never
+# part of the learning boot, so nothing an attacker needs was learned.
+#
+# The claim this file has to make true:
+#   camera frames are reachable from exactly one place, the vision domain, and the
+#   vision domain can say exactly one byte (OK / DROWSY / DISTRACTED / UNAVAILABLE)
+#   to exactly one place, the warning domain. Root in infotainment is not special.
+#
+# Two layers, both enforced:
+#   1. kernel: "channel connect" decides who may even open a connection to a server;
+#   2. our resource managers: custom classes dms_cam / dms_warn checked on open().
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Typed processes get no abilities except those granted below.
+type default_rules;
+allow default_rules self:ability {};
+
+# ---------------------------------------------------------------------------
+# Types
+# ---------------------------------------------------------------------------
+type default;        # untyped processes from the boot script (slm)
+type cam_t;          # camd: owns the camera (mock in QEMU, sensor adapter on Pi)
+type cam_run_t;      #   ...after init: no pathspace, cannot register new paths
+type vision_t;       # visiond: the only process that sees pixels
+type warn_t;         # warnd: owns the driver-facing warning output
+type warn_run_t;     #   ...after init
+type ivi_t;          # infotainment: root in the demo images (uid 200 in prod), assumed compromised
+type test_t;         # in-guest test harness: plays the physical world (QEMU only)
+type console_t;      # devc-ser8250 for the debug console (/dev/ser1)
+type console_run_t;
+type clusterdev_t;   # devc-ser8250 for the cluster display port (/dev/ser2)
+type clusterdev_run_t;
+type iosock_t;       # io-sock network stack
+type slogger_t;
+type slogger_run_t;
+type random_t;
+type random_run_t;
+type pipe_t;
+type pipe_run_t;
+type gpio_t;         # GPIO server: rpi_gpio on the Pi, fakegpio in QEMU (LED + buzzer)
+
+# Custom permissions checked by our resource managers (src/common/perm.h)
+class dms_cam  { frames control };
+class dms_warn { report status };
+# slm checks these itself before obeying slmctl
+class slm { query control };
+
+ability network/privport  allow { root };
+ability network/rawsocket allow { root };
+ability network/reuseport allow { root };
+ability network/ipsec     allow { root };
+ability network/admin     allow { root };
+ability network/jailroot  allow { root nonroot };
+
+# ---------------------------------------------------------------------------
+# Camera domain: camd
+# ---------------------------------------------------------------------------
+allow_attach cam_t { /dev/dms/cam0 /dev/dms/camctl };
+allow cam_t self:ability {
+    pathspace public_channel prot_exec map_fixed
+    setuid:101 setgid:101
+    settypeid:cam_run_t
+};
+derive_type cam_t run cam_run_t;
+allow cam_run_t self:ability { setuid:101 setgid:101 chroot:0 };   # jails itself into /dev/dms after attach
+
+# Frames: the vision domain, and nobody else.
+allow vision_t cam_t:channel connect;
+allow vision_t cam_run_t:dms_cam frames;
+# The mock world (face, cable) is driven by the test harness only.
+allow test_t cam_t:channel connect;
+allow test_t cam_run_t:dms_cam control;
+
+# ---------------------------------------------------------------------------
+# Vision domain: visiond
+#   non-root (uid 102), jailed into /dev/dms by chroot after start-up, stdio on
+#   /dev/null. May connect to the camera and to warnd. Nothing else: no network
+#   (iosock_t), no spawn, no fork, no console, no slogger, no /dev/shmem.
+# ---------------------------------------------------------------------------
+allow vision_t self:ability {
+    nonroot prot_exec map_fixed
+    chroot:0          # may jail itself into /dev/dms; never subrange 1 (/// escape)
+};
+allow vision_t warn_t:channel connect;
+allow vision_t warn_run_t:dms_warn report;
+
+# ---------------------------------------------------------------------------
+# Warning domain: warnd -> the cluster port, never through infotainment
+# ---------------------------------------------------------------------------
+allow_attach warn_t { /dev/dms/warn /dev/dms/status };
+allow warn_t self:ability {
+    pathspace public_channel prot_exec map_fixed
+    setuid:103 setgid:103
+    settypeid:warn_run_t
+};
+derive_type warn_t run warn_run_t;
+allow warn_run_t self:ability { setuid:103 setgid:103 };
+allow warn_t clusterdev_t:channel connect;
+allow warn_t gpio_t:channel connect;     # LED + buzzer: the warning path that needs no display at all
+
+# Infotainment and the harness may READ the status line (rate-limited, 4 words).
+allow { ivi_t test_t } warn_t:channel connect;
+allow { ivi_t test_t } warn_run_t:dms_warn status;
+
+# ---------------------------------------------------------------------------
+# Infotainment: root, and still only this. Note what is absent:
+#   no cam_t connect, no dms_cam, no dms_warn report, no xprocess_* (cannot read
+#   or debug other processes), no mem_phys / mem_peer, no signal (cannot kill
+#   other uids), no setuid, no settypeid (cannot spawn into another domain),
+#   no pathspace (cannot impersonate /dev/dms/*), no mac_policy, no slm control.
+#   It keeps what a head unit needs: processes of its own, pipes, the network.
+# ---------------------------------------------------------------------------
+allow ivi_t self:ability {
+    nonroot           # the same (small) set whether infotainment runs as root or as a plain uid
+    spawn fork prot_exec map_fixed public_channel
+    channel_connect:warn_t,pipe_t,iosock_t,slogger_t
+    network/jailroot
+};
+
+# ---------------------------------------------------------------------------
+# Test harness (QEMU only; absent from a production image)
+# ---------------------------------------------------------------------------
+allow test_t self:ability {
+    spawn fork prot_exec map_fixed
+    signal:9
+    xprocess_query:101-103
+    channel_connect:pipe_t,iosock_t,cam_t,warn_t,gpio_t
+    network/jailroot
+    # to start the attack tools inside the attacked domains:
+    settypeid:ivi_t,vision_t
+    spawn_setuid:102-200 spawn_setgid:102-200   # 200: infotainment as a non-root uid (shm experiment)
+    container_create setcontainerid             # shm experiment e3 (QNX containers)
+};
+
+# ---------------------------------------------------------------------------
+# Platform services
+# ---------------------------------------------------------------------------
+allow_attach console_t { /dev/ser1 };
+allow console_t self:ability {
+    pathspace rsrcdbmgr prot_exec interrupt:4 io:0 map_fixed public_channel
+    settypeid:console_run_t
+};
+derive_type console_t run console_run_t;
+
+allow_attach gpio_t { /dev/gpio/msg /dev/gpio/state };
+allow gpio_t self:ability { pathspace public_channel prot_exec map_fixed };
+allow test_t gpio_t:channel connect;     # the harness reads the LED state back
+
+allow_attach clusterdev_t { /dev/ser2 };
+allow clusterdev_t self:ability {
+    pathspace rsrcdbmgr prot_exec interrupt:3 io:0 map_fixed public_channel
+    settypeid:clusterdev_run_t
+};
+derive_type clusterdev_t run clusterdev_run_t;
+
+allow_attach iosock_t {
+    socket+:/dev/socket/1 socket+:/dev/socket/2 socket+:/dev/socket/17
+    socket+:/dev/socket/27 socket+:/dev/socket/28 socket+:/dev/socket/38
+    /dev/tun /dev/tap /dev/vmnet mount:/ /dev/io-sock /dev/bpf /dev/netmap /dev/pfil /dev/pf
+};
+allow iosock_t self:ability {
+    pathspace rlimit:14 mem_lock prot_exec io:0 map_fixed public_channel able_create
+    channel_connect:slogger_t,random_t
+};
+
+allow_attach pipe_t { pipe:/ /dev/pipe };
+allow pipe_t self:ability { pathspace prot_exec map_fixed public_channel settypeid:pipe_run_t };
+derive_type pipe_t run pipe_run_t;
+
+allow_attach random_t { /dev/random /dev/urandom };
+allow random_t self:ability {
+    pathspace mem_lock prot_exec map_fixed public_channel srandom
+    channel_connect:slogger_t settypeid:random_run_t
+};
+derive_type random_t run random_run_t;
+allow random_run_t self:ability { srandom };
+
+allow_attach slogger_t { /dev/slog /dev/slog2/notify /dev/slog2/stdout /dev/slog2/stderr /dev/console };
+allow slogger_t self:ability {
+    pathspace prot_exec map_fixed public_channel channel_connect:random_t settypeid:slogger_run_t
+};
+derive_type slogger_t run slogger_run_t;
+allow slogger_run_t self:ability { channel_connect:random_t };
+
+# slm itself runs untyped (type "default", started from the boot script) and
+# launches every component above with its type. It checks class slm itself
+# before obeying slmctl; nobody is granted slm:control here.
+allow_attach default { /dev/slm };

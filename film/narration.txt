@@ -1,0 +1,8 @@
+n1|Late. Long road. Your eyes are getting heavy.
+n2|From July 2026, every new car registered in the EU has to watch for this. In practice, that means a camera on your face, for the whole drive.
+n3|That camera runs on the same computer as the apps. And when the apps crash,
+n4|the warning still has to reach you.
+n5|Now the other question. If someone gets root in that infotainment system, what can they see?
+n6|The law already says this footage must stay inside a closed loop. So we made the loop real. With the QNX security policy, the same attacks are refused. Four words leave the camera. O.K. Drowsy. Distracted. Unavailable.
+n7|And if it can't see you, it says so.
+n8|It watches the road with you. It doesn't watch you for anyone else.

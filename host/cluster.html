@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closed Loop cluster</title>
+<!--
+  Host-side mirror of the driver cluster for QEMU development and the demo video.
+  It renders ONLY what the QNX guest printed: warnd's own serial port (the
+  independent warning path) and the console. On the Pi 5 the same picture is
+  drawn by warnd on its own Screen window (src/warn/out_screen.c).
+  Live:   python3 host/mirror.py --follow results/secure-events.jsonl
+  Replay: python3 host/mirror.py --replay results/secure-events.jsonl
+  SPDX-License-Identifier: Apache-2.0
+-->
+<style>
+:root {
+  --bg: #07090c; --panel: #0e1217; --line: #1b222b; --dim: #5d6b7a; --text: #d9e1ea;
+  --green: #35c46a; --amber: #ffb000; --red: #ff3b30; --white: #eef3f8; --grey: #3a434d;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+  font-family: -apple-system, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+body { display: grid; place-items: center; overflow: hidden; }
+#cluster { position: relative; width: min(100vw, 177.7vh); aspect-ratio: 16 / 9;
+  background: radial-gradient(ellipse at 50% 45%, #121820 0%, #0a0d11 55%, #050608 100%);
+  border-radius: 2.2vmin; overflow: hidden; }
+/* decorative gauge arcs: no numbers, nothing invented */
+.arc { position: absolute; top: 12%; width: 34%; aspect-ratio: 1; border-radius: 50%;
+  border: 0.35vmin solid var(--line); }
+.arc.l { left: -6%; border-right-color: #263140; transform: rotate(-12deg); }
+.arc.r { right: -6%; border-left-color: #263140; transform: rotate(12deg); }
+/* tell-tale row */
+#telltales { position: absolute; top: 4%; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 3.2%; align-items: center; height: 7%; width: 40%; justify-content: center; }
+#telltales svg { height: 100%; width: auto; opacity: .16; transition: opacity .4s, color .4s; color: var(--dim); }
+#telltales svg.on { opacity: 1; }
+/* centre: one warning at a time */
+#centre { position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%);
+  width: 48%; height: 50%; display: grid; place-items: center; text-align: center; }
+#card { width: 100%; height: 100%; border-radius: 2.4vmin; display: grid; grid-template-rows: 1fr auto auto;
+  place-items: center; padding: 6% 4% 7%; border: .5vmin solid transparent;
+  background: rgba(14,18,23,.0); transition: border-color .5s, background .5s, opacity .5s; }
+#card.warn { background: rgba(14,18,23,.92); }
+#card.amber { border-color: var(--amber); box-shadow: 0 0 6vmin rgba(255,176,0,.12) inset; }
+#card.red { border-color: var(--red); box-shadow: 0 0 6vmin rgba(255,59,48,.16) inset; }
+#icon { height: 50%; aspect-ratio: 1; display: grid; place-items: center; }
+#icon svg { height: 100%; width: auto; }
+#headline { font-size: 5.9vmin; font-weight: 800; letter-spacing: .03em; line-height: 1.05; white-space: nowrap; }
+#sub { font-size: 2.2vmin; color: var(--dim); margin-top: 1.2vmin; letter-spacing: .04em; min-height: 2.6vmin; }
+#card.ok #headline { font-size: 2.6vmin; font-weight: 500; color: var(--dim); letter-spacing: .12em; }
+#card.ok #icon { height: 34%; opacity: .55; }
+.fade { animation: fadein .6s ease-out; }
+body.still .fade { animation: none; } /* ?still=1: for screenshots */
+@keyframes fadein { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
+/* privacy ring, bottom left */
+#privacy { position: absolute; left: 5%; bottom: 7%; display: flex; align-items: center; gap: 1.6vmin; width: 32%; }
+#privacy svg { height: 9vmin; width: 9vmin; flex: none; }
+#privacy .t1 { font-size: 2.3vmin; font-weight: 600; letter-spacing: .03em; }
+#privacy .t2 { font-size: 1.75vmin; color: var(--dim); margin-top: .5vmin; }
+#privacy.broken .t1 { color: var(--red); }
+/* infotainment tile, bottom right */
+#ivi { position: absolute; right: 5%; bottom: 6%; width: 27%; height: 21%; border-radius: 1.6vmin;
+  background: linear-gradient(135deg, #1a2330, #111821); border: .2vmin solid var(--line);
+  display: grid; grid-template-columns: auto 1fr; gap: 1.6vmin; align-items: center; padding: 1.6vmin;
+  transition: filter .6s, opacity .6s; }
+#ivi .art { height: 100%; aspect-ratio: 1; border-radius: 1vmin;
+  background: linear-gradient(160deg, #3b6fd6, #8a3fd1 60%, #d65a8a); }
+#ivi .k { font-size: 1.6vmin; color: var(--dim); letter-spacing: .12em; }
+#ivi .v { font-size: 2.4vmin; font-weight: 600; margin-top: .6vmin; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#ivi .b { font-size: 1.6vmin; color: var(--dim); margin-top: .8vmin; }
+#ivi.stopped { filter: grayscale(1) brightness(.45); }
+/* infotainment chip: one word, always there, muted (the warning card is the loud thing) */
+#ivistate { position: absolute; right: 5%; bottom: calc(6% + 21% + 1.4vmin); display: flex; align-items: center; gap: 1vmin;
+  padding: .7vmin 1.6vmin; border-radius: 99px; border: .25vmin solid #2a313b; background: #10151b;
+  font-size: 1.9vmin; letter-spacing: .12em; font-weight: 700; color: var(--dim); }
+#ivistate .dot { width: 1.3vmin; height: 1.3vmin; border-radius: 50%; background: #3e8f5f; }
+#ivistate .w { color: #b9c2cc; }
+#ivistate .n { font-weight: 500; letter-spacing: .04em; color: var(--dim); }
+#ivistate.stopped { border-color: #5a626d; }
+#ivistate.stopped .dot { background: transparent; border: .25vmin solid #8a929c; }
+#ivistate.stopped .w { color: var(--white); }
+/* evidence strip + honesty caption */
+#evidence { position: absolute; left: 50%; bottom: 7.5%; transform: translateX(-50%); font-size: 1.75vmin;
+  color: var(--dim); text-align: center; width: 30%; line-height: 1.5; }
+#evidence b { color: var(--text); font-weight: 600; }
+#evidence .bad { color: var(--red); }
+#caption { position: absolute; left: 50%; bottom: 2%; transform: translateX(-50%); font-size: 1.45vmin;
+  color: #3e4a57; letter-spacing: .08em; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="cluster" aria-live="polite">
+  <div class="arc l"></div><div class="arc r"></div>
+
+  <div id="telltales">
+    <!-- driver monitor active (green eye) -->
+    <svg id="tt-eye" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="4"><path d="M3 20 C 14 4, 50 4, 61 20 C 50 36, 14 36, 3 20 Z"/><circle cx="32" cy="20" r="7" fill="currentColor" stroke="none"/></svg>
+    <!-- drowsy (cup) -->
+    <svg id="tt-cup" viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M10 22 h34 v14 a14 14 0 0 1 -14 14 h-6 a14 14 0 0 1 -14 -14 z"/><path d="M44 27 h5 a7 7 0 0 1 0 14 h-6"/><path d="M20 15 c-3 -4 3 -6 0 -11 M30 15 c-3 -4 3 -6 0 -11"/></svg>
+    <!-- eyes off road -->
+    <svg id="tt-road" viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M6 18 C 16 4, 48 4, 58 18 C 48 32, 16 32, 6 18 Z"/><circle cx="32" cy="18" r="5" fill="currentColor" stroke="none"/><path d="M22 54 L28 38 M42 54 L36 38"/></svg>
+    <!-- monitor unavailable -->
+    <svg id="tt-cam" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="40" height="28" rx="5"/><path d="M44 22 l14 -8 v20 l-14 -8"/><path d="M6 4 L58 46"/></svg>
+  </div>
+
+  <div id="centre"><div id="card" class="ok">
+    <div id="icon"></div><div id="headline">DRIVER MONITOR STARTING</div><div id="sub"></div>
+  </div></div>
+
+  <div id="privacy">
+    <svg id="ring" viewBox="0 0 80 80"><circle id="ringc" cx="40" cy="40" r="33" fill="none" stroke="#35c46a" stroke-width="7"/>
+      <g fill="#35c46a" id="ringcam"><rect x="25" y="32" width="24" height="17" rx="3"/><path d="M49 37 l8 -5 v16 l-8 -5z"/></g></svg>
+    <div><div class="t1" id="pt1">camera data stays in car</div><div class="t2" id="pt2">waiting for the vision domain</div></div>
+  </div>
+
+  <div id="evidence"></div>
+
+  <div id="ivistate"></div>
+  <div id="ivi"><div class="art"></div><div>
+    <div class="k">INFOTAINMENT</div><div class="v" id="track">—</div><div class="b" id="banner">&nbsp;</div></div></div>
+
+  <div id="caption">QNX 8.0 · QEMU · MOCK CAMERA</div>
+</div>
+
+<script>
+const ICONS = {
+  DROWSY: '<svg viewBox="0 0 64 56" fill="none" stroke="#ffb000" stroke-width="4" stroke-linecap="round"><path d="M10 22 h34 v14 a14 14 0 0 1 -14 14 h-6 a14 14 0 0 1 -14 -14 z"/><path d="M44 27 h5 a7 7 0 0 1 0 14 h-6"/><path d="M20 15 c-3 -4 3 -6 0 -11 M30 15 c-3 -4 3 -6 0 -11"/></svg>',
+  DISTRACTED: '<svg viewBox="0 0 64 56" fill="none" stroke="#ff3b30" stroke-width="4" stroke-linecap="round"><path d="M6 18 C 16 4, 48 4, 58 18 C 48 32, 16 32, 6 18 Z"/><circle cx="32" cy="18" r="5" fill="#ff3b30" stroke="none"/><path d="M22 54 L28 38 M42 54 L36 38"/></svg>',
+  UNAVAILABLE: '<svg viewBox="0 0 64 48" fill="none" stroke="#ffb000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="40" height="28" rx="5"/><path d="M44 22 l14 -8 v20 l-14 -8"/><path d="M6 4 L58 46"/></svg>',
+  OK: '<svg viewBox="0 0 64 40" fill="none" stroke="#35c46a" stroke-width="4"><path d="M3 20 C 14 4, 50 4, 61 20 C 50 36, 14 36, 3 20 Z"/><circle cx="32" cy="20" r="7" fill="#35c46a" stroke="none"/></svg>',
+};
+const TEXT = {
+  OK: ['DRIVER MONITOR ACTIVE', ''],
+  DROWSY: ['DROWSY', 'TAKE A BREAK'],
+  DISTRACTED: ['EYES ON ROAD', ''],
+  UNAVAILABLE: ['MONITOR UNAVAILABLE', 'DRIVE WITH EXTRA CARE'],
+};
+const COLOUR = { DROWSY: 'amber', DISTRACTED: 'red', UNAVAILABLE: 'amber', OK: '' };
+const TT = { OK: 'tt-eye', DROWSY: 'tt-cup', DISTRACTED: 'tt-road', UNAVAILABLE: 'tt-cam' };
+const TTCOL = { OK: '#35c46a', DROWSY: '#ffb000', DISTRACTED: '#ff3b30', UNAVAILABLE: '#ffb000' };
+
+const S = { state: null, episode: 0, iviAlive: null, policy: null, refused: 0, succeeded: 0, world: '' };
+const $ = id => document.getElementById(id);
+
+function showState(state, episode) {
+  if (state === S.state && episode === S.episode) return;
+  const fresh = state !== S.state;
+  S.state = state; S.episode = episode;
+  const card = $('card');
+  card.className = state === 'OK' ? 'ok' : 'warn ' + COLOUR[state];
+  $('icon').innerHTML = ICONS[state] || '';
+  $('headline').textContent = TEXT[state][0];
+  let sub = TEXT[state][1];
+  if (state !== 'OK' && S.iviAlive === false) sub = 'shown with infotainment stopped';
+  $('sub').textContent = sub;
+  if (fresh) { card.classList.remove('fade'); void card.offsetWidth; card.classList.add('fade'); }
+  for (const [s, id] of Object.entries(TT)) {
+    const el = $(id); el.classList.toggle('on', s === state); el.style.color = s === state ? TTCOL[s] : '';
+  }
+}
+
+function ivChip(alive, note) {
+  const c = $('ivistate');
+  c.className = alive ? '' : 'stopped';
+  c.innerHTML = `<span class="dot"></span>INFOTAINMENT: <span class="w">${alive ? 'ALIVE' : 'DEAD'}</span>` +
+    (note ? ` <span class="n">· ${note}</span>` : '');
+}
+
+function setIvi(alive, track, banner) {
+  if (alive !== undefined && alive !== S.iviAlive) {
+    const was = S.iviAlive;
+    S.iviAlive = alive;
+    $('ivi').classList.toggle('stopped', !alive);
+    ivChip(alive, alive && was === false ? 'restarted by slm' : '');
+    if (alive) setTimeout(() => { if (S.iviAlive) ivChip(true, ''); }, 2500);
+    if (S.state && S.state !== 'OK') showState(S.state, S.episode + 0.5); // refresh sub-line
+  }
+  if (track) $('track').textContent = track;
+  if (banner) $('banner').textContent = banner;
+}
+
+function setPolicy(active) {
+  if (active === S.policy) return;
+  S.policy = active;
+  const col = active ? '#35c46a' : '#ff3b30';
+  $('ringc').setAttribute('stroke', col);
+  $('ringc').setAttribute('stroke-dasharray', active ? '' : '14 10');
+  $('ringcam').setAttribute('fill', col);
+  $('privacy').classList.toggle('broken', !active);
+  $('pt1').textContent = active ? 'camera data stays in car' : 'camera data NOT confined';
+  $('pt2').textContent = active ? 'QNX security policy enforced' : 'no security policy loaded';
+}
+
+function evidence() {
+  const n = S.refused + S.succeeded;
+  if (!n) { $('evidence').innerHTML = ''; return; }
+  $('evidence').innerHTML = S.succeeded
+    ? `attempts to reach the camera<br><b class="bad">${S.succeeded} succeeded</b> · ${S.refused} refused`
+    : `attempts to reach the camera<br><b>${S.refused} refused</b> · 0 succeeded`;
+}
+
+function handle(ev) {
+  const L = ev.line;
+  let m;
+  if (ev.src === 'cluster' && (m = L.match(/CLUSTER (SHOW|TICK) t=[\d.]+ state=(\w+) episode=(\d+)/)))
+    return showState(m[2], +m[3]);
+  if ((m = L.match(/^IVI\| infotainment started/))) return setIvi(true);
+  if ((m = L.match(/^IVI\| now playing "([^"]+)" \| banner: (.*)$/))) return setIvi(true, m[1], m[2]);
+  if (/slm: Component 'ivi'.*terminated/.test(L)) return setIvi(false);
+  if ((m = L.match(/^(warnd|camd): serving .* policy (ACTIVE|none)/))) return setPolicy(m[2] === 'ACTIVE');
+  if ((m = L.match(/^(ATTACK|SHELL|EXFIL) +(\S+) +(DENIED|LEAKED|TAMPERED|ALLOWED|NONE)/))) {
+    // status_read is the positive control; shmem_after_exfil / read_drop confirm an EXFIL line already counted
+    if (['status_read', 'shmem_after_exfil', 'read_drop'].includes(m[2]) || m[3] === 'NONE' || m[3] === 'ALLOWED') return;
+    if (m[3] === 'DENIED') S.refused++; else S.succeeded++;
+    return evidence();
+  }
+  if ((m = L.match(/^HARNESS: world: (scene|fault) (\w+)/))) {
+    if (m[1] === 'scene') S.scene = m[2]; else S.fault = m[2];
+    const sc = S.scene || 'open', f = S.fault || 'none';
+    const w = f !== 'none' ? `camera fault: ${f}` : `driver: ${sc === 'open' ? 'attentive' : sc === 'away' ? 'looking away' : sc === 'closed' ? 'eyes closed' : sc === 'cover' ? 'lens covered' : sc}`;
+    $('caption').textContent = `QNX 8.0 · QEMU · MOCK CAMERA · ${w.toUpperCase()}`;
+  }
+}
+
+// --- transports: live SSE from mirror.py, or client-side replay of an events file ---
+const q = new URLSearchParams(location.search);
+if (q.get('still')) document.body.classList.add('still');
+if (q.get('replay')) {
+  const speed = +(q.get('speed') || 1), seek = +(q.get('seek') || 0), stop = q.get('stop') ? +q.get('stop') : Infinity;
+  fetch(q.get('replay')).then(r => r.text()).then(txt => {
+    const evs = txt.split('\n').filter(Boolean).map(JSON.parse).filter(e => e.t <= stop);
+    const t0 = performance.now();
+    evs.filter(e => e.t <= seek).forEach(handle);
+    for (const e of evs.filter(e => e.t > seek)) setTimeout(() => handle(e), (e.t - seek) * 1000 / speed);
+    window.__replayEnd = (evs.length ? evs[evs.length - 1].t : 0);
+  });
+} else {
+  const es = new EventSource('/events');
+  es.onmessage = m => handle(JSON.parse(m.data));
+}
+window.__handle = handle;
+</script>
+</body>
+</html>

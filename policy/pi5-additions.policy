@@ -1,0 +1,25 @@
+# Closed Loop: Pi 5 additions to closed-loop.policy (DRAFT until learned on the board).
+# Compile together:  secpolcompile -o secpol.bin closed-loop.policy pi5-additions.policy
+# Then confirm or extend with a secpolgenerate learning run on the Pi
+# (HARDWARE-BRINGUP.md step 7). Pattern for the sensor service is QNX's own
+# example: type ss_t; allow_attach ss_t /dev/sensor; client -> ss_t connect.
+# SPDX-License-Identifier: Apache-2.0
+
+type ss_t;           # QNX Sensor Framework service `sensor` (owns the CSI-2 camera, uid 521)
+type screen_t;       # Screen compositor (HDMI)
+
+allow_attach ss_t { /dev/sensor };
+allow_attach screen_t { /dev/screen };
+# gpio_t (rpi_gpio on the Pi) is declared in closed-loop.policy
+allow_attach gpio_t { /dev/gpio };
+
+# Pixels: sensor -> camd -> visiond. Nobody else may connect to the sensor service.
+allow { cam_t cam_run_t } ss_t:channel connect;
+
+# The cluster: warnd draws its own Screen window (text and lamps only, no pixels).
+allow { warn_t warn_run_t } screen_t:channel connect;
+allow { warn_t warn_run_t } gpio_t:channel connect;
+
+# Infotainment keeps its display, but NOT the camera:
+allow ivi_t screen_t:channel connect;
+# (deliberately absent: allow ivi_t ss_t:channel connect)

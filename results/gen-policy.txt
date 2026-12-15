@@ -1,0 +1,277 @@
+=====POLICY-BEGIN=====
+# This represents a policy that should allow a system to perform all the
+# same actions as have been observed since the policy generator has been
+# running.
+
+# There have been one or more uses of secpol_resmgr_attach() that can have
+# permissions set for them in the policy. See the mount_point entries at
+# the end.
+
+# Don't want any default abilities
+type default_rules;
+allow default_rules self:ability {};
+
+type cam_t;
+type cam_t__run;
+type clusterdev_t;
+type clusterdev_t__run;
+type default;
+type default__run;
+type iosock_t;
+type ivi_t;
+type pipe_t;
+type pipe_t__run;
+type random_t;
+type random_t__run;
+type slogger_t;
+type slogger_t__run;
+type test_t;
+type vision_t;
+type warn_t;
+type warn_t__run;
+
+ability network/privport allow { root };
+ability network/rawsocket allow { root };
+ability network/reuseport allow { root };
+ability network/ipsec allow { root };
+ability network/admin allow { root };
+ability network/jailroot allow { root nonroot };
+
+class slm {
+    query
+    control
+};
+class dms_cam {
+    frames
+    control
+};
+class dms_warn {
+    report
+    status
+};
+
+# === Rules for type cam_t ============
+allow_attach cam_t {
+    /dev/dms/cam0
+    /dev/dms/camctl
+};
+allow cam_t self:ability {
+    setuid:101
+    setgid:101
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    settypeid:cam_t__run
+};
+derive_type cam_t run cam_t__run;
+
+# === Rules for type cam_t__run ============
+allow cam_t__run self:ability {
+    setuid:101
+    setgid:101
+};
+
+# === Rules for type clusterdev_t ============
+allow_attach clusterdev_t {
+    /dev/ser2
+};
+allow clusterdev_t self:ability {
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    interrupt:3
+    io:0
+    map_fixed
+    public_channel
+    settypeid:clusterdev_t__run
+};
+derive_type clusterdev_t run clusterdev_t__run;
+
+# === Rules for type default ============
+allow_attach default {
+    /dev/ser1
+    /dev/slm
+};
+allow default warn_t__run:dms_warn {
+    status
+};
+derive_type default run default__run;
+
+# === Rules for type iosock_t ============
+allow_attach iosock_t {
+    socket+:/dev/socket/1
+    socket+:/dev/socket/2
+    socket+:/dev/socket/28
+    socket+:/dev/socket/17
+    socket+:/dev/socket/38
+    socket+:/dev/socket/27
+    /dev/tun
+    /dev/tap
+    /dev/vmnet
+    mount:/
+    /dev/io-sock
+    /dev/bpf
+    /dev/netmap
+    /dev/pfil
+    /dev/pf
+};
+allow iosock_t self:ability {
+    pathspace
+    rlimit:14
+    mem_lock
+    prot_exec
+    io:0
+    map_fixed
+    public_channel
+    able_create
+    channel_connect:slogger_t,random_t
+};
+
+# === Rules for type ivi_t ============
+allow ivi_t self:ability {
+    prot_exec
+    map_fixed
+    channel_connect:warn_t
+};
+allow ivi_t warn_t__run:dms_warn {
+    status
+};
+
+# === Rules for type pipe_t ============
+allow_attach pipe_t {
+    pipe:/
+    /dev/pipe
+};
+allow pipe_t self:ability {
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    settypeid:pipe_t__run
+};
+derive_type pipe_t run pipe_t__run;
+
+# === Rules for type random_t ============
+allow_attach random_t {
+    /dev/random
+    /dev/urandom
+};
+allow random_t self:ability {
+    pathspace
+    mem_lock
+    prot_exec
+    map_fixed
+    public_channel
+    srandom
+    channel_connect:slogger_t
+    settypeid:random_t__run
+};
+derive_type random_t run random_t__run;
+
+# === Rules for type random_t__run ============
+allow random_t__run self:ability {
+    srandom
+};
+
+# === Rules for type slogger_t ============
+allow_attach slogger_t {
+    /dev/slog
+    /dev/slog2/notify
+    /dev/slog2/stdout
+    /dev/slog2/stderr
+    /dev/console
+};
+allow slogger_t self:ability {
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:random_t
+    settypeid:slogger_t__run
+};
+derive_type slogger_t run slogger_t__run;
+
+# === Rules for type slogger_t__run ============
+allow slogger_t__run self:ability {
+    channel_connect:random_t
+};
+
+# === Rules for type test_t ============
+allow test_t self:ability {
+    spawn
+    fork
+    prot_exec
+    signal:9
+    map_fixed
+    xprocess_query:101-103
+    channel_connect:pipe_t,iosock_t,cam_t,warn_t
+    network/jailroot
+};
+allow test_t cam_t__run:dms_cam {
+    control
+};
+allow test_t warn_t__run:dms_warn {
+    status
+};
+
+# === Rules for type vision_t ============
+allow vision_t self:ability {
+    nonroot
+    prot_exec
+    map_fixed
+    channel_connect:cam_t,warn_t
+};
+allow vision_t cam_t__run:dms_cam {
+    frames
+};
+allow vision_t warn_t__run:dms_warn {
+    report
+};
+
+# === Rules for type warn_t ============
+allow_attach warn_t {
+    /dev/dms/warn
+    /dev/dms/status
+};
+allow warn_t self:ability {
+    setuid:103
+    setgid:103
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:clusterdev_t
+    settypeid:warn_t__run
+};
+derive_type warn_t run warn_t__run;
+
+# === Rules for type warn_t__run ============
+allow warn_t__run self:ability {
+    setuid:103
+    setgid:103
+};
+
+# === Mount point permission rules ============
+# These represent uses of secpol_resmgr_attach(). By using mount_point
+# rules you can set the permissions used for these mount points.
+# mount_point ... /dev/ser1;
+# mount_point ... /dev/ser2;
+# mount_point ... /dev/console;
+# mount_point ... /dev/random;
+# mount_point ... /dev/socket/1;
+# mount_point ... /dev/socket/2;
+# mount_point ... /dev/socket/28;
+# mount_point ... /dev/socket/17;
+# mount_point ... /dev/socket/38;
+# mount_point ... /dev/socket/27;
+# mount_point ... /dev/tun;
+# mount_point ... /dev/tap;
+# mount_point ... /dev/vmnet;
+# mount_point ... /;
+# mount_point ... /dev/io-sock/;
+# mount_point ... /dev/bpf;
+# mount_point ... /dev/netmap;
+# mount_point ... /dev/pfil;
+# mount_point ... /dev/pf;
+=====POLICY-END=====

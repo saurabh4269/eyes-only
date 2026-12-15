@@ -1,0 +1,9 @@
+S2-calm.png              secure seek=  3.447  OK          beats 1-2: calm cluster
+S3-drowsy.png            secure seek=  8.619  DROWSY      beat 3
+S3b-distracted.png       secure seek= 17.814  DISTRACTED  spare
+S4a-ivi-alive.png        secure seek= 27.169  OK          beat 4, before kill -9
+S4b-ivi-dead.png         secure seek= 28.482  OK          beat 4, tile greyed, chip DEAD
+S5-drowsy-ivi-dead.png   secure seek= 31.540  DROWSY      beat 5
+S9-unavailable.png       secure seek= 60.327  UNAVAILABLE beat 9, lens covered
+S8a-naive-end.png        naive  seek= 90.284  end         beat 8, ring broken
+S8b-secure-end.png       secure seek= 89.493  end         beat 8, ring solid; also beat 10

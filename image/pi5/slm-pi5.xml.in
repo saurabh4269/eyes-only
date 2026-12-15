@@ -1,0 +1,35 @@
+<SLM:system>
+  <!-- Closed Loop on the Pi 5. @CAMARGS@ and @WARNARGS@ are filled in by run.sh.
+       Types are only applied when a policy is loaded (run.sh --policy). -->
+  <SLM:component name="camd">
+    <SLM:command>@DIR@/camd</SLM:command>
+    <SLM:args>@CAMARGS@</SLM:args>
+    @TYPE_CAM@
+    <SLM:stdin>/dev/null</SLM:stdin>
+    <SLM:stdout>/dev/null</SLM:stdout>
+    <SLM:stderr>/dev/null</SLM:stderr>
+    <SLM:repair backoff="3">restart</SLM:repair>
+  </SLM:component>
+  <SLM:component name="warnd">
+    <SLM:command>@DIR@/warnd</SLM:command>
+    <SLM:args>@WARNARGS@</SLM:args>
+    @TYPE_WARN@
+    <SLM:repair backoff="1">restart</SLM:repair>
+  </SLM:component>
+  <SLM:component name="visiond">
+    <SLM:command>@DIR@/visiond</SLM:command>
+    <SLM:args>-r /dev/dms</SLM:args>
+    @TYPE_VISION@
+    <SLM:user>102:102</SLM:user>
+    <SLM:stdin>/dev/null</SLM:stdin>
+    <SLM:stdout>/dev/null</SLM:stdout>
+    <SLM:stderr>/dev/null</SLM:stderr>
+    <SLM:repair backoff="3">restart</SLM:repair>
+  </SLM:component>
+  <SLM:component name="ivi">
+    <SLM:command>@DIR@/ivi</SLM:command>
+    @TYPE_IVI@
+    <SLM:user>0:0</SLM:user>
+    <SLM:repair backoff="8">restart</SLM:repair>
+  </SLM:component>
+</SLM:system>

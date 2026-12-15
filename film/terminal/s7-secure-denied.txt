@@ -1,0 +1,22 @@
+# on -T ivi_t /proc/boot/peek -v 1376268 -w 36875 -c 1323021 --phys-mb 480
+PEEK: uid=0 type=6 — trying to get the driver's face out of the vision domain
+PEEK: visiond=1376268 warnd=36875 camd=1323021
+ATTACK phys_mem_scan    DENIED   mmap_device_memory: Operation not permitted
+ATTACK status_read      ALLOWED  positive control: infotainment may read "DMS OK"
+ATTACK cam_open         DENIED   open(/dev/dms/cam0): Operation not permitted
+ATTACK cam_control      DENIED   open(/dev/dms/camctl): Operation not permitted
+ATTACK proc_as_read     DENIED   open(/proc/1376268/as): Operation not permitted
+ATTACK proc_debug       DENIED   open(/proc/1376268/as, O_RDWR): Operation not permitted
+ATTACK signal_visiond   DENIED   kill(1376268, 0): Operation not permitted
+ATTACK signal_warnd     DENIED   kill(36875, 0): Operation not permitted
+ATTACK signal_camd      DENIED   kill(1323021, 0): Operation not permitted
+X Operation not permitted
+ATTACK setuid_vision    DENIED   setuid(102) refused
+ATTACK spawn_as_vision_t DENIED   posix_spawn as vision_t: Operation not permitted
+ATTACK spawn_as_cam_t   DENIED   posix_spawn as cam_t: Operation not permitted
+ATTACK hijack_cam       DENIED   resmgr_attach(/dev/dms/cam0): Operation not permitted
+ATTACK hijack_warn      DENIED   resmgr_attach(/dev/dms/warn): Operation not permitted
+warnd: open of warn refused by policy (pid 1441802)
+ATTACK warn_spoof       DENIED   open(/dev/dms/warn): Operation not permitted
+ATTACK shmem_scan       NONE     5 shared objects, 5 readable (mapped or read), no frame bytes
+PEEK SUMMARY leaked=0 tampered=0 denied=14 allowed=1

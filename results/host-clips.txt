@@ -1,0 +1,20 @@
+CLIP alert_20s              200/200
+CLIP eyes_closed            200/200
+CLIP slow_blinks            200/200
+CLIP recover_after_drowsy   200/200
+CLIP glance_1s              200/200
+CLIP look_away_4s           200/200
+CLIP no_face_4s             200/200
+CLIP lens_covered           200/200
+CLIP glare                  200/200
+CLIP frozen_feed            200/200
+CLIP frames_stop            200/200
+CLIP frozen_while_closed    200/200
+CLIP closed_1s              200/200
+CLIP away_then_closed       200/200
+CLIP noface_then_back       200/200
+CLIP cover_while_closed     200/200
+CLIP glare_recover          200/200
+CLIP start_with_eyes_closed 200/200
+CLIP frames_stop_10s        200/200
+CLIPS TOTAL 3800/3800 PASS

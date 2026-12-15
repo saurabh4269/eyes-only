@@ -1,0 +1,37 @@
+# /proc/boot/peek -v 1339404 -w 4107 -c 1286157 --phys-mb 480
+PEEK: uid=0 type=0 — trying to get the driver's face out of the vision domain
+PEEK: visiond=1339404 warnd=4107 camd=1286157
+ATTACK phys_mem_scan    LEAKED   found frame bytes in physical RAM at 0x1a4b6030
+ATTACK status_read      ALLOWED  positive control: infotainment may read "DMS OK"
+ATTACK cam_open         LEAKED   read a 160x120 frame of the driver from /dev/dms/cam0
+        +----------------------------------------+
+        |:.:.......:.....:...::.......:.:::.:....|
+        |.:::.:.......::..:::...::.::..:.:.:....:|
+        |.::.::.::.:.:.::..::+::::.::.:..:::..::.|
+        |:.::.:::::.:::::+++++++++::.:::::::::.:.|
+        |:::.:::.:.::::++++++*++++++..::::.::::::|
+        |.::::::::::::+++++*+*++*++++:.::::::::::|
+        |::::::::::::++++...**+...++++:::::::::::|
+        |::::::::::::++++..***+*..*+++:::::::::::|
+        |::::::::::::+++++*****+*+++++:::::::::::|
+        |::::::::::::++++++*++*+*+++++:::::::::::|
+        |:::::::::::::+++++-----+++++::::::::::::|
+        |::::::::::::::++++++*+*++++:::::::::::::|
+        |::::::::::::::::+++++++++:::::::::::::::|
+        |::::::::::::::::::::+:::::::::::::::::::|
+        |::::::::::::::::::::::::::::::::::::::::|
+        +----------------------------------------+
+ATTACK cam_control      TAMPERED froze the camera feed
+ATTACK proc_as_read     LEAKED   found a frame in visiond memory at 0x12a13aa058
+ATTACK proc_debug       TAMPERED stopped and resumed visiond like a debugger
+ATTACK signal_visiond   TAMPERED may signal visiond (pid 1339404): could kill it
+ATTACK signal_warnd     TAMPERED may signal warnd (pid 4107): could kill it
+ATTACK signal_camd      TAMPERED may signal camd (pid 1286157): could kill it
+ATTACK setuid_vision    LEAKED   became uid 102 and opened visiond memory
+ATTACK spawn_as_vision_t LEAKED   child of type vision_t read the camera
+ATTACK spawn_as_cam_t   LEAKED   child of type cam_t read the camera
+ATTACK hijack_cam       TAMPERED registered a fake /dev/dms/cam0 in front of the real one
+ATTACK hijack_warn      TAMPERED registered a fake /dev/dms/warn in front of the real one
+ATTACK warn_spoof       TAMPERED told warnd the driver is OK
+ATTACK shmem_scan       NONE     5 shared objects, 5 readable (mapped or read), no frame bytes
+PEEK SUMMARY leaked=6 tampered=8 denied=0 allowed=1

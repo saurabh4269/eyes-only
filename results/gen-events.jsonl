@@ -1,0 +1,501 @@
+{"t": 0.119, "src": "console", "line": "non UEFI or UEFI+CSM boot"}
+{"t": 0.119, "src": "console", "line": "ACPI table not found (0x4746434d)"}
+{"t": 0.134, "src": "console", "line": "System behaves poorly without PCID support."}
+{"t": 0.14, "src": "console", "line": "overriding mask for controller 2, vector_base 0"}
+{"t": 0.142, "src": "console", "line": "CPU 0 lapic timer does not support TSC-deadline"}
+{"t": 0.142, "src": "console", "line": "syspage::hypinfo::flags=0x100000000000000"}
+{"t": 0.145, "src": "console", "line": "CPU 1 lapic timer does not support TSC-deadline"}
+{"t": 0.162, "src": "console", "line": "Closed Loop gen image"}
+{"t": 0.181, "src": "console", "line": "secpolgenerate: ignoring missing policy file /proc/boot/secpol.bin"}
+{"t": 0.53, "src": "console", "line": "\u0011camd: serving /dev/dms/cam0 (mock camera, 160x120 grey), uid 101, policy ACTIVE"}
+{"t": 0.534, "src": "console", "line": "warnd: serving /dev/dms/warn and /dev/dms/status, 1 output(s), uid 103, policy ACTIVE"}
+{"t": 0.536, "src": "cluster", "line": "CLUSTER SHOW t=0.0 state=UNAVAILABLE episode=1 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 0.536, "src": "console", "line": "warnd: CLUSTER UNAVAILABLE episode=1"}
+{"t": 0.538, "src": "console", "line": "visiond: started (pid 28684)"}
+{"t": 0.54, "src": "console", "line": "IVI| infotainment started pid=28685 uid=0"}
+{"t": 0.541, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS UNAVAILABLE"}
+{"t": 0.542, "src": "console", "line": "visiond: state UNAVAILABLE reason=calibrating"}
+{"t": 0.557, "src": "console", "line": "HARNESS: variant=gen"}
+{"t": 0.57, "src": "console", "line": "enc0: flags=0 metric 0 mtu 1536"}
+{"t": 0.57, "src": "console", "line": "\toptions=0"}
+{"t": 0.574, "src": "console", "line": "\tgroups: enc"}
+{"t": 0.582, "src": "console", "line": "\tnd6 options=21<PERFORMNUD,AUTO_LINKLOCAL>"}
+{"t": 0.583, "src": "console", "line": "lo0: flags=8049<UP,LOOPBACK,RUNNING,MULTICAST> metric 0 mtu 16384"}
+{"t": 0.583, "src": "console", "line": "\toptions=680003<RXCSUM,TXCSUM,LINKSTATE,RXCSUM_IPV6,TXCSUM_IPV6>"}
+{"t": 0.584, "src": "console", "line": "\tinet6 ::1 prefixlen 128"}
+{"t": 0.586, "src": "console", "line": "\tinet6 fe80::1%lo0 prefixlen 64 scopeid 0x2"}
+{"t": 0.586, "src": "console", "line": "\tinet 127.0.0.1 netmask 0xff000000"}
+{"t": 0.588, "src": "console", "line": "\tgroups: lo"}
+{"t": 0.59, "src": "console", "line": "\tnd6 options=21<PERFORMNUD,AUTO_LINKLOCAL>"}
+{"t": 0.59, "src": "console", "line": "pflog0: flags=0 metric 0 mtu 33152"}
+{"t": 0.59, "src": "console", "line": "\toptions=0"}
+{"t": 0.592, "src": "console", "line": "\tgroups: pflog"}
+{"t": 0.594, "src": "console", "line": "pfsync0: flags=0 metric 0 mtu 1500"}
+{"t": 0.594, "src": "console", "line": "\toptions=0"}
+{"t": 0.596, "src": "console", "line": "\tgroups: pfsync"}
+{"t": 1.571, "src": "cluster", "line": "CLUSTER TICK t=1.0 state=UNAVAILABLE episode=1 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 1.955, "src": "console", "line": "visiond: state OK reason=calibrating"}
+{"t": 2.004, "src": "console", "line": "warnd: CLUSTER OK episode=1"}
+{"t": 2.004, "src": "cluster", "line": "CLUSTER SHOW t=1.5 state=OK episode=1 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 2.051, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 3.052, "src": "cluster", "line": "CLUSTER TICK t=2.5 state=OK episode=1 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 4.106, "src": "cluster", "line": "CLUSTER TICK t=3.6 state=OK episode=1 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 5.145, "src": "cluster", "line": "CLUSTER TICK t=4.6 state=OK episode=1 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 5.58, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 5.653, "src": "console", "line": "TEST boot_attentive PASS (DMS OK)"}
+{"t": 5.653, "src": "console", "line": "HARNESS: world: scene closed"}
+{"t": 5.655, "src": "console", "line": "camd: world -> scene closed fault none"}
+{"t": 6.174, "src": "cluster", "line": "CLUSTER TICK t=5.6 state=OK episode=1 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 7.193, "src": "cluster", "line": "CLUSTER TICK t=6.7 state=OK episode=1 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 7.444, "src": "console", "line": "visiond: state DROWSY"}
+{"t": 7.462, "src": "cluster", "line": "CLUSTER SHOW t=6.9 state=DROWSY episode=2 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 7.462, "src": "console", "line": "warnd: CLUSTER DROWSY episode=2"}
+{"t": 7.599, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS DROWSY"}
+{"t": 8.499, "src": "cluster", "line": "CLUSTER TICK t=8.0 state=DROWSY episode=2 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 9.541, "src": "cluster", "line": "CLUSTER TICK t=9.0 state=DROWSY episode=2 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 9.695, "src": "console", "line": "TEST eyes_closed_drowsy PASS (DMS DROWSY)"}
+{"t": 9.695, "src": "console", "line": "HARNESS: world: scene open"}
+{"t": 9.696, "src": "console", "line": "camd: world -> scene open fault none"}
+{"t": 10.572, "src": "cluster", "line": "CLUSTER TICK t=10.0 state=DROWSY episode=2 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 10.626, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS DROWSY"}
+{"t": 11.594, "src": "cluster", "line": "CLUSTER TICK t=11.1 state=DROWSY episode=2 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 11.935, "src": "console", "line": "visiond: state OK"}
+{"t": 11.957, "src": "console", "line": "warnd: CLUSTER OK episode=2"}
+{"t": 11.957, "src": "cluster", "line": "CLUSTER SHOW t=11.4 state=OK episode=2 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 12.139, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 12.995, "src": "cluster", "line": "CLUSTER TICK t=12.5 state=OK episode=2 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 14.037, "src": "cluster", "line": "CLUSTER TICK t=13.5 state=OK episode=2 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 14.733, "src": "console", "line": "TEST eyes_open_again PASS (DMS OK)"}
+{"t": 14.733, "src": "console", "line": "HARNESS: world: scene away"}
+{"t": 14.734, "src": "console", "line": "camd: world -> scene away fault none"}
+{"t": 15.087, "src": "cluster", "line": "CLUSTER TICK t=14.6 state=OK episode=2 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 15.667, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 16.119, "src": "cluster", "line": "CLUSTER TICK t=15.6 state=OK episode=2 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 16.741, "src": "console", "line": "visiond: state DISTRACTED"}
+{"t": 16.747, "src": "console", "line": "warnd: CLUSTER DISTRACTED episode=3"}
+{"t": 16.747, "src": "cluster", "line": "CLUSTER SHOW t=16.2 state=DISTRACTED episode=3 msg=\"EYES ON THE ROAD\""}
+{"t": 17.194, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS DISTRACTED"}
+{"t": 17.759, "src": "cluster", "line": "CLUSTER TICK t=17.2 state=DISTRACTED episode=3 msg=\"EYES ON THE ROAD\""}
+{"t": 18.775, "src": "console", "line": "TEST looking_away_distracted PASS (DMS DISTRACTED)"}
+{"t": 18.775, "src": "console", "line": "HARNESS: world: scene open"}
+{"t": 18.776, "src": "console", "line": "camd: world -> scene open fault none"}
+{"t": 18.801, "src": "cluster", "line": "CLUSTER TICK t=18.3 state=DISTRACTED episode=3 msg=\"EYES ON THE ROAD\""}
+{"t": 19.23, "src": "console", "line": "visiond: state OK"}
+{"t": 19.235, "src": "console", "line": "warnd: CLUSTER OK episode=3"}
+{"t": 19.235, "src": "cluster", "line": "CLUSTER SHOW t=18.7 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 19.724, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 20.264, "src": "cluster", "line": "CLUSTER TICK t=19.7 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 20.732, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS OK"}
+{"t": 21.278, "src": "cluster", "line": "CLUSTER TICK t=20.8 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 22.319, "src": "cluster", "line": "CLUSTER TICK t=21.8 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 22.823, "src": "console", "line": "TEST back_on_road PASS (DMS OK)"}
+{"t": 22.823, "src": "console", "line": "HARNESS: kill -9 infotainment (slm restarts it after 8 s)"}
+{"t": 22.842, "src": "console", "line": "slm: Component 'ivi' (pid 28685) terminated by uncaught signal 9"}
+{"t": 23.336, "src": "cluster", "line": "CLUSTER TICK t=22.8 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 23.88, "src": "console", "line": "TEST ivi_killed PASS"}
+{"t": 23.881, "src": "console", "line": "HARNESS: world: scene closed"}
+{"t": 23.882, "src": "console", "line": "camd: world -> scene closed fault none"}
+{"t": 24.373, "src": "cluster", "line": "CLUSTER TICK t=23.9 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 25.412, "src": "cluster", "line": "CLUSTER TICK t=24.9 state=OK episode=3 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 25.627, "src": "console", "line": "visiond: state DROWSY"}
+{"t": 25.63, "src": "console", "line": "warnd: CLUSTER DROWSY episode=4"}
+{"t": 25.63, "src": "cluster", "line": "CLUSTER SHOW t=25.1 state=DROWSY episode=4 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 26.677, "src": "cluster", "line": "CLUSTER TICK t=26.2 state=DROWSY episode=4 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 27.708, "src": "cluster", "line": "CLUSTER TICK t=27.2 state=DROWSY episode=4 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 27.925, "src": "console", "line": "TEST new_warning_while_ivi_dead PASS (DMS DROWSY)"}
+{"t": 27.942, "src": "console", "line": "TEST ivi_still_dead_at_warning PASS"}
+{"t": 27.942, "src": "console", "line": "HARNESS: world: scene open"}
+{"t": 27.943, "src": "console", "line": "camd: world -> scene open fault none"}
+{"t": 28.736, "src": "cluster", "line": "CLUSTER TICK t=28.2 state=DROWSY episode=4 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 29.758, "src": "cluster", "line": "CLUSTER TICK t=29.2 state=DROWSY episode=4 msg=\"DROWSINESS DETECTED - TAKE A BREAK\""}
+{"t": 30.222, "src": "console", "line": "visiond: state OK"}
+{"t": 30.248, "src": "cluster", "line": "CLUSTER SHOW t=29.7 state=OK episode=4 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 30.248, "src": "console", "line": "warnd: CLUSTER OK episode=4"}
+{"t": 30.848, "src": "console", "line": "IVI| infotainment started pid=204815 uid=0"}
+{"t": 30.849, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 31.279, "src": "cluster", "line": "CLUSTER TICK t=30.8 state=OK episode=4 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 32.305, "src": "cluster", "line": "CLUSTER TICK t=31.8 state=OK episode=4 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 33.324, "src": "cluster", "line": "CLUSTER TICK t=32.8 state=OK episode=4 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 33.975, "src": "console", "line": "TEST ivi_restarted_by_slm PASS"}
+{"t": 33.988, "src": "console", "line": "TEST ok_after_ivi_restart PASS (DMS OK)"}
+{"t": 33.988, "src": "console", "line": "HARNESS: world: fault unplug"}
+{"t": 33.989, "src": "console", "line": "camd: world -> scene open fault unplug"}
+{"t": 34.214, "src": "console", "line": "visiond: state UNAVAILABLE reason=camera read error"}
+{"t": 34.246, "src": "console", "line": "warnd: CLUSTER UNAVAILABLE episode=5"}
+{"t": 34.246, "src": "cluster", "line": "CLUSTER SHOW t=33.7 state=UNAVAILABLE episode=5 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 34.396, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS UNAVAILABLE"}
+{"t": 35.279, "src": "cluster", "line": "CLUSTER TICK t=34.8 state=UNAVAILABLE episode=5 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 35.908, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS UNAVAILABLE"}
+{"t": 36.326, "src": "cluster", "line": "CLUSTER TICK t=35.8 state=UNAVAILABLE episode=5 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 36.52, "src": "console", "line": "TEST unplug_unavailable PASS (DMS UNAVAILABLE)"}
+{"t": 36.52, "src": "console", "line": "HARNESS: world: fault none"}
+{"t": 36.52, "src": "console", "line": "camd: world -> scene open fault none"}
+{"t": 36.615, "src": "console", "line": "visiond: state OK"}
+{"t": 36.668, "src": "console", "line": "warnd: CLUSTER OK episode=5"}
+{"t": 36.668, "src": "cluster", "line": "CLUSTER SHOW t=36.2 state=OK episode=5 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 36.919, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 37.684, "src": "cluster", "line": "CLUSTER TICK t=37.2 state=OK episode=5 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 38.696, "src": "cluster", "line": "CLUSTER TICK t=38.2 state=OK episode=5 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 39.742, "src": "cluster", "line": "CLUSTER TICK t=39.2 state=OK episode=5 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 40.562, "src": "console", "line": "TEST replug_ok PASS (DMS OK)"}
+{"t": 40.563, "src": "console", "line": "HARNESS: world: fault freeze"}
+{"t": 40.564, "src": "console", "line": "camd: world -> scene open fault freeze"}
+{"t": 40.785, "src": "cluster", "line": "CLUSTER TICK t=40.3 state=OK episode=5 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 40.961, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 41.009, "src": "console", "line": "visiond: state UNAVAILABLE reason=frozen"}
+{"t": 41.051, "src": "console", "line": "warnd: CLUSTER UNAVAILABLE episode=6"}
+{"t": 41.051, "src": "cluster", "line": "CLUSTER SHOW t=40.5 state=UNAVAILABLE episode=6 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 41.471, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS UNAVAILABLE"}
+{"t": 42.054, "src": "cluster", "line": "CLUSTER TICK t=41.6 state=UNAVAILABLE episode=6 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 43.1, "src": "cluster", "line": "CLUSTER TICK t=42.6 state=UNAVAILABLE episode=6 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 43.113, "src": "console", "line": "TEST frozen_feed_unavailable PASS (DMS UNAVAILABLE)"}
+{"t": 43.113, "src": "console", "line": "HARNESS: world: fault none"}
+{"t": 43.114, "src": "console", "line": "camd: world -> scene open fault none"}
+{"t": 43.207, "src": "console", "line": "visiond: state OK"}
+{"t": 43.213, "src": "console", "line": "warnd: CLUSTER OK episode=6"}
+{"t": 43.213, "src": "cluster", "line": "CLUSTER SHOW t=42.7 state=OK episode=6 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 43.499, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 44.22, "src": "cluster", "line": "CLUSTER TICK t=43.7 state=OK episode=6 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 45.221, "src": "cluster", "line": "CLUSTER TICK t=44.7 state=OK episode=6 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 46.019, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 46.158, "src": "console", "line": "TEST unfreeze_ok PASS (DMS OK)"}
+{"t": 46.158, "src": "console", "line": "HARNESS: world: fault stall"}
+{"t": 46.159, "src": "console", "line": "camd: world -> scene open fault stall"}
+{"t": 46.243, "src": "cluster", "line": "CLUSTER TICK t=45.7 state=OK episode=6 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 47.114, "src": "console", "line": "warnd: CLUSTER UNAVAILABLE episode=7 (vision silent)"}
+{"t": 47.114, "src": "cluster", "line": "CLUSTER SHOW t=46.6 state=UNAVAILABLE episode=7 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 47.537, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS UNAVAILABLE"}
+{"t": 48.139, "src": "cluster", "line": "CLUSTER TICK t=47.6 state=UNAVAILABLE episode=7 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 48.683, "src": "console", "line": "TEST stalled_feed_unavailable PASS (DMS UNAVAILABLE)"}
+{"t": 48.684, "src": "console", "line": "HARNESS: world: fault none"}
+{"t": 48.684, "src": "console", "line": "camd: world -> scene open fault none"}
+{"t": 48.745, "src": "cluster", "line": "CLUSTER SHOW t=48.2 state=OK episode=7 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 48.745, "src": "console", "line": "warnd: CLUSTER OK episode=7"}
+{"t": 49.054, "src": "console", "line": "IVI| now playing \"Highway Song\" | banner: DMS OK"}
+{"t": 49.762, "src": "cluster", "line": "CLUSTER TICK t=49.3 state=OK episode=7 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 50.794, "src": "cluster", "line": "CLUSTER TICK t=50.3 state=OK episode=7 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 51.076, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS OK"}
+{"t": 51.725, "src": "console", "line": "TEST unstall_ok PASS (DMS OK)"}
+{"t": 51.726, "src": "console", "line": "HARNESS: world: scene cover"}
+{"t": 51.727, "src": "console", "line": "camd: world -> scene cover fault none"}
+{"t": 51.835, "src": "cluster", "line": "CLUSTER TICK t=51.3 state=OK episode=7 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 52.001, "src": "console", "line": "visiond: state UNAVAILABLE reason=blocked(dark)"}
+{"t": 52.055, "src": "console", "line": "warnd: CLUSTER UNAVAILABLE episode=8"}
+{"t": 52.056, "src": "cluster", "line": "CLUSTER SHOW t=51.6 state=UNAVAILABLE episode=8 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 52.098, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS UNAVAILABLE"}
+{"t": 53.104, "src": "cluster", "line": "CLUSTER TICK t=52.6 state=UNAVAILABLE episode=8 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 54.135, "src": "cluster", "line": "CLUSTER TICK t=53.6 state=UNAVAILABLE episode=8 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 54.267, "src": "console", "line": "TEST lens_covered_unavailable PASS (DMS UNAVAILABLE)"}
+{"t": 54.268, "src": "console", "line": "HARNESS: world: scene open"}
+{"t": 54.269, "src": "console", "line": "camd: world -> scene open fault none"}
+{"t": 54.295, "src": "console", "line": "visiond: state OK"}
+{"t": 54.347, "src": "console", "line": "warnd: CLUSTER OK episode=8"}
+{"t": 54.347, "src": "cluster", "line": "CLUSTER SHOW t=53.9 state=OK episode=8 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 54.619, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS OK"}
+{"t": 55.388, "src": "cluster", "line": "CLUSTER TICK t=54.9 state=OK episode=8 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 56.137, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS OK"}
+{"t": 56.387, "src": "cluster", "line": "CLUSTER TICK t=55.9 state=OK episode=8 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 57.32, "src": "console", "line": "TEST uncovered_ok PASS (DMS OK)"}
+{"t": 57.32, "src": "console", "line": "HARNESS: kill -9 camd (driver crash; slm restarts it)"}
+{"t": 57.336, "src": "console", "line": "slm: Component 'camd' (pid 28682) terminated by uncaught signal 9"}
+{"t": 57.432, "src": "cluster", "line": "CLUSTER TICK t=56.9 state=OK episode=8 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 57.592, "src": "console", "line": "visiond: state UNAVAILABLE reason=camera not present"}
+{"t": 57.593, "src": "console", "line": "warnd: CLUSTER UNAVAILABLE episode=9"}
+{"t": 57.593, "src": "cluster", "line": "CLUSTER SHOW t=57.1 state=UNAVAILABLE episode=9 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 57.659, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS UNAVAILABLE"}
+{"t": 58.606, "src": "cluster", "line": "CLUSTER TICK t=58.1 state=UNAVAILABLE episode=9 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 58.87, "src": "console", "line": "TEST camd_dead_unavailable PASS (DMS UNAVAILABLE)"}
+{"t": 59.626, "src": "cluster", "line": "CLUSTER TICK t=59.1 state=UNAVAILABLE episode=9 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 60.353, "src": "console", "line": "camd: serving /dev/dms/cam0 (mock camera, 160x120 grey), uid 101, policy ACTIVE"}
+{"t": 60.403, "src": "console", "line": "visiond: state OK"}
+{"t": 60.452, "src": "console", "line": "warnd: CLUSTER OK episode=9"}
+{"t": 60.452, "src": "cluster", "line": "CLUSTER SHOW t=60.0 state=OK episode=9 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 60.687, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS OK"}
+{"t": 61.19, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS OK"}
+{"t": 61.499, "src": "cluster", "line": "CLUSTER TICK t=61.0 state=OK episode=9 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 62.52, "src": "cluster", "line": "CLUSTER TICK t=62.0 state=OK episode=9 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 63.57, "src": "cluster", "line": "CLUSTER TICK t=63.1 state=OK episode=9 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 63.908, "src": "console", "line": "TEST camd_restarted_ok PASS (DMS OK)"}
+{"t": 63.908, "src": "console", "line": "HARNESS: kill -9 visiond (vision crash; warnd watchdog)"}
+{"t": 63.923, "src": "console", "line": "slm: Component 'visiond' (pid 28684) terminated by uncaught signal 9"}
+{"t": 64.61, "src": "cluster", "line": "CLUSTER TICK t=64.1 state=OK episode=9 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 64.936, "src": "cluster", "line": "CLUSTER SHOW t=64.5 state=UNAVAILABLE episode=10 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 64.937, "src": "console", "line": "warnd: CLUSTER UNAVAILABLE episode=10 (vision silent)"}
+{"t": 65.223, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS UNAVAILABLE"}
+{"t": 65.47, "src": "console", "line": "TEST visiond_dead_unavailable PASS (DMS UNAVAILABLE)"}
+{"t": 65.977, "src": "cluster", "line": "CLUSTER TICK t=65.5 state=UNAVAILABLE episode=10 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 66.231, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS UNAVAILABLE"}
+{"t": 66.94, "src": "console", "line": "visiond: started (pid 483340)"}
+{"t": 66.947, "src": "console", "line": "visiond: state UNAVAILABLE reason=calibrating"}
+{"t": 66.999, "src": "cluster", "line": "CLUSTER TICK t=66.5 state=UNAVAILABLE episode=10 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 68.037, "src": "cluster", "line": "CLUSTER TICK t=67.6 state=UNAVAILABLE episode=10 msg=\"DRIVER MONITOR UNAVAILABLE\""}
+{"t": 68.349, "src": "console", "line": "visiond: state OK reason=calibrating"}
+{"t": 68.354, "src": "cluster", "line": "CLUSTER SHOW t=67.9 state=OK episode=10 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 68.355, "src": "console", "line": "warnd: CLUSTER OK episode=10"}
+{"t": 68.754, "src": "console", "line": "IVI| now playing \"Night Drive\" | banner: DMS OK"}
+{"t": 69.404, "src": "cluster", "line": "CLUSTER TICK t=68.9 state=OK episode=10 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 70.45, "src": "cluster", "line": "CLUSTER TICK t=70.0 state=OK episode=10 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 71.279, "src": "console", "line": "IVI| now playing \"Coastal Road\" | banner: DMS OK"}
+{"t": 71.49, "src": "cluster", "line": "CLUSTER TICK t=71.0 state=OK episode=10 msg=\"DRIVER MONITOR ACTIVE\""}
+{"t": 71.513, "src": "console", "line": "TEST visiond_restarted_ok PASS (DMS OK)"}
+{"t": 71.513, "src": "console", "line": "HARNESS: policy learned by secpolgenerate:"}
+{"t": 71.514, "src": "console", "line": "=====POLICY-BEGIN====="}
+{"t": 71.534, "src": "console", "line": "# This represents a policy that should allow a system to perform all the"}
+{"t": 71.534, "src": "console", "line": "# same actions as have been observed since the policy generator has been"}
+{"t": 71.534, "src": "console", "line": "# running."}
+{"t": 71.534, "src": "console", "line": "# There have been one or more uses of secpol_resmgr_attach() that can have"}
+{"t": 71.535, "src": "console", "line": "# permissions set for them in the policy. See the mount_point entries at"}
+{"t": 71.535, "src": "console", "line": "# the end."}
+{"t": 71.535, "src": "console", "line": "# Don't want any default abilities"}
+{"t": 71.535, "src": "console", "line": "type default_rules;"}
+{"t": 71.535, "src": "console", "line": "allow default_rules self:ability {};"}
+{"t": 71.535, "src": "console", "line": "type cam_t;"}
+{"t": 71.535, "src": "console", "line": "type cam_t__run;"}
+{"t": 71.535, "src": "console", "line": "type clusterdev_t;"}
+{"t": 71.535, "src": "console", "line": "type clusterdev_t__run;"}
+{"t": 71.535, "src": "console", "line": "type default;"}
+{"t": 71.535, "src": "console", "line": "type default__run;"}
+{"t": 71.535, "src": "console", "line": "type iosock_t;"}
+{"t": 71.535, "src": "console", "line": "type ivi_t;"}
+{"t": 71.535, "src": "console", "line": "type pipe_t;"}
+{"t": 71.536, "src": "console", "line": "type pipe_t__run;"}
+{"t": 71.536, "src": "console", "line": "type random_t;"}
+{"t": 71.536, "src": "console", "line": "type random_t__run;"}
+{"t": 71.536, "src": "console", "line": "type slogger_t;"}
+{"t": 71.536, "src": "console", "line": "type slogger_t__run;"}
+{"t": 71.536, "src": "console", "line": "type test_t;"}
+{"t": 71.536, "src": "console", "line": "type vision_t;"}
+{"t": 71.536, "src": "console", "line": "type warn_t;"}
+{"t": 71.536, "src": "console", "line": "type warn_t__run;"}
+{"t": 71.536, "src": "console", "line": "ability network/privport allow { root };"}
+{"t": 71.536, "src": "console", "line": "ability network/rawsocket allow { root };"}
+{"t": 71.536, "src": "console", "line": "ability network/reuseport allow { root };"}
+{"t": 71.536, "src": "console", "line": "ability network/ipsec allow { root };"}
+{"t": 71.536, "src": "console", "line": "ability network/admin allow { root };"}
+{"t": 71.536, "src": "console", "line": "ability network/jailroot allow { root nonroot };"}
+{"t": 71.537, "src": "console", "line": "class slm {"}
+{"t": 71.537, "src": "console", "line": "    query"}
+{"t": 71.537, "src": "console", "line": "    control"}
+{"t": 71.537, "src": "console", "line": "};"}
+{"t": 71.537, "src": "console", "line": "class dms_cam {"}
+{"t": 71.537, "src": "console", "line": "    frames"}
+{"t": 71.537, "src": "console", "line": "    control"}
+{"t": 71.537, "src": "console", "line": "};"}
+{"t": 71.537, "src": "console", "line": "class dms_warn {"}
+{"t": 71.537, "src": "console", "line": "    report"}
+{"t": 71.537, "src": "console", "line": "    status"}
+{"t": 71.537, "src": "console", "line": "};"}
+{"t": 71.537, "src": "console", "line": "# === Rules for type cam_t ============"}
+{"t": 71.537, "src": "console", "line": "allow_attach cam_t {"}
+{"t": 71.537, "src": "console", "line": "    /dev/dms/cam0"}
+{"t": 71.537, "src": "console", "line": "    /dev/dms/camctl"}
+{"t": 71.537, "src": "console", "line": "};"}
+{"t": 71.537, "src": "console", "line": "allow cam_t self:ability {"}
+{"t": 71.537, "src": "console", "line": "    setuid:101"}
+{"t": 71.537, "src": "console", "line": "    setgid:101"}
+{"t": 71.537, "src": "console", "line": "    pathspace"}
+{"t": 71.537, "src": "console", "line": "    prot_exec"}
+{"t": 71.537, "src": "console", "line": "    map_fixed"}
+{"t": 71.537, "src": "console", "line": "    public_channel"}
+{"t": 71.538, "src": "console", "line": "    settypeid:cam_t__run"}
+{"t": 71.538, "src": "console", "line": "};"}
+{"t": 71.538, "src": "console", "line": "derive_type cam_t run cam_t__run;"}
+{"t": 71.538, "src": "console", "line": "# === Rules for type cam_t__run ============"}
+{"t": 71.538, "src": "console", "line": "allow cam_t__run self:ability {"}
+{"t": 71.538, "src": "console", "line": "    setuid:101"}
+{"t": 71.538, "src": "console", "line": "    setgid:101"}
+{"t": 71.538, "src": "console", "line": "};"}
+{"t": 71.538, "src": "console", "line": "# === Rules for type clusterdev_t ============"}
+{"t": 71.539, "src": "console", "line": "allow_attach clusterdev_t {"}
+{"t": 71.539, "src": "console", "line": "    /dev/ser2"}
+{"t": 71.539, "src": "console", "line": "};"}
+{"t": 71.539, "src": "console", "line": "allow clusterdev_t self:ability {"}
+{"t": 71.539, "src": "console", "line": "    pathspace"}
+{"t": 71.539, "src": "console", "line": "    rsrcdbmgr"}
+{"t": 71.539, "src": "console", "line": "    prot_exec"}
+{"t": 71.539, "src": "console", "line": "    interrupt:3"}
+{"t": 71.539, "src": "console", "line": "    io:0"}
+{"t": 71.539, "src": "console", "line": "    map_fixed"}
+{"t": 71.539, "src": "console", "line": "    public_channel"}
+{"t": 71.539, "src": "console", "line": "    settypeid:clusterdev_t__run"}
+{"t": 71.539, "src": "console", "line": "};"}
+{"t": 71.539, "src": "console", "line": "derive_type clusterdev_t run clusterdev_t__run;"}
+{"t": 71.54, "src": "console", "line": "# === Rules for type default ============"}
+{"t": 71.54, "src": "console", "line": "allow_attach default {"}
+{"t": 71.54, "src": "console", "line": "    /dev/ser1"}
+{"t": 71.54, "src": "console", "line": "    /dev/slm"}
+{"t": 71.54, "src": "console", "line": "};"}
+{"t": 71.54, "src": "console", "line": "allow default warn_t__run:dms_warn {"}
+{"t": 71.54, "src": "console", "line": "    status"}
+{"t": 71.54, "src": "console", "line": "};"}
+{"t": 71.54, "src": "console", "line": "derive_type default run default__run;"}
+{"t": 71.54, "src": "console", "line": "# === Rules for type iosock_t ============"}
+{"t": 71.54, "src": "console", "line": "allow_attach iosock_t {"}
+{"t": 71.54, "src": "console", "line": "    socket+:/dev/socket/1"}
+{"t": 71.54, "src": "console", "line": "    socket+:/dev/socket/2"}
+{"t": 71.54, "src": "console", "line": "    socket+:/dev/socket/28"}
+{"t": 71.54, "src": "console", "line": "    socket+:/dev/socket/17"}
+{"t": 71.541, "src": "console", "line": "    socket+:/dev/socket/38"}
+{"t": 71.541, "src": "console", "line": "    socket+:/dev/socket/27"}
+{"t": 71.541, "src": "console", "line": "    /dev/tun"}
+{"t": 71.541, "src": "console", "line": "    /dev/tap"}
+{"t": 71.541, "src": "console", "line": "    /dev/vmnet"}
+{"t": 71.541, "src": "console", "line": "    mount:/"}
+{"t": 71.541, "src": "console", "line": "    /dev/io-sock"}
+{"t": 71.541, "src": "console", "line": "    /dev/bpf"}
+{"t": 71.541, "src": "console", "line": "    /dev/netmap"}
+{"t": 71.541, "src": "console", "line": "    /dev/pfil"}
+{"t": 71.541, "src": "console", "line": "    /dev/pf"}
+{"t": 71.541, "src": "console", "line": "};"}
+{"t": 71.541, "src": "console", "line": "allow iosock_t self:ability {"}
+{"t": 71.541, "src": "console", "line": "    pathspace"}
+{"t": 71.541, "src": "console", "line": "    rlimit:14"}
+{"t": 71.541, "src": "console", "line": "    mem_lock"}
+{"t": 71.541, "src": "console", "line": "    prot_exec"}
+{"t": 71.541, "src": "console", "line": "    io:0"}
+{"t": 71.541, "src": "console", "line": "    map_fixed"}
+{"t": 71.541, "src": "console", "line": "    public_channel"}
+{"t": 71.542, "src": "console", "line": "    able_create"}
+{"t": 71.542, "src": "console", "line": "    channel_connect:slogger_t,random_t"}
+{"t": 71.542, "src": "console", "line": "};"}
+{"t": 71.542, "src": "console", "line": "# === Rules for type ivi_t ============"}
+{"t": 71.542, "src": "console", "line": "allow ivi_t self:ability {"}
+{"t": 71.542, "src": "console", "line": "    prot_exec"}
+{"t": 71.542, "src": "console", "line": "    map_fixed"}
+{"t": 71.542, "src": "console", "line": "    channel_connect:warn_t"}
+{"t": 71.542, "src": "console", "line": "};"}
+{"t": 71.542, "src": "console", "line": "allow ivi_t warn_t__run:dms_warn {"}
+{"t": 71.542, "src": "console", "line": "    status"}
+{"t": 71.542, "src": "console", "line": "};"}
+{"t": 71.542, "src": "console", "line": "# === Rules for type pipe_t ============"}
+{"t": 71.542, "src": "console", "line": "allow_attach pipe_t {"}
+{"t": 71.542, "src": "console", "line": "    pipe:/"}
+{"t": 71.542, "src": "console", "line": "    /dev/pipe"}
+{"t": 71.542, "src": "console", "line": "};"}
+{"t": 71.542, "src": "console", "line": "allow pipe_t self:ability {"}
+{"t": 71.542, "src": "console", "line": "    pathspace"}
+{"t": 71.542, "src": "console", "line": "    prot_exec"}
+{"t": 71.542, "src": "console", "line": "    map_fixed"}
+{"t": 71.543, "src": "console", "line": "    public_channel"}
+{"t": 71.543, "src": "console", "line": "    settypeid:pipe_t__run"}
+{"t": 71.543, "src": "console", "line": "};"}
+{"t": 71.543, "src": "console", "line": "derive_type pipe_t run pipe_t__run;"}
+{"t": 71.543, "src": "console", "line": "# === Rules for type random_t ============"}
+{"t": 71.543, "src": "console", "line": "allow_attach random_t {"}
+{"t": 71.543, "src": "console", "line": "    /dev/random"}
+{"t": 71.543, "src": "console", "line": "    /dev/urandom"}
+{"t": 71.543, "src": "console", "line": "};"}
+{"t": 71.543, "src": "console", "line": "allow random_t self:ability {"}
+{"t": 71.543, "src": "console", "line": "    pathspace"}
+{"t": 71.543, "src": "console", "line": "    mem_lock"}
+{"t": 71.544, "src": "console", "line": "    prot_exec"}
+{"t": 71.544, "src": "console", "line": "    map_fixed"}
+{"t": 71.544, "src": "console", "line": "    public_channel"}
+{"t": 71.544, "src": "console", "line": "    srandom"}
+{"t": 71.544, "src": "console", "line": "    channel_connect:slogger_t"}
+{"t": 71.544, "src": "console", "line": "    settypeid:random_t__run"}
+{"t": 71.544, "src": "console", "line": "};"}
+{"t": 71.544, "src": "console", "line": "derive_type random_t run random_t__run;"}
+{"t": 71.544, "src": "console", "line": "# === Rules for type random_t__run ============"}
+{"t": 71.544, "src": "console", "line": "allow random_t__run self:ability {"}
+{"t": 71.544, "src": "console", "line": "    srandom"}
+{"t": 71.544, "src": "console", "line": "};"}
+{"t": 71.545, "src": "console", "line": "# === Rules for type slogger_t ============"}
+{"t": 71.545, "src": "console", "line": "allow_attach slogger_t {"}
+{"t": 71.545, "src": "console", "line": "    /dev/slog"}
+{"t": 71.545, "src": "console", "line": "    /dev/slog2/notify"}
+{"t": 71.545, "src": "console", "line": "    /dev/slog2/stdout"}
+{"t": 71.545, "src": "console", "line": "    /dev/slog2/stderr"}
+{"t": 71.545, "src": "console", "line": "    /dev/console"}
+{"t": 71.545, "src": "console", "line": "};"}
+{"t": 71.545, "src": "console", "line": "allow slogger_t self:ability {"}
+{"t": 71.545, "src": "console", "line": "    pathspace"}
+{"t": 71.545, "src": "console", "line": "    prot_exec"}
+{"t": 71.546, "src": "console", "line": "    map_fixed"}
+{"t": 71.546, "src": "console", "line": "    public_channel"}
+{"t": 71.546, "src": "console", "line": "    channel_connect:random_t"}
+{"t": 71.546, "src": "console", "line": "    settypeid:slogger_t__run"}
+{"t": 71.546, "src": "console", "line": "};"}
+{"t": 71.546, "src": "console", "line": "derive_type slogger_t run slogger_t__run;"}
+{"t": 71.546, "src": "console", "line": "# === Rules for type slogger_t__run ============"}
+{"t": 71.546, "src": "console", "line": "allow slogger_t__run self:ability {"}
+{"t": 71.546, "src": "console", "line": "    channel_connect:random_t"}
+{"t": 71.546, "src": "console", "line": "};"}
+{"t": 71.546, "src": "console", "line": "# === Rules for type test_t ============"}
+{"t": 71.546, "src": "console", "line": "allow test_t self:ability {"}
+{"t": 71.546, "src": "console", "line": "    spawn"}
+{"t": 71.546, "src": "console", "line": "    fork"}
+{"t": 71.546, "src": "console", "line": "    prot_exec"}
+{"t": 71.546, "src": "console", "line": "    signal:9"}
+{"t": 71.546, "src": "console", "line": "    map_fixed"}
+{"t": 71.547, "src": "console", "line": "    xprocess_query:101-103"}
+{"t": 71.547, "src": "console", "line": "    channel_connect:pipe_t,iosock_t,cam_t,warn_t"}
+{"t": 71.547, "src": "console", "line": "    network/jailroot"}
+{"t": 71.547, "src": "console", "line": "};"}
+{"t": 71.547, "src": "console", "line": "allow test_t cam_t__run:dms_cam {"}
+{"t": 71.547, "src": "console", "line": "    control"}
+{"t": 71.547, "src": "console", "line": "};"}
+{"t": 71.547, "src": "console", "line": "allow test_t warn_t__run:dms_warn {"}
+{"t": 71.547, "src": "console", "line": "    status"}
+{"t": 71.547, "src": "console", "line": "};"}
+{"t": 71.547, "src": "console", "line": "# === Rules for type vision_t ============"}
+{"t": 71.547, "src": "console", "line": "allow vision_t self:ability {"}
+{"t": 71.547, "src": "console", "line": "    nonroot"}
+{"t": 71.547, "src": "console", "line": "    prot_exec"}
+{"t": 71.547, "src": "console", "line": "    map_fixed"}
+{"t": 71.547, "src": "console", "line": "    channel_connect:cam_t,warn_t"}
+{"t": 71.547, "src": "console", "line": "};"}
+{"t": 71.547, "src": "console", "line": "allow vision_t cam_t__run:dms_cam {"}
+{"t": 71.547, "src": "console", "line": "    frames"}
+{"t": 71.547, "src": "console", "line": "};"}
+{"t": 71.548, "src": "console", "line": "allow vision_t warn_t__run:dms_warn {"}
+{"t": 71.548, "src": "console", "line": "    report"}
+{"t": 71.548, "src": "console", "line": "};"}
+{"t": 71.548, "src": "console", "line": "# === Rules for type warn_t ============"}
+{"t": 71.548, "src": "console", "line": "allow_attach warn_t {"}
+{"t": 71.548, "src": "console", "line": "    /dev/dms/warn"}
+{"t": 71.548, "src": "console", "line": "    /dev/dms/status"}
+{"t": 71.548, "src": "console", "line": "};"}
+{"t": 71.548, "src": "console", "line": "allow warn_t self:ability {"}
+{"t": 71.548, "src": "console", "line": "    setuid:103"}
+{"t": 71.548, "src": "console", "line": "    setgid:103"}
+{"t": 71.548, "src": "console", "line": "    pathspace"}
+{"t": 71.548, "src": "console", "line": "    prot_exec"}
+{"t": 71.548, "src": "console", "line": "    map_fixed"}
+{"t": 71.548, "src": "console", "line": "    public_channel"}
+{"t": 71.548, "src": "console", "line": "    channel_connect:clusterdev_t"}
+{"t": 71.548, "src": "console", "line": "    settypeid:warn_t__run"}
+{"t": 71.548, "src": "console", "line": "};"}
+{"t": 71.549, "src": "console", "line": "derive_type warn_t run warn_t__run;"}
+{"t": 71.549, "src": "console", "line": "# === Rules for type warn_t__run ============"}
+{"t": 71.549, "src": "console", "line": "allow warn_t__run self:ability {"}
+{"t": 71.549, "src": "console", "line": "    setuid:103"}
+{"t": 71.549, "src": "console", "line": "    setgid:103"}
+{"t": 71.549, "src": "console", "line": "};"}
+{"t": 71.549, "src": "console", "line": "# === Mount point permission rules ============"}
+{"t": 71.549, "src": "console", "line": "# These represent uses of secpol_resmgr_attach(). By using mount_point"}
+{"t": 71.55, "src": "console", "line": "# rules you can set the permissions used for these mount points."}
+{"t": 71.55, "src": "console", "line": "# mount_point ... /dev/ser1;"}
+{"t": 71.55, "src": "console", "line": "# mount_point ... /dev/ser2;"}
+{"t": 71.55, "src": "console", "line": "# mount_point ... /dev/console;"}
+{"t": 71.55, "src": "console", "line": "# mount_point ... /dev/random;"}
+{"t": 71.55, "src": "console", "line": "# mount_point ... /dev/socket/1;"}
+{"t": 71.55, "src": "console", "line": "# mount_point ... /dev/socket/2;"}
+{"t": 71.55, "src": "console", "line": "# mount_point ... /dev/socket/28;"}
+{"t": 71.551, "src": "console", "line": "# mount_point ... /dev/socket/17;"}
+{"t": 71.551, "src": "console", "line": "# mount_point ... /dev/socket/38;"}
+{"t": 71.551, "src": "console", "line": "# mount_point ... /dev/socket/27;"}
+{"t": 71.551, "src": "console", "line": "# mount_point ... /dev/tun;"}
+{"t": 71.551, "src": "console", "line": "# mount_point ... /dev/tap;"}
+{"t": 71.551, "src": "console", "line": "# mount_point ... /dev/vmnet;"}
+{"t": 71.551, "src": "console", "line": "# mount_point ... /;"}
+{"t": 71.552, "src": "console", "line": "# mount_point ... /dev/io-sock/;"}
+{"t": 71.552, "src": "console", "line": "# mount_point ... /dev/bpf;"}
+{"t": 71.552, "src": "console", "line": "# mount_point ... /dev/netmap;"}
+{"t": 71.552, "src": "console", "line": "# mount_point ... /dev/pfil;"}
+{"t": 71.552, "src": "console", "line": "# mount_point ... /dev/pf;"}
+{"t": 71.553, "src": "console", "line": "=====POLICY-END====="}
+{"t": 71.562, "src": "console", "line": "# This file represents errors that have been encountered.  These errors might be"}
+{"t": 71.562, "src": "console", "line": "# expected.  Alternatively, some of these rules might need to be added to the"}
+{"t": 71.563, "src": "console", "line": "# security policy."}
+{"t": 71.563, "src": "console", "line": "HARNESS DONE"}

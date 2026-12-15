@@ -1,0 +1,444 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+CPU 0 lapic timer does not support TSC-deadline
+syspage::hypinfo::flags=0x100000000000000
+CPU 1 lapic timer does not support TSC-deadline
+Closed Loop gen image
+secpolgenerate: ignoring missing policy file /proc/boot/secpol.bin
+
+camd: serving /dev/dms/cam0 (mock camera, 160x120 grey), uid 101, policy ACTIVE
+warnd: serving /dev/dms/warn and /dev/dms/status, 1 output(s), uid 103, policy ACTIVE
+warnd: CLUSTER UNAVAILABLE episode=1
+visiond: started (pid 28684)
+IVI| infotainment started pid=28685 uid=0
+IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
+visiond: state UNAVAILABLE reason=calibrating
+HARNESS: variant=gen
+enc0: flags=0 metric 0 mtu 1536
+	options=0
+	groups: enc
+	nd6 options=21<PERFORMNUD,AUTO_LINKLOCAL>
+lo0: flags=8049<UP,LOOPBACK,RUNNING,MULTICAST> metric 0 mtu 16384
+	options=680003<RXCSUM,TXCSUM,LINKSTATE,RXCSUM_IPV6,TXCSUM_IPV6>
+	inet6 ::1 prefixlen 128
+	inet6 fe80::1%lo0 prefixlen 64 scopeid 0x2
+	inet 127.0.0.1 netmask 0xff000000
+	groups: lo
+	nd6 options=21<PERFORMNUD,AUTO_LINKLOCAL>
+pflog0: flags=0 metric 0 mtu 33152
+	options=0
+	groups: pflog
+pfsync0: flags=0 metric 0 mtu 1500
+	options=0
+	groups: pfsync
+visiond: state OK reason=calibrating
+warnd: CLUSTER OK episode=1
+IVI| now playing "Highway Song" | banner: DMS OK
+IVI| now playing "Highway Song" | banner: DMS OK
+TEST boot_attentive PASS (DMS OK)
+HARNESS: world: scene closed
+camd: world -> scene closed fault none
+visiond: state DROWSY
+warnd: CLUSTER DROWSY episode=2
+IVI| now playing "Highway Song" | banner: DMS DROWSY
+TEST eyes_closed_drowsy PASS (DMS DROWSY)
+HARNESS: world: scene open
+camd: world -> scene open fault none
+IVI| now playing "Highway Song" | banner: DMS DROWSY
+visiond: state OK
+warnd: CLUSTER OK episode=2
+IVI| now playing "Highway Song" | banner: DMS OK
+TEST eyes_open_again PASS (DMS OK)
+HARNESS: world: scene away
+camd: world -> scene away fault none
+IVI| now playing "Highway Song" | banner: DMS OK
+visiond: state DISTRACTED
+warnd: CLUSTER DISTRACTED episode=3
+IVI| now playing "Highway Song" | banner: DMS DISTRACTED
+TEST looking_away_distracted PASS (DMS DISTRACTED)
+HARNESS: world: scene open
+camd: world -> scene open fault none
+visiond: state OK
+warnd: CLUSTER OK episode=3
+IVI| now playing "Highway Song" | banner: DMS OK
+IVI| now playing "Night Drive" | banner: DMS OK
+TEST back_on_road PASS (DMS OK)
+HARNESS: kill -9 infotainment (slm restarts it after 8 s)
+slm: Component 'ivi' (pid 28685) terminated by uncaught signal 9
+TEST ivi_killed PASS
+HARNESS: world: scene closed
+camd: world -> scene closed fault none
+visiond: state DROWSY
+warnd: CLUSTER DROWSY episode=4
+TEST new_warning_while_ivi_dead PASS (DMS DROWSY)
+TEST ivi_still_dead_at_warning PASS
+HARNESS: world: scene open
+camd: world -> scene open fault none
+visiond: state OK
+warnd: CLUSTER OK episode=4
+IVI| infotainment started pid=204815 uid=0
+IVI| now playing "Highway Song" | banner: DMS OK
+TEST ivi_restarted_by_slm PASS
+TEST ok_after_ivi_restart PASS (DMS OK)
+HARNESS: world: fault unplug
+camd: world -> scene open fault unplug
+visiond: state UNAVAILABLE reason=camera read error
+warnd: CLUSTER UNAVAILABLE episode=5
+IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
+IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
+TEST unplug_unavailable PASS (DMS UNAVAILABLE)
+HARNESS: world: fault none
+camd: world -> scene open fault none
+visiond: state OK
+warnd: CLUSTER OK episode=5
+IVI| now playing "Highway Song" | banner: DMS OK
+TEST replug_ok PASS (DMS OK)
+HARNESS: world: fault freeze
+camd: world -> scene open fault freeze
+IVI| now playing "Highway Song" | banner: DMS OK
+visiond: state UNAVAILABLE reason=frozen
+warnd: CLUSTER UNAVAILABLE episode=6
+IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
+TEST frozen_feed_unavailable PASS (DMS UNAVAILABLE)
+HARNESS: world: fault none
+camd: world -> scene open fault none
+visiond: state OK
+warnd: CLUSTER OK episode=6
+IVI| now playing "Highway Song" | banner: DMS OK
+IVI| now playing "Highway Song" | banner: DMS OK
+TEST unfreeze_ok PASS (DMS OK)
+HARNESS: world: fault stall
+camd: world -> scene open fault stall
+warnd: CLUSTER UNAVAILABLE episode=7 (vision silent)
+IVI| now playing "Highway Song" | banner: DMS UNAVAILABLE
+TEST stalled_feed_unavailable PASS (DMS UNAVAILABLE)
+HARNESS: world: fault none
+camd: world -> scene open fault none
+warnd: CLUSTER OK episode=7
+IVI| now playing "Highway Song" | banner: DMS OK
+IVI| now playing "Night Drive" | banner: DMS OK
+TEST unstall_ok PASS (DMS OK)
+HARNESS: world: scene cover
+camd: world -> scene cover fault none
+visiond: state UNAVAILABLE reason=blocked(dark)
+warnd: CLUSTER UNAVAILABLE episode=8
+IVI| now playing "Night Drive" | banner: DMS UNAVAILABLE
+TEST lens_covered_unavailable PASS (DMS UNAVAILABLE)
+HARNESS: world: scene open
+camd: world -> scene open fault none
+visiond: state OK
+warnd: CLUSTER OK episode=8
+IVI| now playing "Night Drive" | banner: DMS OK
+IVI| now playing "Night Drive" | banner: DMS OK
+TEST uncovered_ok PASS (DMS OK)
+HARNESS: kill -9 camd (driver crash; slm restarts it)
+slm: Component 'camd' (pid 28682) terminated by uncaught signal 9
+visiond: state UNAVAILABLE reason=camera not present
+warnd: CLUSTER UNAVAILABLE episode=9
+IVI| now playing "Night Drive" | banner: DMS UNAVAILABLE
+TEST camd_dead_unavailable PASS (DMS UNAVAILABLE)
+camd: serving /dev/dms/cam0 (mock camera, 160x120 grey), uid 101, policy ACTIVE
+visiond: state OK
+warnd: CLUSTER OK episode=9
+IVI| now playing "Night Drive" | banner: DMS OK
+IVI| now playing "Night Drive" | banner: DMS OK
+TEST camd_restarted_ok PASS (DMS OK)
+HARNESS: kill -9 visiond (vision crash; warnd watchdog)
+slm: Component 'visiond' (pid 28684) terminated by uncaught signal 9
+warnd: CLUSTER UNAVAILABLE episode=10 (vision silent)
+IVI| now playing "Night Drive" | banner: DMS UNAVAILABLE
+TEST visiond_dead_unavailable PASS (DMS UNAVAILABLE)
+IVI| now playing "Night Drive" | banner: DMS UNAVAILABLE
+visiond: started (pid 483340)
+visiond: state UNAVAILABLE reason=calibrating
+visiond: state OK reason=calibrating
+warnd: CLUSTER OK episode=10
+IVI| now playing "Night Drive" | banner: DMS OK
+IVI| now playing "Coastal Road" | banner: DMS OK
+TEST visiond_restarted_ok PASS (DMS OK)
+HARNESS: policy learned by secpolgenerate:
+=====POLICY-BEGIN=====
+# This represents a policy that should allow a system to perform all the
+# same actions as have been observed since the policy generator has been
+# running.
+
+# There have been one or more uses of secpol_resmgr_attach() that can have
+# permissions set for them in the policy. See the mount_point entries at
+# the end.
+
+# Don't want any default abilities
+type default_rules;
+allow default_rules self:ability {};
+
+type cam_t;
+type cam_t__run;
+type clusterdev_t;
+type clusterdev_t__run;
+type default;
+type default__run;
+type iosock_t;
+type ivi_t;
+type pipe_t;
+type pipe_t__run;
+type random_t;
+type random_t__run;
+type slogger_t;
+type slogger_t__run;
+type test_t;
+type vision_t;
+type warn_t;
+type warn_t__run;
+
+ability network/privport allow { root };
+ability network/rawsocket allow { root };
+ability network/reuseport allow { root };
+ability network/ipsec allow { root };
+ability network/admin allow { root };
+ability network/jailroot allow { root nonroot };
+
+class slm {
+    query
+    control
+};
+class dms_cam {
+    frames
+    control
+};
+class dms_warn {
+    report
+    status
+};
+
+# === Rules for type cam_t ============
+allow_attach cam_t {
+    /dev/dms/cam0
+    /dev/dms/camctl
+};
+allow cam_t self:ability {
+    setuid:101
+    setgid:101
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    settypeid:cam_t__run
+};
+derive_type cam_t run cam_t__run;
+
+# === Rules for type cam_t__run ============
+allow cam_t__run self:ability {
+    setuid:101
+    setgid:101
+};
+
+# === Rules for type clusterdev_t ============
+allow_attach clusterdev_t {
+    /dev/ser2
+};
+allow clusterdev_t self:ability {
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    interrupt:3
+    io:0
+    map_fixed
+    public_channel
+    settypeid:clusterdev_t__run
+};
+derive_type clusterdev_t run clusterdev_t__run;
+
+# === Rules for type default ============
+allow_attach default {
+    /dev/ser1
+    /dev/slm
+};
+allow default warn_t__run:dms_warn {
+    status
+};
+derive_type default run default__run;
+
+# === Rules for type iosock_t ============
+allow_attach iosock_t {
+    socket+:/dev/socket/1
+    socket+:/dev/socket/2
+    socket+:/dev/socket/28
+    socket+:/dev/socket/17
+    socket+:/dev/socket/38
+    socket+:/dev/socket/27
+    /dev/tun
+    /dev/tap
+    /dev/vmnet
+    mount:/
+    /dev/io-sock
+    /dev/bpf
+    /dev/netmap
+    /dev/pfil
+    /dev/pf
+};
+allow iosock_t self:ability {
+    pathspace
+    rlimit:14
+    mem_lock
+    prot_exec
+    io:0
+    map_fixed
+    public_channel
+    able_create
+    channel_connect:slogger_t,random_t
+};
+
+# === Rules for type ivi_t ============
+allow ivi_t self:ability {
+    prot_exec
+    map_fixed
+    channel_connect:warn_t
+};
+allow ivi_t warn_t__run:dms_warn {
+    status
+};
+
+# === Rules for type pipe_t ============
+allow_attach pipe_t {
+    pipe:/
+    /dev/pipe
+};
+allow pipe_t self:ability {
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    settypeid:pipe_t__run
+};
+derive_type pipe_t run pipe_t__run;
+
+# === Rules for type random_t ============
+allow_attach random_t {
+    /dev/random
+    /dev/urandom
+};
+allow random_t self:ability {
+    pathspace
+    mem_lock
+    prot_exec
+    map_fixed
+    public_channel
+    srandom
+    channel_connect:slogger_t
+    settypeid:random_t__run
+};
+derive_type random_t run random_t__run;
+
+# === Rules for type random_t__run ============
+allow random_t__run self:ability {
+    srandom
+};
+
+# === Rules for type slogger_t ============
+allow_attach slogger_t {
+    /dev/slog
+    /dev/slog2/notify
+    /dev/slog2/stdout
+    /dev/slog2/stderr
+    /dev/console
+};
+allow slogger_t self:ability {
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:random_t
+    settypeid:slogger_t__run
+};
+derive_type slogger_t run slogger_t__run;
+
+# === Rules for type slogger_t__run ============
+allow slogger_t__run self:ability {
+    channel_connect:random_t
+};
+
+# === Rules for type test_t ============
+allow test_t self:ability {
+    spawn
+    fork
+    prot_exec
+    signal:9
+    map_fixed
+    xprocess_query:101-103
+    channel_connect:pipe_t,iosock_t,cam_t,warn_t
+    network/jailroot
+};
+allow test_t cam_t__run:dms_cam {
+    control
+};
+allow test_t warn_t__run:dms_warn {
+    status
+};
+
+# === Rules for type vision_t ============
+allow vision_t self:ability {
+    nonroot
+    prot_exec
+    map_fixed
+    channel_connect:cam_t,warn_t
+};
+allow vision_t cam_t__run:dms_cam {
+    frames
+};
+allow vision_t warn_t__run:dms_warn {
+    report
+};
+
+# === Rules for type warn_t ============
+allow_attach warn_t {
+    /dev/dms/warn
+    /dev/dms/status
+};
+allow warn_t self:ability {
+    setuid:103
+    setgid:103
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:clusterdev_t
+    settypeid:warn_t__run
+};
+derive_type warn_t run warn_t__run;
+
+# === Rules for type warn_t__run ============
+allow warn_t__run self:ability {
+    setuid:103
+    setgid:103
+};
+
+# === Mount point permission rules ============
+# These represent uses of secpol_resmgr_attach(). By using mount_point
+# rules you can set the permissions used for these mount points.
+# mount_point ... /dev/ser1;
+# mount_point ... /dev/ser2;
+# mount_point ... /dev/console;
+# mount_point ... /dev/random;
+# mount_point ... /dev/socket/1;
+# mount_point ... /dev/socket/2;
+# mount_point ... /dev/socket/28;
+# mount_point ... /dev/socket/17;
+# mount_point ... /dev/socket/38;
+# mount_point ... /dev/socket/27;
+# mount_point ... /dev/tun;
+# mount_point ... /dev/tap;
+# mount_point ... /dev/vmnet;
+# mount_point ... /;
+# mount_point ... /dev/io-sock/;
+# mount_point ... /dev/bpf;
+# mount_point ... /dev/netmap;
+# mount_point ... /dev/pfil;
+# mount_point ... /dev/pf;
+=====POLICY-END=====
+# This file represents errors that have been encountered.  These errors might be
+# expected.  Alternatively, some of these rules might need to be added to the
+# security policy.
+
+HARNESS DONE

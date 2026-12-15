@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0
+  One film frame: a real still (cluster or terminal) with a caption and the constant disclosure badge.
+    card.html?bg=cluster/S2-calm.png&cap=...          still + caption
+    card.html?mode=title&h=...&sub=...                 title card
+    card.html?mode=text&h=...&lines=a|b|c              text card (results, disclosures)
+    card.html?mode=badge&tag=...                       transparent overlay for video segments -->
+<html><head><meta charset="utf-8"><title>card</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07090c;
+  font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;color:#e9edf2}
+html.badge,body.badge{background:transparent}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#badge{position:absolute;left:2.2vw;top:2.6vh;font-size:1.55vh;letter-spacing:.14em;text-transform:uppercase;
+  color:#aab3bd;background:rgba(7,9,12,.72);border:1px solid #2a313a;border-radius:.6vh;padding:.7vh 1.1vh}
+#tag{position:absolute;right:2.2vw;top:2.6vh;font-size:1.7vh;letter-spacing:.12em;text-transform:uppercase;
+  padding:.7vh 1.2vh;border-radius:.6vh;background:rgba(7,9,12,.8)}
+#tag.red{color:#ff8a80;border:1px solid #7a2f2b}#tag.green{color:#7ee2a0;border:1px solid #23603a}
+#cap{position:absolute;left:50%;top:85.5%;transform:translateX(-50%);max-width:33vw;text-align:center;
+  font-size:2.2vh;line-height:1.3;color:#f2f4f7;background:rgba(7,9,12,.78);padding:1vh 1.8vh;border-radius:.8vh}
+#cap:empty{display:none}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+h1{font-size:9vh;font-weight:700;letter-spacing:-.01em;margin:0}
+.sub{font-size:3.2vh;color:#c4ccd5;margin-top:2vh;max-width:70vw}
+.small{font-size:2vh;color:#8a949f;margin-top:5vh;letter-spacing:.12em;text-transform:uppercase}
+.ring{width:9vh;height:9vh;border-radius:50%;border:1.1vh solid #2ec26a;margin-bottom:4vh}
+.lines{font-size:2.9vh;line-height:1.55;color:#dfe5ec;text-align:left}
+.lines b{color:#fff}.lines .g{color:#7ee2a0}.lines .r{color:#ff8a80}.lines .d{color:#8a949f;font-size:2.2vh}
+h2{font-size:4.4vh;margin:0 0 3.5vh;font-weight:650}
+</style></head><body>
+<script>
+const q = new URLSearchParams(location.search), mode = q.get('mode') || 'still';
+const esc = s => (s || '').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let h = '';
+if (mode === 'still') h += `<img id="bg" src="${q.get('bg')}">`;
+if (mode === 'title') h += `<div class="center"><div class="ring"></div><h1>${esc(q.get('h'))}</h1>
+  <div class="sub">${esc(q.get('sub'))}</div><div class="small">${esc(q.get('small'))}</div></div>`;
+if (mode === 'text') h += `<div class="center"><div><h2>${esc(q.get('h'))}</h2><div class="lines">${
+  (q.get('lines') || '').split('|').map(l => `<div>${l.replace(/\{(\w)\}(.*?)\{\/\}/g, '<span class="$1">$2</span>')
+    .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')}</div>`).join('')}</div></div></div>`;
+if (mode === 'badge') { document.body.className = 'badge'; document.documentElement.className = 'badge'; }
+if (mode !== 'title' && mode !== 'text') h += `<div id="badge">QNX 8.0 in QEMU x86_64 · simulated camera · recorded run</div>`;
+if (q.get('tag')) h += `<div id="tag" class="${q.get('tagc') || ''}">${esc(q.get('tag'))}</div>`;
+h += `<div id="cap">${esc(q.get('cap'))}</div>`;
+document.body.innerHTML = h;
+</script></body></html>

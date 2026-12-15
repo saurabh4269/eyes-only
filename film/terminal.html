@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0
+  Terminal replay for the film (shots S6/S7 in docs/VIDEO.md).
+  Plays an excerpt of a real console log, line by line, at reading pace.
+    terminal.html?src=s6-naive-face.txt           play (screen-record this)
+    terminal.html?src=s6-naive-face.txt&n=12      still: first 12 lines, no animation
+  Lines are the log's own; film/make-assets.py cut the excerpt (see film/README.md). -->
+<html><head><meta charset="utf-8"><title>terminal replay</title>
+<style>
+html,body{margin:0;height:100%;background:#0b0d10;}
+#t{position:absolute;inset:4vh 4vw;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
+   font:500 2.3vh/1.32 "SF Mono",Menlo,Consolas,monospace;color:#c9d1d9;white-space:pre;}
+.p{color:#7ee787}.leak{color:#ff6b6b}.tamp{color:#f0b429}.deny{color:#56d364}.face{color:#f2f4f7}
+.dim{color:#6e7681}.sum{color:#f2f4f7;font-weight:700}
+#cur{display:inline-block;width:.6em;background:#c9d1d9;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+</style></head><body><div id="t"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const T = document.getElementById('t');
+function cls(l) {
+  if (l.startsWith('# ')) return 'p';
+  if (/^\s+[|+]/.test(l)) return 'face';
+  if (/ LEAKED /.test(l) || / LEAKED$/.test(l)) return 'leak';
+  if (/ TAMPERED/.test(l)) return 'tamp';
+  if (/ DENIED/.test(l)) return 'deny';
+  if (/^PEEK SUMMARY/.test(l)) return 'sum';
+  if (/^(PEEK|HARNESS|warnd|X )/.test(l)) return 'dim';
+  return '';
+}
+function add(l) { const d = document.createElement('div'); d.className = cls(l); d.textContent = l || ' '; T.appendChild(d); }
+// reading pace: face rows draw fast, the line that matters gets a beat after it
+function delay(l, next) {
+  if (/^\s+[|+]/.test(l)) return /^\s+\+/.test(l) && next && !/^\s+[|+]/.test(next) ? 3000 : 180;
+  if (/cam_open/.test(l)) return 1400;
+  if (l.startsWith('# ')) return 1200;
+  if (/^PEEK SUMMARY/.test(l)) return 4000;
+  return 420;
+}
+fetch(q.get('src')).then(r => r.text()).then(txt => {
+  const L = txt.replace(/\n$/, '').split('\n');
+  const n = q.get('n');
+  if (n !== null) { L.slice(0, +n).forEach(add); return; }
+  let i = 0;
+  (function step() { if (i >= L.length) { const c = document.createElement('span'); c.id = 'cur'; c.innerHTML = '&nbsp;'; T.appendChild(c); return; }
+    add(L[i]); setTimeout(step, delay(L[i], L[i + 1])); i++; })();
+});
+</script></body></html>
