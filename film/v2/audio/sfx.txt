@@ -1,0 +1,9 @@
+tapestop | 1.2 | a car radio cutting out: short analog tape-stop pitch-down of music then a dry relay click, then silence
+leaktick | 0.5 | a single dry low wooden tick, muted, close, very short, no reverb
+blocktick | 0.5 | a single soft bright glassy tick, small and clean, very short, no reverb
+subdrop | 2.5 | a deep cinematic sub bass drop, soft, ominous, no boom crack
+crthum | 6 | faint old CRT monitor coil whine and electrical hum in a quiet room, steady
+keyclick | 0.5 | one soft mechanical keyboard key click, close, dry
+chime | 1.5 | one soft warm car dashboard notification chime, single gentle tone, no melody
+turnsignal | 1.6 | car turn signal indicator relay ticking, two ticks, interior, close
+powerdown | 0.8 | an old CRT screen switching off, short electric zip and pop, quiet

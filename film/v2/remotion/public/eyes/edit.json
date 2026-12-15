@@ -1,0 +1,373 @@
+{
+ "fps": 30,
+ "duration": 103.73,
+ "audio": "eyes/mix.wav",
+ "segments": [
+  {
+   "dir": "eyes/shots/A-kill",
+   "start": 0,
+   "dur": 2.21,
+   "rate": 0,
+   "count": 375,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 0.9
+  },
+  {
+   "dir": "eyes/shots/A-kill",
+   "start": 2.21,
+   "dur": 2.1,
+   "rate": 1.0,
+   "count": 375,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 0.9
+  },
+  {
+   "dir": "eyes/shots/A-kill",
+   "start": 4.31,
+   "dur": 2.3,
+   "rate": 1.0,
+   "count": 375,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 4.56
+  },
+  {
+   "dir": "eyes/shots/A-kill",
+   "start": 6.61,
+   "dur": 3.39,
+   "rate": 1.0,
+   "count": 375,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 8.72
+  },
+  {
+   "dir": "eyes/shots/T-tour",
+   "start": 10.0,
+   "dur": 2.726,
+   "rate": 0,
+   "count": 375,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 1.0
+  },
+  {
+   "dir": "eyes/shots/T-tour",
+   "start": 12.726,
+   "dur": 0.8,
+   "rate": 1,
+   "count": 375,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 1.0
+  },
+  {
+   "dir": "eyes/shots/T-tour",
+   "start": 13.526,
+   "dur": 2.029,
+   "rate": 1,
+   "count": 375,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 1.8
+  },
+  {
+   "dir": "eyes/shots/T-tour",
+   "start": 15.555,
+   "dur": 1.0,
+   "rate": 1.0,
+   "count": 375,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 4.25
+  },
+  {
+   "dir": "eyes/shots/T-tour",
+   "start": 16.555,
+   "dur": 2.718,
+   "rate": 0,
+   "count": 375,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 5.25
+  },
+  {
+   "dir": "eyes/shots/T-tour",
+   "start": 19.273,
+   "dur": 1.55,
+   "rate": 1,
+   "count": 375,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 5.25
+  },
+  {
+   "dir": "eyes/shots/T-tour",
+   "start": 20.823,
+   "dur": 2.35,
+   "rate": 1,
+   "count": 375,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 6.8
+  },
+  {
+   "dir": "eyes/shots/T-tour",
+   "start": 23.173,
+   "dur": 2.434,
+   "rate": 0,
+   "count": 375,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 9.15
+  },
+  {
+   "dir": "eyes/shots/T-tour",
+   "start": 25.608,
+   "dur": 2.4,
+   "rate": 1,
+   "count": 375,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 9.25
+  },
+  {
+   "dir": "eyes/shots/T-tour",
+   "start": 28.008,
+   "dur": 6.765,
+   "rate": 0,
+   "count": 375,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 11.65
+  },
+  {
+   "dir": "eyes/shots/T-tour",
+   "start": 34.773,
+   "dur": 0.272,
+   "rate": 0,
+   "count": 375,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 11.200000000000001
+  },
+  {
+   "dir": "eyes/shots/T-tour",
+   "start": 35.045,
+   "dur": 0.6,
+   "rate": 1,
+   "count": 375,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 11.200000000000001
+  },
+  {
+   "dir": "eyes/shots/T-tour",
+   "start": 35.645,
+   "dur": 0.65,
+   "rate": 1,
+   "count": 375,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 11.8
+  },
+  {
+   "dir": "eyes/shots/T-tour",
+   "start": 36.295,
+   "dur": 4.751,
+   "rate": 0,
+   "count": 375,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 12.45
+  },
+  {
+   "dir": "eyes/shots/B-naive",
+   "start": 41.046,
+   "dur": 4.224,
+   "rate": 0,
+   "count": 345,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 1.0
+  },
+  {
+   "dir": "eyes/shots/B-naive",
+   "start": 45.271,
+   "dur": 10.661,
+   "rate": 1.0,
+   "count": 345,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 1.0
+  },
+  {
+   "dir": "eyes/shots/S-naive",
+   "start": 55.931,
+   "dur": 7.393,
+   "rate": 1.0,
+   "count": 150,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 0
+  },
+  {
+   "dir": "eyes/shots/C-secure",
+   "start": 63.324,
+   "dur": 7.9,
+   "rate": 1.0,
+   "count": 360,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 1.0
+  },
+  {
+   "dir": "eyes/shots/C-secure",
+   "start": 71.224,
+   "dur": 1.442,
+   "rate": 1.0,
+   "count": 360,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 10.3
+  },
+  {
+   "dir": "eyes/shots/S-secure",
+   "start": 72.666,
+   "dur": 7.046,
+   "rate": 1.0,
+   "count": 195,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 0
+  },
+  {
+   "dir": "eyes/shots/D-calm",
+   "start": 79.712,
+   "dur": 4.452,
+   "rate": 1.0,
+   "count": 30,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 0.0
+  },
+  {
+   "dir": "eyes/shots/D-drowsy",
+   "start": 84.164,
+   "dur": 1.038,
+   "rate": 1.0,
+   "count": 30,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 0.0
+  },
+  {
+   "dir": "eyes/shots/D-distracted",
+   "start": 85.202,
+   "dur": 1.0,
+   "rate": 1.0,
+   "count": 30,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 0.0
+  },
+  {
+   "dir": "eyes/shots/D-unavailable",
+   "start": 86.202,
+   "dur": 3.365,
+   "rate": 1.0,
+   "count": 30,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 0.0
+  },
+  {
+   "dir": "eyes/shots/D-combined",
+   "start": 89.567,
+   "dur": 3.309,
+   "rate": 1.0,
+   "count": 30,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 0.0
+  },
+  {
+   "dir": "eyes/shots/D-drowsy",
+   "start": 92.876,
+   "dur": 5.508,
+   "rate": 1.0,
+   "count": 30,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 0.0
+  },
+  {
+   "dir": "eyes/shots/E-card",
+   "start": 98.384,
+   "dur": 5.346,
+   "rate": 1.0,
+   "count": 75,
+   "fps": 30,
+   "ext": "jpg",
+   "from": 0
+  }
+ ],
+ "chips": [
+  {
+   "kind": "rail",
+   "start": 16.155,
+   "dur": 4.368,
+   "label": "EU 2019/2144 \u00b7 ADDW",
+   "line": "Every new car from 7\u00a0July\u00a02026"
+  },
+  {
+   "kind": "rail",
+   "start": 29.197,
+   "dur": 5.075,
+   "label": "Source",
+   "line": "Reuters \u00b7 6 Apr 2023"
+  },
+  {
+   "kind": "rail",
+   "start": 41.546,
+   "dur": 4.274,
+   "label": "Same car \u00b7 same programs",
+   "line": "Security policy off",
+   "color": "#ff887a"
+  },
+  {
+   "kind": "status",
+   "start": 83.259,
+   "dur": 0.906,
+   "label": "/dev/dms/status",
+   "word": "OK",
+   "accent": "224,229,238"
+  },
+  {
+   "kind": "status",
+   "start": 84.164,
+   "dur": 1.038,
+   "label": "/dev/dms/status",
+   "word": "DROWSY",
+   "accent": "255,175,52"
+  },
+  {
+   "kind": "status",
+   "start": 85.202,
+   "dur": 1.0,
+   "label": "/dev/dms/status",
+   "word": "DISTRACTED",
+   "accent": "255,74,58"
+  },
+  {
+   "kind": "status",
+   "start": 86.202,
+   "dur": 1.671,
+   "label": "/dev/dms/status",
+   "word": "UNAVAILABLE",
+   "accent": "255,175,52"
+  }
+ ]
+}

@@ -69,7 +69,7 @@ details in ARCHITECTURE.md §4).
 
 | Infotainment root, no policy | The same attacks, policy on |
 |---|---|
-| ![no policy: 7 frames leaked](ui/v2/screenshots/naive.png) | ![policy on: 0 frames leaked](ui/v2/screenshots/secure.png) |
+| ![no policy: 7 leaks](ui/v2/screenshots/naive.png) | ![policy on: 0 leaks](ui/v2/screenshots/secure.png) |
 
 The cluster above is drawn on the host from the guest's recorded output (`ui/v2/`; regenerate with
 `python3 ui/v2/capture.py --refresh all`). Without the policy, the monitor shows UNAVAILABLE during

@@ -40,10 +40,12 @@ The bundled excerpt comes from `results/secure-events.jsonl` and `results/naive-
 - Recreate this sample and its stills with `python3 ui/v2/capture.py --refresh --ref a7442e9 all`.
 - After both local runs finish, use `python3 ui/v2/capture.py --refresh all` to replace the sample and stills from those files.
 
-**Frames leaked** counts the infotainment ATTACK or SHELL results marked LEAKED (the same scope as the
+**Leaks** counts the infotainment ATTACK or SHELL results marked LEAKED (the same scope as the
 infotainment columns of `results/SUMMARY.md`: no status control, `read_drop`, `shmem_after_exfil`, EXFIL, LAB or
-ADV). The seven tiles are the seven frame-read attacks (physical memory, camera device, vision memory, user
-switch, two typed child processes, shell copy); hover a tile for its name. A tile turns red for LEAKED and green
+ADV). The seven tiles are the seven attacks on the frames (physical memory, camera device, vision memory, user
+switch, two typed child processes, shell copy). Six of the seven LEAKED results read frame bytes; the user
+switch (`setuid_vision`) opened visiond's memory, which holds the frame, without reading it. So the
+counter says "Leaks", not "frames"; hover a tile for its name. A tile turns red for LEAKED and green
 for DENIED (shown as BLOCKED).
 
 **Copy rules** (shared/REDESIGN.md addendum): one headline of six words or fewer and at most one reason line

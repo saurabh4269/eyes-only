@@ -1,0 +1,20 @@
+# Eyes Only, the Late Shift host. One continuous eleven_v3 take, split per line.
+v01a: Evening, night owls. This one's for everyone still
+v01b: driving tonight.
+v02: [clears throat] Sorry about that. Lost you for a sec.
+v03: [exhales] It's late. And your eyes are doing the slow-blink thing.
+v04: Since July twenty twenty-six, every new car in the EU must catch you looking away. So, a camera on your face. All night.
+v05: Car cameras? [sighs] Not great at secrets. Reuters, twenty twenty-three: carmaker staff sharing clips from customers' cars.
+v06: And this camera shares a computer with your music. [coughs] And the apps. And the internet.
+v07: Late-night question. No security policy. Somebody hacks the music player, gets root. What can they see?
+v08: Oh. Oh, that's... not great.
+v09: Seven tries. Seven times, it got in.
+v10: [whispers] That's you.
+v11: Not your best angle.
+v12: Same programs. Same attacks. One change: the QNX security policy is on.
+v13: Zero.
+v14: Operation not permitted. [laughs softly] Best three words in computing. Twenty tries. Twenty times, no.
+v15: From outside the camera, four words are all anyone can read. Okay. Drowsy. Distracted. Unavailable.
+v16: Can't see you? It says so. Even with the camera and the radio both down.
+v17: So do what the coffee cup says. Pull over. Your face stays in the car.
+v18: This has been the late shift. [softly] Drive safe.

@@ -1,0 +1,25 @@
+# Film v2: only the small source files are tracked (scripts, notes, captions, Remotion source and
+# timeline JSON). The film itself, renders, captured frames, audio, voice takes, logs and
+# node_modules stay local; the film is uploaded separately.
+*
+!*/
+!.gitignore
+!*.md
+!*.py
+!*.sh
+!*.srt
+!*.txt
+!*.json
+!*.ts
+!*.tsx
+!pages/*.html
+node_modules/
+# Voice takes and auditions: generated caches.
+vo/*/
+voice-audition/
+voice/audition/
+# Earlier takes not used by build.py (take-s11 and take-v09b are: their small json/md are tracked).
+voice/take4/
+voice/take5/
+# Captured frames (tools/capture.sh regenerates them).
+remotion/public/eyes/shots/

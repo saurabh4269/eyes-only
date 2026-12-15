@@ -1,0 +1,40 @@
+{
+ "voice_id": "oJUpLOe3yEYTEIjO6ddh",
+ "model": "eleven_v3",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.1
+ },
+ "seed": 11,
+ "mode": "take",
+ "lines": [
+  {
+   "id": "v08",
+   "text": "Oh. Oh, that's... not great.",
+   "file": "v08.wav",
+   "dur": 3.9,
+   "take": 1,
+   "take_start": 0.0,
+   "take_end": 3.9,
+   "heard": "Oh. Oh, that's not great.",
+   "match": 1.0,
+   "ok": true
+  },
+  {
+   "id": "v09",
+   "text": "Seven tries. Seven times, it got in.",
+   "file": "v09.wav",
+   "dur": 3.22,
+   "take": 1,
+   "take_start": 3.9,
+   "take_end": 7.12,
+   "heard": "Seven tries. Seven times it got in.",
+   "match": 1.0,
+   "ok": true
+  }
+ ],
+ "words_per_second": 1.69
+}

@@ -221,9 +221,9 @@ function seek(scene) {
 const hold = delay => new Promise(resolve => setTimeout(resolve, delay));
 async function play(name) {
   const events = recording[name === 'naive' ? 'naive' : 'secure'];
-  const kill = name === 'kill';
-  const start = kill ? markers.before : 'TEST visiond_restarted_ok PASS';
-  const end = kill ? markers.restarted : markers.secure;
+  const kill = name === 'kill', tour = name === 'tour';  // tour: calm -> drowsy -> distracted -> back on road
+  const start = kill ? markers.before : tour ? markers.calm : 'TEST visiond_restarted_ok PASS';
+  const end = kill ? markers.restarted : tour ? markers.before : markers.secure;
   const first = events.findIndex(e => e.line.startsWith(start));
   const last = events.findIndex(e => e.line.startsWith(end));
   if (first < 0 || last < first) throw Error('Missing playback markers');
@@ -234,6 +234,7 @@ async function play(name) {
   for (const event of events.slice(first+1,last+1)) {
     const previous = s.state;
     handle(event);
+    if (tour) { if (previous !== s.state) await hold(2500); continue; }
     if (/^slm: Component 'ivi'/.test(event.line)) await hold(2800);
     else if (kill && previous !== s.state) await hold(s.state === 'DROWSY' ? 4200 : 450);
     else if (/^(ATTACK|SHELL) /.test(event.line)) await hold(340);
@@ -270,4 +271,9 @@ if (window.follow) {
   play(q.get('play'));
 } else {
   seek(q.get('scene') || 'independent');
+  // Film capture: ?scene=X&enter=1 plays the UI's own entrance animations on the still.
+  if (q.has('enter')) {
+    document.body.classList.add('moving');
+    [document.querySelector('.message'), document.querySelector('.light'), $('story')].forEach(enter);
+  }
 }

@@ -1,0 +1,71 @@
+1
+00:00:00,052 --> 00:00:03,110
+Evening, night owls. This one's for everyone still driv—
+
+2
+00:00:06,740 --> 00:00:09,668
+Sorry about that. Lost you for a sec.
+
+3
+00:00:10,300 --> 00:00:15,255
+It's late. And your eyes are doing the slow-blink thing.
+
+4
+00:00:15,905 --> 00:00:25,308
+Since July twenty twenty-six, every new car in the EU must catch you looking away. So, a camera on your face. All night.
+
+5
+00:00:25,908 --> 00:00:34,473
+Car cameras? Not great at secrets. Reuters, twenty twenty-three: carmaker staff sharing clips from customers' cars.
+
+6
+00:00:34,973 --> 00:00:40,796
+And this camera shares a computer with your music. And the apps. And the internet.
+
+7
+00:00:41,296 --> 00:00:48,093
+Late-night question. No security policy. Somebody hacks the music player, gets root. What can they see?
+
+8
+00:00:48,443 --> 00:00:51,503
+Oh. Oh, that's... not great.
+
+9
+00:00:53,021 --> 00:00:55,731
+Seven tries. Seven times, it got in.
+
+10
+00:01:00,376 --> 00:01:01,133
+That's you.
+
+11
+00:01:01,683 --> 00:01:02,874
+Not your best angle.
+
+12
+00:01:03,524 --> 00:01:09,669
+Same programs. Same attacks. One change: the QNX security policy is on.
+
+13
+00:01:11,704 --> 00:01:12,266
+Zero.
+
+14
+00:01:13,216 --> 00:01:19,412
+Operation not permitted. Best three words in computing. Twenty times, no.
+
+15
+00:01:19,962 --> 00:01:27,174
+From outside the camera, four words are all anyone can read. Okay. Drowsy. Distracted. Unavailable.
+
+16
+00:01:27,674 --> 00:01:32,576
+Can't see you? It says so. Even with the camera and the radio both down.
+
+17
+00:01:33,176 --> 00:01:38,034
+So do what the coffee cup says. Pull over. Your face stays in the car.
+
+18
+00:01:39,384 --> 00:01:42,129
+This has been the late shift. Drive safe.

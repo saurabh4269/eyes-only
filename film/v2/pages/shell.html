@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- Film-only page: infotainment root's console, drawn in the ui/v2 cluster glass (film/v2/LOOK.md §4-5).
+     ?log=naive|secure. Lines come verbatim from film/v2/terminal/*.txt (sed of results/*-console.log).
+     Timing runs on timers, so capture.mjs's virtual clock makes it frame-exact. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eyes Only · root shell (film)</title>
+<link rel="stylesheet" href="../../../ui/v2/cluster.css">
+<script src="../../../ui/v2/assets/icons.js"></script>
+<style>
+  .glass { display:block; background:#020305 }
+  .base { position:absolute; inset:0; background:url(base-naive.jpg) -95px -128px / 1920px 1080px no-repeat }
+  [data-log=secure] .base { background-image:url(base-secure.jpg) }
+  .line { position:absolute; inset:0; background:linear-gradient(transparent 49%,#cdd5e3 50%,transparent 51%); opacity:0 }
+  .term { position:absolute; inset:0; opacity:0; background:linear-gradient(145deg,#20242b,#090b10 80%) }
+  .term .rail { left:48px; right:48px }
+  .body { position:absolute; left:58px; right:58px; top:96px; bottom:26px; overflow:hidden;
+          display:flex; flex-direction:column; justify-content:flex-end;
+          -webkit-mask-image:linear-gradient(transparent,#000 20px); mask-image:linear-gradient(transparent,#000 20px) }
+  .body div { font:500 22px/1.2 Mono,monospace; white-space:pre; color:#d2d6dd; letter-spacing:0 }
+  .body .dim { color:#959ca7 }
+  .body .leaked { color:#ff8b7e }
+  .body .tampered { color:rgb(255,175,52) }
+  .body .denied { color:#7ef0b6 }
+  .body .face { color:#f6f7fa; font-weight:600; text-shadow:0 0 18px #ffffff22 }
+  .go .base { animation:cut .28s var(--ease) both }
+  .go .line { animation:fall .39s ease-out both }
+  .go .term { animation:fade .7s .32s var(--ease) both }
+</style>
+</head>
+<body>
+<main id="stage" data-ivi="audit">
+  <header>
+    <div class="brand"><i data-icon="eye"></i>Eyes Only</div>
+    <div class="disclosure">QNX 8.0 · QEMU · simulated camera &amp; infotainment</div>
+  </header>
+  <section class="bezel">
+    <div class="glass">
+      <div class="base"></div>
+      <div class="line"></div>
+      <div class="term">
+        <div class="rail">
+          <div><i data-icon="scan-eye"></i>Infotainment · root shell</div>
+          <div id="policy"><i id="shield"></i><span id="protection"></span></div>
+        </div>
+        <div class="body" id="body"></div>
+      </div>
+    </div>
+  </section>
+  <section class="narration">
+    <div id="story"><h2 id="verdict"></h2><p id="reason"></p></div>
+    <div id="counter"><div>Leaks</div><output id="leaks"></output></div>
+  </section>
+</main>
+<script>
+'use strict';
+const q = new URLSearchParams(location.search);
+const log = q.get('log') === 'secure' ? 'secure' : 'naive';
+const stage = document.getElementById('stage');
+stage.dataset.log = log;
+const naive = log === 'naive';
+stage.dataset.policy = naive ? 'off' : 'on';
+stage.dataset.leak = naive ? 'yes' : 'no';
+document.getElementById('verdict').textContent = naive ? 'Root saw the driver.' : 'Root got zero frames.';
+document.getElementById('reason').textContent = naive ? 'No policy. Root also killed the detector.' : 'Same attacks. Policy on.';
+document.getElementById('leaks').textContent = naive ? '7' : '0';
+document.getElementById('protection').textContent = 'Security policy ' + (naive ? 'off' : 'on');
+const icon = (el, n) => { el.innerHTML = lucide[n]; };
+document.querySelectorAll('[data-icon]').forEach(el => icon(el, el.dataset.icon));
+icon(document.getElementById('shield'), naive ? 'shield-off' : 'shield-check');
+
+// Timing (seconds of page time): switch at t0, first line at t0+0.75, then one line per `rate`,
+// face rows (lines that start with spaces then + or |) at `face` each, `pause` before the face.
+const t0 = +(q.get('t0') || 0.2), rate = +(q.get('rate') || (naive ? 0.2 : 0.14));
+const face = +(q.get('face') || 0.085), pause = +(q.get('pause') || 0.45);
+const kind = l => /^\s+[|+]/.test(l) ? 'face' : / LEAKED/.test(l) ? 'leaked' : / TAMPERED/.test(l) ? 'tampered' :
+  / DENIED/.test(l) ? 'denied' : /^(HARNESS|PEEK|warnd|X )/.test(l) ? 'dim' : '';
+fetch(log + '.txt').then(r => r.text()).then(text => {
+  const lines = text.replace(/\n$/, '').split('\n');
+  setTimeout(() => document.body.classList.add('go'), t0 * 1000);
+  let t = t0 + 0.75, inFace = false;
+  const body = document.getElementById('body');
+  for (const l of lines) {
+    const k = kind(l);
+    if (k === 'face' && !inFace) { t += pause; inFace = true; }
+    const at = t;
+    setTimeout(() => { const d = document.createElement('div'); d.className = k; d.textContent = l; body.append(d); }, at * 1000);
+    t += k === 'face' ? face : rate;
+  }
+  stage.dataset.ready = '1';
+});
+</script>
+</body>
+</html>

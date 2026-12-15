@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- Film-only page: the end card, built from the ui/v2 cluster (film/v2/LOOK.md §6). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eyes Only · end card (film)</title>
+<link rel="stylesheet" href="../../../ui/v2/cluster.css">
+<script src="../../../ui/v2/assets/icons.js"></script>
+<style>
+  .glass { display:block; background:#020305 }
+  .road { opacity:.25 }
+  .card { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding-bottom:30px }
+  #symbol { color:#fafbff; filter:drop-shadow(0 0 26px rgba(224,229,238,.35)) }
+  h1 { color:#fafbff; margin:14px 0 0 }
+  #reason { font:500 28px Mono,monospace; letter-spacing:0 }
+  .veil { position:absolute; inset:0; background:#020305; z-index:2 }
+  .card { z-index:3 }
+  .card, #story { opacity:0 }
+  .on .veil { animation:out 1.4s var(--ease) both }
+  .on .card { animation:illuminate 1.1s var(--ease) both }
+  @keyframes out { to { opacity:0 } }
+  .on2 #story { animation:enter .6s var(--ease) both; opacity:1 }
+  @keyframes illuminate { from { opacity:0 } to { opacity:1 } }
+  @keyframes enter { from { opacity:0; transform:translateY(9px) } to { opacity:1 } }
+</style>
+</head>
+<body>
+<main id="stage" data-warning="OK">
+  <header>
+    <div class="brand"><i data-icon="eye"></i>Eyes Only</div>
+    <div class="disclosure">QNX 8.0 · QEMU · simulated camera &amp; infotainment</div>
+  </header>
+  <section class="bezel">
+    <div class="glass">
+      <section class="monitor" style="position:absolute;inset:0">
+        <img class="road" src="../../../ui/v2/assets/road.png" alt="">
+        <div class="light"></div>
+        <div class="veil"></div>
+        <div class="card"><i id="symbol" data-icon="eye"></i><h1>EYES ONLY</h1></div>
+      </section>
+    </div>
+  </section>
+  <section class="narration">
+    <div id="story"><h2>Can warn. Can’t spy.</h2><p id="reason">github.com/saurabh4269/eyes-only</p></div>
+  </section>
+</main>
+<script>
+'use strict';
+document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = lucide[el.dataset.icon]; });
+const q = new URLSearchParams(location.search);
+setTimeout(() => document.body.classList.add('on'), +(q.get('a') || 0.25) * 1000);
+setTimeout(() => document.body.classList.add('on2'), +(q.get('b') || 1.0) * 1000);
+</script>
+</body>
+</html>
